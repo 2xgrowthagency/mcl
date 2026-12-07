@@ -1,0 +1,51 @@
+{
+  "title": "Internal Weekly | Studio Alpha Tooling & Eval Standards",
+  "meeting_title": "Internal Weekly | Studio Alpha Tooling & Eval Standards",
+  "meeting_type": null,
+  "url": "https://fathom.video/calls/SYNTH_900006",
+  "meeting_url": "https://meet.example.test/synth-900006",
+  "created_at": "2026-02-18T17:45:00Z",
+  "scheduled_start_time": "2026-02-18T17:00:00Z",
+  "scheduled_end_time": "2026-02-18T17:45:00Z",
+  "recording_id": 900006,
+  "recording_start_time": "2026-02-18T17:00:00Z",
+  "recording_end_time": "2026-02-18T17:45:00Z",
+  "calendar_invitees_domains_type": "only_internal",
+  "shared_with": "no_teams",
+  "transcript": null,
+  "transcript_language": "en",
+  "default_summary": null,
+  "action_items": null,
+  "highlights": null,
+  "calendar_invitees": [
+    {
+      "name": "Devon Brooks",
+      "email": "devon@studio-alpha.test",
+      "email_domain": "studio-alpha.test",
+      "is_external": false,
+      "matched_speaker_display_name": "Devon Brooks"
+    },
+    {
+      "name": "Priya Nair",
+      "email": "priya@studio-alpha.test",
+      "email_domain": "studio-alpha.test",
+      "is_external": false,
+      "matched_speaker_display_name": "Priya Nair"
+    },
+    {
+      "name": "Caleb Wu",
+      "email": "caleb@studio-alpha.test",
+      "email_domain": "studio-alpha.test",
+      "is_external": false,
+      "matched_speaker_display_name": "Caleb Wu"
+    }
+  ],
+  "recorded_by": {
+    "name": "Devon Brooks",
+    "email": "devon@studio-alpha.test",
+    "email_domain": "studio-alpha.test",
+    "team": "Strategy"
+  },
+  "share_url": "https://fathom.video/share/SYNTH_900006_TOKEN",
+  "crm_matches": null
+}

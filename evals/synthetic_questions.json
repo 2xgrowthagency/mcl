@@ -1,0 +1,233 @@
+{
+  "dataset": "synthetic-v1",
+  "description": "24 ground-truth evaluation questions across 12 synthetic Fathom-format meetings.",
+  "questions": [
+    {
+      "id": "s01",
+      "category": "decision",
+      "question": "Which meeting decided to migrate Northwind Roasters off LegacyCart onto Stripe Checkout?",
+      "query": "migrate LegacyCart Stripe Checkout decision",
+      "client": "northwind-roasters",
+      "expected_meeting_ids": ["900001"],
+      "required_facts": [["stripe checkout"], ["legacycart"], ["february 14"]]
+    },
+    {
+      "id": "s02",
+      "category": "decision",
+      "question": "Which meeting decided to push the Stripe Checkout go-live from February 14 to February 20?",
+      "query": "push Stripe Checkout go-live February 20 tax rounding",
+      "client": "northwind-roasters",
+      "expected_meeting_ids": ["900004"],
+      "required_facts": [["february 20"], ["tax rounding", "avalara"]]
+    },
+    {
+      "id": "s03",
+      "category": "decision",
+      "question": "Which meeting decided to remove the client-side Meta Pixel from Cedarline patient intake pages?",
+      "query": "remove client-side Meta Pixel patient intake",
+      "client": "cedarline-health",
+      "expected_meeting_ids": ["900002"],
+      "required_facts": [["meta pixel"], ["snowplow"]]
+    },
+    {
+      "id": "s04",
+      "category": "decision",
+      "question": "Which docs platform did Kestrel Robotics choose over Docusaurus?",
+      "query": "docs platform Docusaurus Mintlify",
+      "client": "kestrel-robotics",
+      "expected_meeting_ids": ["900005"],
+      "required_facts": [["mintlify"], ["docusaurus"]]
+    },
+    {
+      "id": "s05",
+      "category": "decision",
+      "question": "What did Kestrel Robotics decide about SDK usage telemetry?",
+      "query": "SDK telemetry opt-in industrial",
+      "client": "kestrel-robotics",
+      "expected_meeting_ids": ["900005"],
+      "required_facts": [["opt-in"], ["off by default", "disabled"]]
+    },
+    {
+      "id": "s06",
+      "category": "decision",
+      "question": "Which meeting decided to build native EDI 204 load-tender generation instead of paying a VAN broker?",
+      "query": "native EDI 204 load-tender VAN broker",
+      "client": "harborlight-logistics",
+      "expected_meeting_ids": ["900012"],
+      "required_facts": [["edi 204"], ["4,200", "forty-two hundred", "50,400"]]
+    },
+    {
+      "id": "s07",
+      "category": "decision",
+      "question": "Which call-tracking vendor did Cedarline Health select for its dental clinics?",
+      "query": "call tracking HIPAA dental clinics",
+      "client": "cedarline-health",
+      "expected_meeting_ids": ["900011"],
+      "required_facts": [["callrail"], ["hipaa"]]
+    },
+    {
+      "id": "s08",
+      "category": "decision",
+      "question": "What accuracy bar did Studio Alpha approve for internal retrieval format evaluations?",
+      "query": "accuracy bar retrieval format local embeddings",
+      "expected_meeting_ids": ["900006"],
+      "required_facts": [["90%", "ninety percent"], ["local"]]
+    },
+    {
+      "id": "s09",
+      "category": "commitment",
+      "question": "What did Maya Lin commit to delivering by January 15?",
+      "query": "Maya Lin January 15 credentials price sheet",
+      "client": "northwind-roasters",
+      "expected_meeting_ids": ["900001"],
+      "required_facts": [["sku price sheet"], ["stripe merchant credentials"], ["january 15"]]
+    },
+    {
+      "id": "s10",
+      "category": "commitment",
+      "question": "What did Hannah Ortiz commit to completing by January 28?",
+      "query": "Hannah Ortiz Snowplow BAA January 28",
+      "client": "cedarline-health",
+      "expected_meeting_ids": ["900002"],
+      "required_facts": [["snowplow baa"], ["january 28"]]
+    },
+    {
+      "id": "s11",
+      "category": "commitment",
+      "question": "What did Samir Patel agree to upload by February 3?",
+      "query": "Samir Patel lane-quote logs February 3",
+      "client": "harborlight-logistics",
+      "expected_meeting_ids": ["900003"],
+      "required_facts": [["90 days", "ninety days"], ["lane-quote logs"], ["february 3"]]
+    },
+    {
+      "id": "s12",
+      "category": "commitment",
+      "question": "What did Tessa Reid commit to shipping to Caleb by March 20?",
+      "query": "Tessa Reid Jetson Orin March 20",
+      "client": "kestrel-robotics",
+      "expected_meeting_ids": ["900010"],
+      "required_facts": [["jetson orin"], ["march 20"]]
+    },
+    {
+      "id": "s13",
+      "category": "commitment",
+      "question": "What did Hannah Ortiz commit to provisioning for the pilot dental clinics by March 30?",
+      "query": "Hannah Ortiz dental clinics March 30 sandbox",
+      "client": "cedarline-health",
+      "expected_meeting_ids": ["900011"],
+      "required_facts": [["ehr sandbox"], ["4 pilot", "four pilot"], ["march 30"]]
+    },
+    {
+      "id": "s14",
+      "category": "commitment",
+      "question": "What did Samir Patel commit to lining up by April 7?",
+      "query": "Samir Patel April 7 carriers AS2",
+      "client": "harborlight-logistics",
+      "expected_meeting_ids": ["900012"],
+      "required_facts": [["midwest dry-van"], ["as2"], ["april 7"]]
+    },
+    {
+      "id": "s15",
+      "category": "recency",
+      "question": "When was the Harborlight Redis lane cache last discussed?",
+      "query": "Redis lane cache",
+      "client": "harborlight-logistics",
+      "sort": "date",
+      "expected_meeting_ids": ["900012"],
+      "expected_date": "2026-03-27",
+      "required_facts": [["2026-03-27"], ["10-minute", "ten minutes"]]
+    },
+    {
+      "id": "s16",
+      "category": "recency",
+      "question": "When was Northwind's Stripe Checkout migration last discussed?",
+      "query": "Stripe Checkout",
+      "client": "northwind-roasters",
+      "sort": "date",
+      "expected_meeting_ids": ["900008"],
+      "expected_date": "2026-03-02",
+      "required_facts": [["2026-03-02"], ["3.7%", "three point seven"]]
+    },
+    {
+      "id": "s17",
+      "category": "recency",
+      "question": "When was Cedarline Health's Snowplow tracking last discussed?",
+      "query": "Snowplow tracking",
+      "client": "cedarline-health",
+      "sort": "date",
+      "expected_meeting_ids": ["900011"],
+      "expected_date": "2026-03-23",
+      "required_facts": [["2026-03-23"], ["dental"]]
+    },
+    {
+      "id": "s18",
+      "category": "recency",
+      "question": "When was Kestrel Robotics' Mintlify documentation portal last mentioned?",
+      "query": "Mintlify docs",
+      "client": "kestrel-robotics",
+      "sort": "date",
+      "expected_meeting_ids": ["900010"],
+      "expected_date": "2026-03-16",
+      "required_facts": [["2026-03-16"], ["sdk"]]
+    },
+    {
+      "id": "s19",
+      "category": "action",
+      "question": "What action item was assigned to Caleb Wu regarding Jetson Orin builds?",
+      "query": "Caleb Wu ARM64 Jetson Orin wheel",
+      "client": "kestrel-robotics",
+      "expected_meeting_ids": ["900010"],
+      "required_facts": [["arm64"], ["wheel"]]
+    },
+    {
+      "id": "s20",
+      "category": "action",
+      "question": "What search budget change was assigned to Caleb Wu for March 1?",
+      "query": "Caleb Wu branded search budget March 1",
+      "client": "cedarline-health",
+      "expected_meeting_ids": ["900007"],
+      "required_facts": [["1,800", "eighteen hundred"], ["march 1"]]
+    },
+    {
+      "id": "s21",
+      "category": "quote",
+      "question": "What did Owen Mercer say about mobile checkout conversion lift after launch (with timestamp)?",
+      "query": "mobile conversion jumped Avalara penny drift",
+      "client": "northwind-roasters",
+      "needs_quote": true,
+      "expected_meeting_ids": ["900008"],
+      "expected_speaker": "Owen Mercer",
+      "expected_ts_sec": 285,
+      "required_facts": [["two point eight", "2.8%"], ["three point seven", "3.7%"]]
+    },
+    {
+      "id": "s22",
+      "category": "quote",
+      "question": "What did Samir Patel say about refrigerated lane fuel surcharges and Redis TTL (with timestamp)?",
+      "query": "fuel surcharges refrigerated lanes Redis TTL",
+      "client": "harborlight-logistics",
+      "needs_quote": true,
+      "expected_meeting_ids": ["900009"],
+      "expected_speaker": "Samir Patel",
+      "expected_ts_sec": 705,
+      "required_facts": [["ten minutes", "10 minutes"], ["fifteen minutes", "15 minutes"]]
+    },
+    {
+      "id": "s23",
+      "category": "fuzzy",
+      "question": "Which meeting fixed a one-penny tax discrepancy on bundled espresso boxes?",
+      "query": "espresso gift boxes penny tax mismatch",
+      "expected_meeting_ids": ["900004"],
+      "required_facts": [["avalara"], ["february 20"]]
+    },
+    {
+      "id": "s24",
+      "category": "fuzzy",
+      "question": "Where did a client commit to sharing warehouse robot code samples before RoboCon?",
+      "query": "warehouse gripper python examples",
+      "expected_meeting_ids": ["900005"],
+      "required_facts": [["february 24"], ["tessa"]]
+    }
+  ]
+}

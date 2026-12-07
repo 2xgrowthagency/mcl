@@ -1,0 +1,76 @@
+{
+  "transcript": [
+    {
+      "speaker": {
+        "display_name": "Tessa Reid",
+        "matched_calendar_invitee_email": "tessa@kestrel-robotics.test"
+      },
+      "text": "Hey everyone, thanks for hopping on.",
+      "timestamp": "00:00:02"
+    },
+    {
+      "speaker": {
+        "display_name": "Tessa Reid",
+        "matched_calendar_invitee_email": "tessa@kestrel-robotics.test"
+      },
+      "text": "Can you hear me alright?",
+      "timestamp": "00:00:05"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Loud and clear.",
+      "timestamp": "00:00:08"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Let me pull up the agenda doc so we stay on track.",
+      "timestamp": "00:00:11"
+    },
+    {
+      "speaker": {
+        "display_name": "Tessa Reid",
+        "matched_calendar_invitee_email": "tessa@kestrel-robotics.test"
+      },
+      "text": "The Mintlify portal looks super sharp. Let's freeze the Python SDK 2.0 API on March 19 and tag rc1 on PyPI.",
+      "timestamp": "00:05:25"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "One blocker: we are missing Linux ARM64 wheels, so anyone installing on a Jetson Orin board hits a source-compile error.",
+      "timestamp": "00:13:35"
+    },
+    {
+      "speaker": {
+        "display_name": "Tessa Reid",
+        "matched_calendar_invitee_email": "tessa@kestrel-robotics.test"
+      },
+      "text": "I will overnight a Jetson Orin test kit with our latest gripper firmware to you by March 20.",
+      "timestamp": "00:20:05"
+    },
+    {
+      "speaker": {
+        "display_name": "Tessa Reid",
+        "matched_calendar_invitee_email": "tessa@kestrel-robotics.test"
+      },
+      "text": "Awesome, I think we have everything captured cleanly.",
+      "timestamp": "00:21:05"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Great, talk next week.",
+      "timestamp": "00:21:09"
+    }
+  ]
+}

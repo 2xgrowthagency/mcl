@@ -1,0 +1,58 @@
+{
+  "title": "Northwind Roasters | Q1 Checkout & Subscription Kickoff",
+  "meeting_title": "Northwind Roasters | Q1 Checkout & Subscription Kickoff",
+  "meeting_type": "Client Calls",
+  "url": "https://fathom.video/calls/SYNTH_900001",
+  "meeting_url": "https://meet.example.test/synth-900001",
+  "created_at": "2026-01-08T17:45:00Z",
+  "scheduled_start_time": "2026-01-08T17:00:00Z",
+  "scheduled_end_time": "2026-01-08T17:45:00Z",
+  "recording_id": 900001,
+  "recording_start_time": "2026-01-08T17:00:00Z",
+  "recording_end_time": "2026-01-08T17:45:00Z",
+  "calendar_invitees_domains_type": "one_or_more_external",
+  "shared_with": "no_teams",
+  "transcript": null,
+  "transcript_language": "en",
+  "default_summary": null,
+  "action_items": null,
+  "highlights": null,
+  "calendar_invitees": [
+    {
+      "name": "Maya Lin",
+      "email": "maya@northwind-roasters.test",
+      "email_domain": "northwind-roasters.test",
+      "is_external": true,
+      "matched_speaker_display_name": "Maya Lin"
+    },
+    {
+      "name": "Owen Mercer",
+      "email": "owen@northwind-roasters.test",
+      "email_domain": "northwind-roasters.test",
+      "is_external": true,
+      "matched_speaker_display_name": "Owen Mercer"
+    },
+    {
+      "name": "Devon Brooks",
+      "email": "devon@studio-alpha.test",
+      "email_domain": "studio-alpha.test",
+      "is_external": false,
+      "matched_speaker_display_name": "Devon Brooks"
+    },
+    {
+      "name": "Priya Nair",
+      "email": "priya@studio-alpha.test",
+      "email_domain": "studio-alpha.test",
+      "is_external": false,
+      "matched_speaker_display_name": "Priya Nair"
+    }
+  ],
+  "recorded_by": {
+    "name": "Devon Brooks",
+    "email": "devon@studio-alpha.test",
+    "email_domain": "studio-alpha.test",
+    "team": "Strategy"
+  },
+  "share_url": "https://fathom.video/share/SYNTH_900001_TOKEN",
+  "crm_matches": null
+}

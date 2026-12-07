@@ -1,0 +1,236 @@
+"""CLI entry point for `mcf` — compact, token-cheap agent interface."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from pathlib import Path
+
+from mcf import __version__
+from mcf.builder import build_corpus
+from mcf.formatters import (
+    format_cite,
+    format_index,
+    format_search,
+    format_show,
+    format_stats,
+)
+from mcf.search import CorpusIndex
+
+
+def _resolve_root(explicit_root: str | None) -> Path:
+    if explicit_root:
+        return Path(explicit_root).expanduser().resolve()
+    env_root = os.environ.get("MCF_ROOT")
+    if env_root:
+        return Path(env_root).expanduser().resolve()
+    cwd = Path.cwd().resolve()
+    # Walk up briefly if inside a subdirectory of a corpus repo
+    for cand in [cwd, *cwd.parents[:3]]:
+        if (cand / "agent" / "index.sqlite").exists() or (cand / "corpus").exists():
+            return cand
+    return cwd
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(
+        prog="mcf",
+        description="Agent-first meeting corpus CLI (build, index, search, show, cite, stats)",
+    )
+    p.add_argument("-v", "--version", action="version", version=f"mcf {__version__}")
+    p.add_argument("--root", help="Corpus repository root (default: MCF_ROOT or cwd)")
+
+    sub = p.add_subparsers(dest="cmd")
+
+    # build
+    pb = sub.add_parser("build", help="Rebuild agent/ layer deterministically from corpus/")
+    pb.add_argument("--source", default="corpus", help="Raw exports directory (default: corpus)")
+    pb.add_argument("--out", default="agent", help="Generated agent layer dir (default: agent)")
+    pb.add_argument("--internal-domain", action="append", default=[], help="Internal email domain(s)")
+    pb.add_argument(
+        "--embed",
+        choices=["none", "tfidf", "ollama"],
+        default="tfidf",
+        help="Local vector backend (default: tfidf; strictly local)",
+    )
+    pb.add_argument("--embed-model", default="nomic-embed-text", help="Local Ollama model name")
+    pb.add_argument("--embed-url", default="http://127.0.0.1:11434", help="Loopback-only Ollama URL")
+    pb.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON manifest")
+
+    # index
+    pi = sub.add_parser("index", help="List meetings in compact tabular format")
+    pi.add_argument("--client", help="Filter by client slug")
+    pi.add_argument("--since", help="Filter date >= YYYY-MM-DD")
+    pi.add_argument("--until", help="Filter date <= YYYY-MM-DD")
+    pi.add_argument("--external", action="store_true", help="External client meetings only")
+    pi.add_argument("--oldest", action="store_true", help="Sort oldest first (default: newest first)")
+    pi.add_argument("--limit", type=int, default=30, help="Max rows (default: 30)")
+    pi.add_argument("--quiet", action="store_true", help="Omit help hints")
+    pi.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON")
+
+    # search
+    ps = sub.add_parser("search", help="Search cards and speaker-turn chunks (BM25 or local hybrid)")
+    ps.add_argument("query", help="Search query")
+    ps.add_argument("--client", help="Filter by client slug")
+    ps.add_argument("--speaker", help="Filter transcript chunks by speaker name")
+    ps.add_argument("--attendee", help="Filter meetings by attendee name/domain")
+    ps.add_argument("--since", help="Filter date >= YYYY-MM-DD")
+    ps.add_argument("--until", help="Filter date <= YYYY-MM-DD")
+    ps.add_argument("--kind", choices=["all", "card", "chunk"], default="all", help="Search scope")
+    ps.add_argument("--hybrid", action="store_true", help="Enable BM25 + local vector RRF hybrid")
+    ps.add_argument("--sort", choices=["relevance", "date"], default="relevance", help="Sort order")
+    ps.add_argument("--limit", type=int, default=8, help="Max hits (default: 8)")
+    ps.add_argument("--quiet", action="store_true", help="Omit help hints")
+    ps.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON")
+
+    # show
+    psh = sub.add_parser("show", help="Display compact meeting card")
+    psh.add_argument("meeting_id", help="Meeting/recording ID")
+    psh.add_argument(
+        "--section",
+        choices=["all", "purpose", "decisions", "actions", "commitments", "takeaways", "topics", "quotes"],
+        default="all",
+        help="Show only one section",
+    )
+    psh.add_argument("--full", action="store_true", help="Show complete card without truncation")
+    psh.add_argument("--quiet", action="store_true", help="Omit help hints")
+    psh.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON")
+
+    # cite
+    pc = sub.add_parser("cite", help="Resolve citation ID (<id>#cNNN or <id>@MM:SS) to verbatim transcript")
+    pc.add_argument("cite_id", help="Citation ID (e.g. 900001#c007 or 900001@14:22)")
+    pc.add_argument("--context", type=int, default=1, help="Surrounding turns ±N (default: 1)")
+    pc.add_argument("--quiet", action="store_true", help="Omit help hints")
+    pc.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON")
+
+    # stats
+    pst = sub.add_parser("stats", help="Show corpus build and index statistics")
+    pst.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON")
+
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if not args.cmd:
+        print(
+            "usage: mcf [--root DIR] <command> [args]\n"
+            "commands[6]:\n"
+            "  build, index, search, show, cite, stats\n"
+            "examples:\n"
+            '  mcf build --source corpus --out agent\n'
+            '  mcf search "pricing migration" --limit 6\n'
+            '  mcf search "checkout switch" --hybrid --client northwind\n'
+            "  mcf show 900001 --section decisions\n"
+            "  mcf cite 900001#c007 --context 2"
+        )
+        return 0
+
+    root = _resolve_root(args.root)
+
+    if args.cmd == "build":
+        src = Path(args.source)
+        if not src.is_absolute():
+            src = root / src
+        out = Path(args.out)
+        if not out.is_absolute():
+            out = root / out
+        manifest = build_corpus(
+            source_dir=src,
+            out_dir=out,
+            internal_domains=set(args.internal_domain or []),
+            embed_backend=args.embed,
+            embed_model=args.embed_model,
+            embed_url=args.embed_url,
+        )
+        if args.as_json:
+            print(json.dumps(manifest, indent=2))
+        else:
+            print(format_stats(manifest))
+        return 0
+
+    db_path = root / "agent" / "index.sqlite"
+
+    if args.cmd == "stats":
+        manifest_path = root / "agent" / "manifest.json"
+        if not manifest_path.exists():
+            print(f"error: manifest not found at {manifest_path}. Run `mcf build` first.", file=sys.stderr)
+            return 1
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if args.as_json:
+            print(json.dumps(manifest, indent=2))
+        else:
+            print(format_stats(manifest))
+        return 0
+
+    try:
+        idx = CorpusIndex(db_path)
+    except FileNotFoundError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+
+    with idx:
+        if args.cmd == "index":
+            rows, total = idx.list_meetings(
+                client=args.client,
+                since=args.since,
+                until=args.until,
+                external_only=args.external,
+                limit=args.limit,
+                newest_first=not args.oldest,
+            )
+            if args.as_json:
+                print(json.dumps({"total": total, "meetings": rows}, indent=2))
+            else:
+                print(format_index(rows, total, quiet=args.quiet))
+            return 0
+
+        if args.cmd == "search":
+            res = idx.search(
+                query=args.query,
+                client=args.client,
+                speaker=args.speaker,
+                attendee=args.attendee,
+                since=args.since,
+                until=args.until,
+                kind=args.kind,
+                hybrid=args.hybrid,
+                sort=args.sort,
+                limit=args.limit,
+            )
+            if args.as_json:
+                print(json.dumps(res, indent=2))
+            else:
+                print(format_search(res, quiet=args.quiet))
+            return 0
+
+        if args.cmd == "show":
+            m = idx.get_meeting(args.meeting_id)
+            if not m:
+                print(f"error: meeting '{args.meeting_id}' not found", file=sys.stderr)
+                return 1
+            if args.as_json:
+                print(json.dumps(m, indent=2))
+            else:
+                print(format_show(m, section=args.section, full=args.full, quiet=args.quiet))
+            return 0
+
+        if args.cmd == "cite":
+            res = idx.resolve_citation(args.cite_id, context=args.context)
+            if not res:
+                print(f"error: citation '{args.cite_id}' not found", file=sys.stderr)
+                return 1
+            if args.as_json:
+                print(json.dumps(res, indent=2))
+            else:
+                print(format_cite(res, quiet=args.quiet))
+            return 0
+
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

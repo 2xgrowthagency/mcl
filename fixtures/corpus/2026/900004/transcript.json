@@ -1,0 +1,84 @@
+{
+  "transcript": [
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "Hey everyone, thanks for hopping on.",
+      "timestamp": "00:00:02"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "Can you hear me alright?",
+      "timestamp": "00:00:05"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Loud and clear.",
+      "timestamp": "00:00:08"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Let me pull up the agenda doc so we stay on track.",
+      "timestamp": "00:00:11"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Staging QA caught a one-cent tax rounding drift on bundled espresso gift boxes compared to Avalara.",
+      "timestamp": "00:05:45"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "Finance hates penny discrepancies in monthly close. Let's push Stripe Checkout go-live from February 14 to February 20.",
+      "timestamp": "00:12:15"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "That gives us a clean forty-eight hour shadow-order soak test.",
+      "timestamp": "00:12:20"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "All twelve ambassador coupon codes passed parity tests. I will sign off on the Avalara reconciliation report by February 16.",
+      "timestamp": "00:19:45"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "Awesome, I think we have everything captured cleanly.",
+      "timestamp": "00:20:45"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Great, talk next week.",
+      "timestamp": "00:20:49"
+    }
+  ]
+}

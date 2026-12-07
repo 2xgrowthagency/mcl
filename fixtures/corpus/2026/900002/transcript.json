@@ -1,0 +1,100 @@
+{
+  "transcript": [
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Hey everyone, thanks for hopping on.",
+      "timestamp": "00:00:02"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Can you hear me alright?",
+      "timestamp": "00:00:05"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Loud and clear.",
+      "timestamp": "00:00:08"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Let me pull up the agenda doc so we stay on track.",
+      "timestamp": "00:00:11"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Right now the browser pixel sees the intake URL path which exposes clinic specialty.",
+      "timestamp": "00:06:45"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Moving to a BAA-covered server-side GTM container on Snowplow eliminates that exposure completely.",
+      "timestamp": "00:06:50"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Agreed. Please strip the client-side Meta Pixel from every patient intake page immediately.",
+      "timestamp": "00:15:15"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Compliance cannot afford another audit flag this quarter.",
+      "timestamp": "00:15:20"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "I commit to getting general counsel to sign the Snowplow BAA by January 28 and sending you the PDF.",
+      "timestamp": "00:24:35"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Perfect, I will remove the intake pixel today and run a network trace to prove zero beacons fire.",
+      "timestamp": "00:27:15"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Awesome, I think we have everything captured cleanly.",
+      "timestamp": "00:28:15"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Great, talk next week.",
+      "timestamp": "00:28:19"
+    }
+  ]
+}

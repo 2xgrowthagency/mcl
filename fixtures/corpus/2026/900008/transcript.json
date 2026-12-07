@@ -1,0 +1,84 @@
+{
+  "transcript": [
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "Hey everyone, thanks for hopping on.",
+      "timestamp": "00:00:02"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "Can you hear me alright?",
+      "timestamp": "00:00:05"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Loud and clear.",
+      "timestamp": "00:00:08"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Let me pull up the agenda doc so we stay on track.",
+      "timestamp": "00:00:11"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "Ten days into live Stripe Checkout and mobile conversion jumped from two point eight percent to three point seven percent, with zero Avalara penny drift.",
+      "timestamp": "00:04:45"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "Even better, the pause-delivery button knocked subscription churn down from nine point four percent to six point one percent.",
+      "timestamp": "00:12:35"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "For spring cold brew, let's do an SMS early-access drop for active subscribers on March 20.",
+      "timestamp": "00:20:15"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "I will approve the SMS copy and confirm concentrate inventory by March 12.",
+      "timestamp": "00:20:20"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "Awesome, I think we have everything captured cleanly.",
+      "timestamp": "00:21:15"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Great, talk next week.",
+      "timestamp": "00:21:19"
+    }
+  ]
+}

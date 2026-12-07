@@ -1,0 +1,100 @@
+{
+  "transcript": [
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Hey everyone, thanks for hopping on.",
+      "timestamp": "00:00:02"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Can you hear me alright?",
+      "timestamp": "00:00:05"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Loud and clear.",
+      "timestamp": "00:00:08"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Let me pull up the agenda doc so we stay on track.",
+      "timestamp": "00:00:11"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Brokers abandon our quote widget because waiting fourteen seconds for six LTL carriers feels broken.",
+      "timestamp": "00:04:35"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Every single carrier lookup currently runs sequentially one after another.",
+      "timestamp": "00:04:40"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "If we parallelize the six calls and put a fifteen-minute Redis cache on your top two hundred lane pairs, we cut p95 under two and a half seconds.",
+      "timestamp": "00:14:15"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Are we aligned on starting with Redis lane caching in phase one?",
+      "timestamp": "00:14:20"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Yes, let's lock in the fifteen-minute Redis cache for the top two hundred lanes.",
+      "timestamp": "00:14:40"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "I will upload ninety days of anonymized lane-quote logs to the bucket by February 3.",
+      "timestamp": "00:21:45"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Awesome, I think we have everything captured cleanly.",
+      "timestamp": "00:22:45"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Great, talk next week.",
+      "timestamp": "00:22:49"
+    }
+  ]
+}

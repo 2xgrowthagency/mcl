@@ -1,0 +1,600 @@
+"""Deterministic builder: raw corpus/ -> agent/ (INDEX.md, cards/, chunks/, index.sqlite)."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import sqlite3
+import time
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from mcf import SCHEMA_VERSION
+from mcf.parser import (
+    FREEMAIL_DOMAINS,
+    AnnotatedItem,
+    ParsedMeeting,
+    domain_to_slug,
+    load_raw_meeting_dir,
+    parse_meeting,
+)
+from mcf.search import (
+    assert_loopback_url,
+    compute_ollama_embedding,
+    extract_subword_features,
+)
+
+
+def discover_meeting_dirs(source_dir: Path) -> list[Path]:
+    dirs: list[Path] = []
+    if not source_dir.exists():
+        return dirs
+    for p in sorted(source_dir.rglob("meeting.json")):
+        dirs.append(p.parent)
+    return dirs
+
+
+def infer_corpus_domains(
+    meeting_dirs: list[Path],
+    explicit_internal: set[str] | None = None,
+) -> tuple[set[str], set[str]]:
+    """Pass 1: infer internal domain(s) and discover all external client slugs."""
+    internal_domains = {d.strip().lower() for d in (explicit_internal or set()) if d.strip()}
+    recorded_domains: Counter[str] = Counter()
+    raw_external_domains: set[str] = set()
+
+    for d in meeting_dirs:
+        meeting = json.loads((d / "meeting.json").read_text(encoding="utf-8"))
+        rb = meeting.get("recorded_by") or {}
+        rb_dom = str(rb.get("email_domain") or "").strip().lower()
+        if rb_dom and rb_dom not in FREEMAIL_DOMAINS:
+            recorded_domains[rb_dom] += 1
+        for inv in meeting.get("calendar_invitees") or []:
+            if not isinstance(inv, dict):
+                continue
+            dom = str(inv.get("email_domain") or "").strip().lower()
+            if inv.get("is_external") and dom and dom not in FREEMAIL_DOMAINS:
+                raw_external_domains.add(dom)
+
+    if not internal_domains and recorded_domains:
+        # Take the dominant non-freemail recorder domain
+        internal_domains.add(recorded_domains.most_common(1)[0][0])
+
+    known_client_slugs: set[str] = set()
+    for dom in raw_external_domains:
+        if dom not in internal_domains:
+            slug = domain_to_slug(dom)
+            if slug:
+                known_client_slugs.add(slug)
+
+    return internal_domains, known_client_slugs
+
+
+def _fmt_cite(item: AnnotatedItem) -> str:
+    if item.cid and item.ts:
+        return f" [{item.cid} @{item.ts}]"
+    if item.cid:
+        return f" [{item.cid}]"
+    if item.ts:
+        return f" [@{item.ts}]"
+    return ""
+
+
+def _yaml_quote(val: str) -> str:
+    escaped = (val or "").replace("\\", "\\\\").replace('"', '\\"')
+    return f'"{escaped}"'
+
+
+def render_card_markdown(m: ParsedMeeting, max_topic_bullets: int = 3, max_topics: int = 8) -> str:
+    lines: list[str] = ["---"]
+    lines.append(f"id: {_yaml_quote(m.mid)}")
+    lines.append(f"date: {_yaml_quote(m.date)}")
+    lines.append(f"start: {_yaml_quote(m.start_utc)}")
+    lines.append(f"duration_min: {m.duration_min}")
+    lines.append(f"title: {_yaml_quote(m.title)}")
+    if m.meeting_type:
+        lines.append(f"type: {_yaml_quote(m.meeting_type)}")
+    lines.append(f"client: {_yaml_quote(m.client)}")
+    lines.append(f"external: {'true' if m.external else 'false'}")
+    if m.attendees:
+        lines.append("attendees:")
+        for a in m.attendees[:20]:
+            tag = f"external: {a['domain']}" if a["external"] and a["domain"] else ("external" if a["external"] else "internal")
+            label = f"{a['name']} ({tag})"
+            lines.append(f"  - {_yaml_quote(label)}")
+    else:
+        lines.append("attendees: []")
+    sp_list = ", ".join(_yaml_quote(s) for s in m.speakers[:20])
+    lines.append(f"speakers: [{sp_list}]")
+    lines.append(f"source: {_yaml_quote(m.source_rel)}")
+    lines.append(f"chunks: {_yaml_quote(m.chunks_rel)}")
+    lines.append(f"chunk_count: {len(m.chunks)}")
+    lines.append("---")
+    lines.append("")
+    lines.append(f"# {m.date} | {m.title}")
+    lines.append("")
+
+    lines.append("## Purpose")
+    lines.append(m.purpose or "(no summary available)")
+    lines.append("")
+
+    lines.append("## Decisions")
+    if m.decisions:
+        for d in m.decisions:
+            lines.append(f"- {d.text}{_fmt_cite(d)}")
+    else:
+        lines.append("- (none detected)")
+    lines.append("")
+
+    lines.append("## Actions")
+    if m.actions:
+        for a in m.actions:
+            owner_prefix = f"**{a.owner}**: " if a.owner else ""
+            lines.append(f"- {owner_prefix}{a.text}{_fmt_cite(a)}")
+    else:
+        lines.append("- (none)")
+    lines.append("")
+
+    lines.append("## Commitments")
+    if m.commitments:
+        for c in m.commitments:
+            party = f"**{c.owner}** ({'client' if c.is_external else 'internal'}): " if c.owner else ""
+            lines.append(f"- {party}{c.text}{_fmt_cite(c)}")
+    else:
+        lines.append("- (none detected)")
+    lines.append("")
+
+    lines.append("## Key Takeaways")
+    if m.takeaways:
+        for t in m.takeaways:
+            lines.append(f"- {t.text}{_fmt_cite(t)}")
+    else:
+        lines.append("- (none)")
+    lines.append("")
+
+    lines.append("## Key Quotes")
+    if m.quotes:
+        for q in m.quotes:
+            lines.append(f'- [{q.cid} @{q.ts}] **{q.speaker}**: "{q.text}"')
+    else:
+        lines.append("- (no transcript turns)")
+    lines.append("")
+
+    if m.topics:
+        lines.append("## Topics")
+        for topic_name, items in m.topics[:max_topics]:
+            lines.append(f"### {topic_name}")
+            for it in items[:max_topic_bullets]:
+                lines.append(f"- {it.text}{_fmt_cite(it)}")
+        lines.append("")
+
+    return "\n".join(lines)
+
+
+def render_index_markdown(meetings: list[ParsedMeeting], total_chunks: int) -> str:
+    """Render single-call compact INDEX.md (targeting <44KB & <750 lines for ~500 meetings)."""
+    ordered = sorted(meetings, key=lambda m: (m.date, m.mid))
+    span = f"{ordered[0].date}..{ordered[-1].date}" if ordered else "empty"
+    client_counts = Counter(m.client for m in ordered)
+    ext_clients = [(c, n) for c, n in client_counts.most_common() if c != "internal"]
+
+    lines: list[str] = [
+        f"# Meeting Corpus Index ({SCHEMA_VERSION})",
+        f"meetings: {len(ordered)} | span: {span} | clients: {len(ext_clients)} | chunks: {total_chunks}",
+        "layout: agent/cards/YYYY/<date>-<id>.md | agent/chunks/YYYY/<date>-<id>.jsonl",
+        'cli: mcf search "<query>" | mcf show <id> | mcf cite <cid>',
+        "",
+        "## Clients",
+    ]
+    client_summary = ", ".join(f"{c}({n})" for c, n in ext_clients)
+    if "internal" in client_counts:
+        client_summary = (client_summary + ", " if client_summary else "") + f"internal({client_counts['internal']})"
+    lines.append(client_summary or "(none)")
+    lines.append("")
+    lines.append(f"## Meetings[{len(ordered)}]{{id|date|client|ext|min|title}}")
+
+    # Dynamically size title cap so a ~550-meeting index stays under 42KB (single-call readable)
+    title_cap = 46 if len(ordered) <= 400 else (34 if len(ordered) <= 650 else 24)
+    for m in ordered:
+        t = m.title if len(m.title) <= title_cap else (m.title[: title_cap - 1].rstrip() + "…")
+        ext_flag = "1" if m.external else "0"
+        lines.append(f"{m.mid}|{m.date}|{m.client}|{ext_flag}|{m.duration_min}|{t}")
+
+    lines.append("")
+    return "\n".join(lines)
+
+
+def _create_sqlite_schema(conn: sqlite3.Connection) -> None:
+    conn.executescript(
+        """
+        PRAGMA journal_mode = WAL;
+        PRAGMA synchronous = NORMAL;
+
+        CREATE TABLE meta (
+            key TEXT PRIMARY KEY,
+            value TEXT NOT NULL
+        );
+
+        CREATE TABLE meetings (
+            mid TEXT PRIMARY KEY,
+            year TEXT NOT NULL,
+            date TEXT NOT NULL,
+            start_utc TEXT NOT NULL,
+            duration_min INTEGER NOT NULL,
+            title TEXT NOT NULL,
+            meeting_type TEXT NOT NULL,
+            client TEXT NOT NULL,
+            external INTEGER NOT NULL,
+            attendees_text TEXT NOT NULL,
+            speakers_text TEXT NOT NULL,
+            purpose TEXT NOT NULL,
+            decisions_text TEXT NOT NULL,
+            actions_text TEXT NOT NULL,
+            commitments_text TEXT NOT NULL,
+            takeaways_text TEXT NOT NULL,
+            topics_text TEXT NOT NULL,
+            quotes_text TEXT NOT NULL,
+            card_md TEXT NOT NULL,
+            card_rel TEXT NOT NULL,
+            chunks_rel TEXT NOT NULL,
+            source_rel TEXT NOT NULL,
+            chunk_count INTEGER NOT NULL
+        );
+
+        CREATE INDEX idx_meetings_date ON meetings(date);
+        CREATE INDEX idx_meetings_client ON meetings(client);
+
+        CREATE TABLE chunks (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            cid TEXT UNIQUE NOT NULL,
+            mid TEXT NOT NULL,
+            seq INTEGER NOT NULL,
+            speaker TEXT NOT NULL,
+            external INTEGER NOT NULL,
+            ts TEXT NOT NULL,
+            ts_end TEXT NOT NULL,
+            sec INTEGER NOT NULL,
+            sec_end INTEGER NOT NULL,
+            turns_json TEXT NOT NULL,
+            text TEXT NOT NULL
+        );
+
+        CREATE INDEX idx_chunks_mid_seq ON chunks(mid, seq);
+        CREATE INDEX idx_chunks_speaker ON chunks(speaker);
+
+        CREATE VIRTUAL TABLE cards_fts USING fts5(
+            mid UNINDEXED,
+            title,
+            client,
+            attendees,
+            purpose,
+            decisions,
+            actions,
+            commitments,
+            takeaways,
+            topics,
+            quotes,
+            tokenize = 'porter unicode61'
+        );
+
+        CREATE VIRTUAL TABLE chunks_fts USING fts5(
+            speaker,
+            text,
+            content = 'chunks',
+            content_rowid = 'id',
+            tokenize = 'porter unicode61'
+        );
+
+        CREATE TABLE term_idf (
+            term TEXT PRIMARY KEY,
+            idf REAL NOT NULL
+        );
+
+        CREATE TABLE doc_term_weights (
+            term TEXT NOT NULL,
+            mid TEXT NOT NULL,
+            weight REAL NOT NULL
+        );
+
+        CREATE INDEX idx_dtw_term ON doc_term_weights(term);
+
+        CREATE TABLE dense_vectors (
+            mid TEXT PRIMARY KEY,
+            vec_json TEXT NOT NULL
+        );
+        """
+    )
+
+
+def _build_local_vectors(
+    conn: sqlite3.Connection,
+    meetings: list[ParsedMeeting],
+    card_docs: dict[str, str],
+    embed_backend: str,
+    embed_model: str = "nomic-embed-text",
+    embed_url: str = "http://127.0.0.1:11434",
+) -> None:
+    if embed_backend == "none":
+        return
+
+    if embed_backend == "tfidf":
+        doc_feats: dict[str, Counter[str]] = {}
+        df: Counter[str] = Counter()
+        for m in meetings:
+            feats = extract_subword_features(card_docs[m.mid], max_terms=160)
+            doc_feats[m.mid] = feats
+            for term in feats:
+                df[term] += 1
+
+        n_docs = max(1, len(meetings))
+        idf: dict[str, float] = {}
+        for term, freq in df.items():
+            # Skip ultra-rare char grams in large corpora only if needed, keep all words
+            if n_docs >= 50 and freq == 1 and term.startswith("g:"):
+                continue
+            idf[term] = math.log((n_docs + 1.0) / (freq + 1.0)) + 1.0
+
+        conn.executemany(
+            "INSERT INTO term_idf(term, idf) VALUES (?, ?)",
+            idf.items(),
+        )
+        weight_rows: list[tuple[str, str, float]] = []
+        for mid, feats in doc_feats.items():
+            raw_w = {
+                t: (1.0 + math.log(cnt)) * idf[t]
+                for t, cnt in feats.items()
+                if t in idf
+            }
+            norm = math.sqrt(sum(v * v for v in raw_w.values())) or 1.0
+            for t, w in raw_w.items():
+                weight_rows.append((t, mid, w / norm))
+        conn.executemany(
+            "INSERT INTO doc_term_weights(term, mid, weight) VALUES (?, ?, ?)",
+            weight_rows,
+        )
+        return
+
+    if embed_backend == "ollama":
+        assert_loopback_url(embed_url)
+        rows = []
+        for m in meetings:
+            vec = compute_ollama_embedding(card_docs[m.mid], model=embed_model, base_url=embed_url)
+            rows.append((m.mid, json.dumps(vec)))
+        conn.executemany("INSERT INTO dense_vectors(mid, vec_json) VALUES (?, ?)", rows)
+        return
+
+    raise ValueError(f"Unsupported embed backend: {embed_backend}. Use none, tfidf, or ollama.")
+
+
+def build_corpus(
+    source_dir: Path,
+    out_dir: Path,
+    internal_domains: set[str] | None = None,
+    client_aliases: dict[str, str] | None = None,
+    embed_backend: str = "tfidf",
+    embed_model: str = "nomic-embed-text",
+    embed_url: str = "http://127.0.0.1:11434",
+) -> dict[str, Any]:
+    """Build the entire agent/ layer deterministically from raw corpus/."""
+    t0 = time.perf_counter()
+    source_dir = source_dir.resolve()
+    out_dir = out_dir.resolve()
+
+    meeting_dirs = discover_meeting_dirs(source_dir)
+    if not meeting_dirs:
+        raise FileNotFoundError(f"No meeting.json files found under {source_dir}")
+
+    # Load optional local client alias map if present (never required)
+    aliases = dict(client_aliases or {})
+    alias_file = out_dir / "clients.json"
+    if alias_file.exists():
+        aliases.update(json.loads(alias_file.read_text(encoding="utf-8")))
+
+    inferred_internal, known_slugs = infer_corpus_domains(meeting_dirs, internal_domains)
+
+    parsed_meetings: list[ParsedMeeting] = []
+    for mdir in meeting_dirs:
+        parsed_meetings.append(
+            parse_meeting(
+                mdir,
+                corpus_root=source_dir,
+                internal_domains=inferred_internal,
+                known_client_slugs=known_slugs,
+                client_aliases=aliases,
+            )
+        )
+
+    parsed_meetings.sort(key=lambda m: (m.date, m.mid))
+
+    # Write cards and chunks
+    out_dir.mkdir(parents=True, exist_ok=True)
+    total_chunks = 0
+    total_raw_turns = 0
+    card_md_by_mid: dict[str, str] = {}
+    card_text_by_mid: dict[str, str] = {}
+
+    for m in parsed_meetings:
+        total_chunks += len(m.chunks)
+        total_raw_turns += m.raw_turn_count
+
+        card_path = out_dir / "cards" / m.year / f"{m.date}-{m.mid}.md"
+        card_path.parent.mkdir(parents=True, exist_ok=True)
+        card_md = render_card_markdown(m)
+        card_path.write_text(card_md, encoding="utf-8")
+        card_md_by_mid[m.mid] = card_md
+
+        chunk_path = out_dir / "chunks" / m.year / f"{m.date}-{m.mid}.jsonl"
+        chunk_path.parent.mkdir(parents=True, exist_ok=True)
+        with chunk_path.open("w", encoding="utf-8") as fh:
+            for ch in m.chunks:
+                fh.write(json.dumps(ch.to_dict(), ensure_ascii=False, separators=(",", ":")) + "\n")
+
+    # Write top-level INDEX.md
+    index_md = render_index_markdown(parsed_meetings, total_chunks)
+    index_path = out_dir / "INDEX.md"
+    index_path.write_text(index_md, encoding="utf-8")
+
+    # Build SQLite index atomically via temp file
+    db_path = out_dir / "index.sqlite"
+    tmp_db = out_dir / "index.sqlite.tmp"
+    if tmp_db.exists():
+        tmp_db.unlink()
+    conn = sqlite3.connect(str(tmp_db))
+    _create_sqlite_schema(conn)
+
+    for m in parsed_meetings:
+        attendees_txt = ", ".join(f"{a['name']} ({a['domain']})" for a in m.attendees)
+        speakers_txt = ", ".join(m.speakers)
+        decisions_txt = "\n".join(d.text for d in m.decisions)
+        actions_txt = "\n".join(f"{a.owner or ''}: {a.text}" for a in m.actions)
+        commitments_txt = "\n".join(f"{c.owner or ''}: {c.text}" for c in m.commitments)
+        takeaways_txt = "\n".join(t.text for t in m.takeaways)
+        topics_txt = "\n".join(
+            f"{tname}: " + "; ".join(it.text for it in items) for tname, items in m.topics
+        )
+        quotes_txt = "\n".join(f"{q.speaker}: {q.text}" for q in m.quotes)
+
+        card_text_by_mid[m.mid] = " ".join(
+            [
+                m.title,
+                m.client,
+                attendees_txt,
+                m.purpose,
+                decisions_txt,
+                actions_txt,
+                commitments_txt,
+                takeaways_txt,
+                topics_txt,
+                quotes_txt,
+            ]
+        )
+
+        conn.execute(
+            """
+            INSERT INTO meetings VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+            """,
+            (
+                m.mid,
+                m.year,
+                m.date,
+                m.start_utc,
+                m.duration_min,
+                m.title,
+                m.meeting_type,
+                m.client,
+                1 if m.external else 0,
+                attendees_txt,
+                speakers_txt,
+                m.purpose,
+                decisions_txt,
+                actions_txt,
+                commitments_txt,
+                takeaways_txt,
+                topics_txt,
+                quotes_txt,
+                card_md_by_mid[m.mid],
+                m.card_rel,
+                m.chunks_rel,
+                m.source_rel,
+                len(m.chunks),
+            ),
+        )
+        conn.execute(
+            "INSERT INTO cards_fts VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            (
+                m.mid,
+                m.title,
+                m.client,
+                attendees_txt,
+                m.purpose,
+                decisions_txt,
+                actions_txt,
+                commitments_txt,
+                takeaways_txt,
+                topics_txt,
+                quotes_txt,
+            ),
+        )
+        chunk_rows = [
+            (
+                ch.cid,
+                ch.mid,
+                ch.seq,
+                ch.speaker,
+                1 if ch.external else 0,
+                ch.ts,
+                ch.ts_end,
+                ch.sec,
+                ch.sec_end,
+                json.dumps(ch.turns),
+                ch.text,
+            )
+            for ch in m.chunks
+        ]
+        conn.executemany(
+            "INSERT INTO chunks(cid, mid, seq, speaker, external, ts, ts_end, sec, sec_end, turns_json, text) "
+            "VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            chunk_rows,
+        )
+
+    # Populate external-content chunks_fts in one fast pass (avoids duplicating 45MB of transcript text)
+    conn.execute("INSERT INTO chunks_fts(chunks_fts) VALUES('rebuild')")
+
+    _build_local_vectors(
+        conn,
+        parsed_meetings,
+        card_text_by_mid,
+        embed_backend=embed_backend,
+        embed_model=embed_model,
+        embed_url=embed_url,
+    )
+
+    # Compute deterministic content hash over all generated cards + INDEX.md
+    digest = hashlib.sha256(index_md.encode("utf-8"))
+    for m in parsed_meetings:
+        digest.update(card_md_by_mid[m.mid].encode("utf-8"))
+    build_hash = digest.hexdigest()[:16]
+
+    meta_pairs = {
+        "schema_version": SCHEMA_VERSION,
+        "build_hash": build_hash,
+        "embed_backend": embed_backend,
+        "embed_model": embed_model if embed_backend == "ollama" else embed_backend,
+        "embed_url": embed_url if embed_backend == "ollama" else "local-sqlite",
+        "meetings": str(len(parsed_meetings)),
+        "chunks": str(total_chunks),
+        "raw_turns": str(total_raw_turns),
+    }
+    conn.executemany("INSERT INTO meta(key, value) VALUES (?, ?)", meta_pairs.items())
+    conn.commit()
+    conn.close()
+    tmp_db.replace(db_path)
+
+    elapsed_s = round(time.perf_counter() - t0, 2)
+    index_bytes = index_path.stat().st_size
+    index_lines = len(index_md.splitlines())
+    db_bytes = db_path.stat().st_size
+
+    manifest = {
+        "schema_version": SCHEMA_VERSION,
+        "built_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "build_hash": build_hash,
+        "build_seconds": elapsed_s,
+        "meetings": len(parsed_meetings),
+        "raw_turns": total_raw_turns,
+        "chunks": total_chunks,
+        "chunk_compression_ratio": round(total_raw_turns / max(1, total_chunks), 2),
+        "clients": sorted({m.client for m in parsed_meetings if m.client != "internal"}),
+        "internal_domains": sorted(inferred_internal),
+        "index_bytes": index_bytes,
+        "index_lines": index_lines,
+        "sqlite_bytes": db_bytes,
+        "embed_backend": embed_backend,
+    }
+    (out_dir / "manifest.json").write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    return manifest

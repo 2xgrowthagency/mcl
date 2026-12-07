@@ -1,0 +1,76 @@
+{
+  "transcript": [
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Hey everyone, thanks for hopping on.",
+      "timestamp": "00:00:02"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Can you hear me alright?",
+      "timestamp": "00:00:05"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Loud and clear.",
+      "timestamp": "00:00:08"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Let me pull up the agenda doc so we stay on track.",
+      "timestamp": "00:00:11"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Brokers noticed immediately\u2014quote latency dropped from fourteen seconds down to one point nine seconds and our Redis cache hit rate is seventy-one percent.",
+      "timestamp": "00:03:55"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "One wrinkle: fuel surcharges on refrigerated lanes move fast. Let's cut the Redis TTL from fifteen minutes down to ten minutes for reefer lanes.",
+      "timestamp": "00:11:45"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "I will send over our enterprise broker SLA draft and reefer carrier terms by March 18.",
+      "timestamp": "00:18:55"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Awesome, I think we have everything captured cleanly.",
+      "timestamp": "00:19:55"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Great, talk next week.",
+      "timestamp": "00:19:59"
+    }
+  ]
+}

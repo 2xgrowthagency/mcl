@@ -1,0 +1,23 @@
+{
+  "schema_version": "mcf-v1",
+  "built_at": "2026-12-07T06:54:22Z",
+  "build_hash": "8357935d5b33e542",
+  "build_seconds": 0.03,
+  "meetings": 12,
+  "raw_turns": 124,
+  "chunks": 89,
+  "chunk_compression_ratio": 1.39,
+  "clients": [
+    "cedarline-health",
+    "harborlight-logistics",
+    "kestrel-robotics",
+    "northwind-roasters"
+  ],
+  "internal_domains": [
+    "studio-alpha.test"
+  ],
+  "index_bytes": 1475,
+  "index_lines": 21,
+  "sqlite_bytes": 438272,
+  "embed_backend": "tfidf"
+}

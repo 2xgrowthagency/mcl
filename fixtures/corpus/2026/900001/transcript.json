@@ -1,0 +1,124 @@
+{
+  "transcript": [
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "Hey everyone, thanks for hopping on.",
+      "timestamp": "00:00:02"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "Can you hear me alright?",
+      "timestamp": "00:00:05"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Loud and clear.",
+      "timestamp": "00:00:08"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Let me pull up the agenda doc so we stay on track.",
+      "timestamp": "00:00:11"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "We have been nursing LegacyCart for two years and the mobile drop-off is brutal.",
+      "timestamp": "00:05:15"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "Let's officially decide to migrate to Stripe Checkout and lock February 14 as our launch target.",
+      "timestamp": "00:05:20"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "I can pull the tokenized subscriber table from the old vault this week.",
+      "timestamp": "00:08:05"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "Just make sure staging never charges live cards during replay.",
+      "timestamp": "00:08:10"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "December churn hit 9.4 percent mostly because folks could not skip a bag before holiday travel.",
+      "timestamp": "00:12:55"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Adding a one-click pause-delivery button should recover at least a third of those cancels.",
+      "timestamp": "00:13:00"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "I will send over the updated SKU price sheet and Stripe merchant credentials by January 15.",
+      "timestamp": "00:22:15"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "And to be crystal clear on budget, our Q1 cap is eighteen thousand dollars all-in.",
+      "timestamp": "00:22:20"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Got it. I will write up the migration runbook and rollback checklist before our next sync.",
+      "timestamp": "00:25:15"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "Awesome, I think we have everything captured cleanly.",
+      "timestamp": "00:26:15"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Great, talk next week.",
+      "timestamp": "00:26:19"
+    }
+  ]
+}

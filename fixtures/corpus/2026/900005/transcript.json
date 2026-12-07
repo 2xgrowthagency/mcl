@@ -1,0 +1,76 @@
+{
+  "transcript": [
+    {
+      "speaker": {
+        "display_name": "Tessa Reid",
+        "matched_calendar_invitee_email": "tessa@kestrel-robotics.test"
+      },
+      "text": "Hey everyone, thanks for hopping on.",
+      "timestamp": "00:00:02"
+    },
+    {
+      "speaker": {
+        "display_name": "Tessa Reid",
+        "matched_calendar_invitee_email": "tessa@kestrel-robotics.test"
+      },
+      "text": "Can you hear me alright?",
+      "timestamp": "00:00:05"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Loud and clear.",
+      "timestamp": "00:00:08"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Let me pull up the agenda doc so we stay on track.",
+      "timestamp": "00:00:11"
+    },
+    {
+      "speaker": {
+        "display_name": "Tessa Reid",
+        "matched_calendar_invitee_email": "tessa@kestrel-robotics.test"
+      },
+      "text": "We compared Docusaurus and Mintlify all week, and we are selecting Mintlify so engineers can test endpoints right inside the docs.",
+      "timestamp": "00:04:55"
+    },
+    {
+      "speaker": {
+        "display_name": "Tessa Reid",
+        "matched_calendar_invitee_email": "tessa@kestrel-robotics.test"
+      },
+      "text": "On telemetry, our factory-floor customers run air-gapped networks. SDK telemetry must be strictly opt-in and off by default.",
+      "timestamp": "00:13:55"
+    },
+    {
+      "speaker": {
+        "display_name": "Tessa Reid",
+        "matched_calendar_invitee_email": "tessa@kestrel-robotics.test"
+      },
+      "text": "I will publish three runnable warehouse-gripper Python examples by February 24 so Priya can embed them in the quickstart.",
+      "timestamp": "00:20:55"
+    },
+    {
+      "speaker": {
+        "display_name": "Tessa Reid",
+        "matched_calendar_invitee_email": "tessa@kestrel-robotics.test"
+      },
+      "text": "Awesome, I think we have everything captured cleanly.",
+      "timestamp": "00:21:55"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Great, talk next week.",
+      "timestamp": "00:21:59"
+    }
+  ]
+}

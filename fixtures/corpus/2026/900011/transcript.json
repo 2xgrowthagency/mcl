@@ -1,0 +1,84 @@
+{
+  "transcript": [
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Hey everyone, thanks for hopping on.",
+      "timestamp": "00:00:02"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Can you hear me alright?",
+      "timestamp": "00:00:05"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Loud and clear.",
+      "timestamp": "00:00:08"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Let me pull up the agenda doc so we stay on track.",
+      "timestamp": "00:00:11"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Rather than flipping all fourteen dental clinics at once, let's onboard four pilot clinics in April and the remaining ten in May.",
+      "timestamp": "00:04:45"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "For phone bookings, CallRail's HIPAA tier with server-side webhooks plugs straight into our existing Snowplow pipeline.",
+      "timestamp": "00:12:15"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Sounds great\u2014let's go with CallRail HIPAA tier.",
+      "timestamp": "00:12:30"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "I will provision staging EHR sandbox credentials for the four pilot clinics by March 30.",
+      "timestamp": "00:19:35"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Awesome, I think we have everything captured cleanly.",
+      "timestamp": "00:20:35"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Great, talk next week.",
+      "timestamp": "00:20:39"
+    }
+  ]
+}
