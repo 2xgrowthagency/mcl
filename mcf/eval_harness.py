@@ -1,4 +1,4 @@
-"""First-class evaluation harness comparing raw JSON vs agent-format strategies.
+"""First-class evaluation harness comparing raw JSON baseline vs QML (Quick Meeting Lookup).
 
 Measures:
   1. Strict accuracy (meeting hit + all required facts + citation/recency check)
@@ -9,8 +9,8 @@ Measures:
 Strategies benchmarked on identical questions and queries:
   - raw-json   : Baseline — grep raw corpus/ JSON + read matching raw meeting/summary/transcript JSON
   - md-cards   : Format only (no CLI) — grep agent/cards/ + read matching compact cards (+ chunk line)
-  - mcf-bm25   : CLI BM25 — mcf search + mcf show (+ mcf cite when quote needed)
-  - mcf-hybrid : CLI Hybrid — mcf search --hybrid (BM25 + local vector RRF) + mcf show (+ mcf cite)
+  - qml-bm25   : CLI BM25 — qml search + qml show (+ qml cite when quote needed)
+  - qml-hybrid : CLI Hybrid — qml search --hybrid (BM25 + local vector RRF) + qml show (+ qml cite)
 """
 
 from __future__ import annotations
@@ -302,10 +302,11 @@ def _eval_cli(
     q: dict[str, Any],
     hybrid: bool = False,
     top_cards: int = 2,
+    strategy_name: str | None = None,
 ) -> dict[str, Any]:
-    """Agent using `mcf search` + `mcf show` (+ `mcf cite` when quote/chunk verification needed)."""
+    """Agent using `qml search` + `qml show` (+ `qml cite` when quote/chunk verification needed)."""
     t0 = time.perf_counter()
-    strategy = "mcf-hybrid" if hybrid else "mcf-bm25"
+    strategy = strategy_name or ("qml-hybrid" if hybrid else "qml-bm25")
     client = q.get("client") or None
     speaker = q.get("speaker") or None
     sort = "date" if (q.get("sort") == "date" or q.get("category") == "recency") else "relevance"
@@ -402,7 +403,7 @@ def summarize_strategy(rows: list[dict[str, Any]]) -> dict[str, Any]:
 def run_eval_suite(
     root: Path,
     questions_path: Path,
-    strategies: tuple[str, ...] = ("raw-json", "md-cards", "mcf-bm25", "mcf-hybrid"),
+    strategies: tuple[str, ...] = ("raw-json", "md-cards", "qml-bm25", "qml-hybrid"),
 ) -> dict[str, Any]:
     """Run all strategies across the question set and compute aggregate + per-category results."""
     root = root.resolve()
@@ -418,14 +419,17 @@ def run_eval_suite(
         if questions:
             idx.search(questions[0]["query"], limit=1)
         for q in questions:
-            if "raw-json" in strategies:
-                results_by_strategy["raw-json"].append(_eval_raw_json(root, q))
-            if "md-cards" in strategies:
-                results_by_strategy["md-cards"].append(_eval_md_cards(root, q))
-            if "mcf-bm25" in strategies:
-                results_by_strategy["mcf-bm25"].append(_eval_cli(idx, q, hybrid=False))
-            if "mcf-hybrid" in strategies:
-                results_by_strategy["mcf-hybrid"].append(_eval_cli(idx, q, hybrid=True))
+            for strat in strategies:
+                if strat == "raw-json":
+                    results_by_strategy[strat].append(_eval_raw_json(root, q))
+                elif strat == "md-cards":
+                    results_by_strategy[strat].append(_eval_md_cards(root, q))
+                elif strat in ("qml-bm25", "mcf-bm25"):
+                    results_by_strategy[strat].append(_eval_cli(idx, q, hybrid=False, strategy_name=strat))
+                elif strat in ("qml-hybrid", "mcf-hybrid"):
+                    results_by_strategy[strat].append(_eval_cli(idx, q, hybrid=True, strategy_name=strat))
+                else:
+                    raise ValueError(f"Unsupported eval strategy: {strat}")
 
     summaries = [summarize_strategy(results_by_strategy[s]) for s in strategies]
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the mcf evaluation suite and print a Markdown table + optional JSON report."""
+"""Run the QML (Quick Meeting Lookup) evaluation suite and print a Markdown table + optional JSON report."""
 
 from __future__ import annotations
 
@@ -16,10 +16,10 @@ from mcf.eval_harness import render_markdown_report, run_eval_suite
 
 
 def main() -> int:
-    p = argparse.ArgumentParser(description="Run mcf retrieval evaluation suite")
+    p = argparse.ArgumentParser(description="Run QML (Quick Meeting Lookup) retrieval evaluation suite")
     p.add_argument("--root", required=True, help="Corpus root containing corpus/ and agent/")
     p.add_argument("--questions", required=True, help="Path to ground-truth questions JSON")
-    p.add_argument("--title", default="Meeting Corpus Format Evaluation", help="Report heading")
+    p.add_argument("--title", default="QML (Quick Meeting Lookup) Evaluation", help="Report heading")
     p.add_argument("--out-md", help="Optional path to write Markdown report")
     p.add_argument("--out-json", help="Optional path to write detailed JSON report")
     args = p.parse_args()

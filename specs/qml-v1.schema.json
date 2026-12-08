@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/2xgrowthagency/meeting-corpus-format/specs/qml-v1.schema.json",
+  "title": "QML (Quick Meeting Lookup) Output Contract v1",
+  "description": "Versioned machine-readable output contract for QML v1 (INDEX.md, cards, chunks, index.sqlite, manifest.json).",
+  "schema_version": "qml-v1",
+  "compatible_legacy_versions": ["mcf-v1"],
+  "artifacts": {
+    "index": "INDEX.md",
+    "cards_dir": "cards",
+    "chunks_dir": "chunks",
+    "sqlite": "index.sqlite",
+    "manifest": "manifest.json"
+  },
+  "$defs": {
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "spec",
+        "build_hash",
+        "meetings",
+        "raw_turns",
+        "chunks",
+        "chunk_compression_ratio",
+        "date_span",
+        "clients",
+        "internal_domains",
+        "index_bytes",
+        "index_lines",
+        "sqlite_bytes",
+        "embed_backend",
+        "artifacts"
+      ],
+      "properties": {
+        "schema_version": { "const": "qml-v1" },
+        "spec": { "const": "specs/qml-v1.schema.json" },
+        "build_hash": { "type": "string", "pattern": "^[0-9a-f]{16}$" },
+        "meetings": { "type": "integer", "minimum": 0 },
+        "raw_turns": { "type": "integer", "minimum": 0 },
+        "chunks": { "type": "integer", "minimum": 0 },
+        "chunk_compression_ratio": { "type": "number", "minimum": 0 },
+        "date_span": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["first", "last"],
+          "properties": {
+            "first": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+            "last": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+          }
+        },
+        "clients": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "internal_domains": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "index_bytes": { "type": "integer", "minimum": 1 },
+        "index_lines": { "type": "integer", "minimum": 1 },
+        "sqlite_bytes": { "type": "integer", "minimum": 1 },
+        "embed_backend": { "type": "string", "enum": ["none", "tfidf", "ollama"] },
+        "artifacts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["index", "cards_dir", "chunks_dir", "sqlite", "manifest"],
+          "properties": {
+            "index": { "const": "INDEX.md" },
+            "cards_dir": { "const": "cards" },
+            "chunks_dir": { "const": "chunks" },
+            "sqlite": { "const": "index.sqlite" },
+            "manifest": { "const": "manifest.json" }
+          }
+        }
+      }
+    },
+    "chunk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cid",
+        "mid",
+        "seq",
+        "speaker",
+        "external",
+        "ts",
+        "ts_end",
+        "sec",
+        "sec_end",
+        "turns",
+        "text"
+      ],
+      "properties": {
+        "cid": { "type": "string", "pattern": "^[^#]+#c\\d{3,}$" },
+        "mid": { "type": "string", "minLength": 1 },
+        "seq": { "type": "integer", "minimum": 1 },
+        "speaker": { "type": "string", "minLength": 1 },
+        "external": { "type": "boolean" },
+        "ts": { "type": "string", "pattern": "^\\d{2}:\\d{2}:\\d{2}$" },
+        "ts_end": { "type": "string", "pattern": "^\\d{2}:\\d{2}:\\d{2}$" },
+        "sec": { "type": "integer", "minimum": 0 },
+        "sec_end": { "type": "integer", "minimum": 0 },
+        "turns": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "integer", "minimum": 0 }
+        },
+        "text": { "type": "string", "minLength": 1 }
+      }
+    },
+    "card": {
+      "required_frontmatter_keys": [
+        "id",
+        "date",
+        "start",
+        "duration_min",
+        "title",
+        "client",
+        "external",
+        "attendees",
+        "speakers",
+        "source",
+        "chunks",
+        "chunk_count"
+      ],
+      "optional_frontmatter_keys": ["type"],
+      "required_sections": [
+        "## Purpose",
+        "## Decisions",
+        "## Actions",
+        "## Commitments",
+        "## Key Takeaways",
+        "## Key Quotes"
+      ],
+      "optional_sections": ["## Topics"],
+      "filename_pattern": "^\\d{4}-\\d{2}-\\d{2}-.+\\.md$"
+    },
+    "index_md": {
+      "header_line": "# Quick Meeting Lookup Index (qml-v1)",
+      "summary_pattern": "^meetings: (\\d+) \\| span: (\\d{4}-\\d{2}-\\d{2}\\.\\.[0-9]{4}-\\d{2}-\\d{2}|empty) \\| clients: (\\d+) \\| chunks: (\\d+)$",
+      "layout_line": "layout: agent/cards/YYYY/<date>-<id>.md | agent/chunks/YYYY/<date>-<id>.jsonl",
+      "cli_line": "cli: qml search \"<query>\" | qml show <id> | qml cite <cid>",
+      "table_heading_pattern": "^## Meetings\\[(\\d+)\\]\\{id\\|date\\|client\\|ext\\|min\\|title\\}$",
+      "row_pattern": "^([^|]+)\\|(\\d{4}-\\d{2}-\\d{2})\\|([^|]+)\\|(0|1)\\|(\\d+)\\|(.+)$"
+    },
+    "sqlite": {
+      "journal_mode": "delete",
+      "tables": {
+        "meta": ["key", "value"],
+        "meetings": [
+          "mid",
+          "year",
+          "date",
+          "start_utc",
+          "duration_min",
+          "title",
+          "meeting_type",
+          "client",
+          "external",
+          "attendees_text",
+          "speakers_text",
+          "purpose",
+          "decisions_text",
+          "actions_text",
+          "commitments_text",
+          "takeaways_text",
+          "topics_text",
+          "quotes_text",
+          "card_md",
+          "card_rel",
+          "chunks_rel",
+          "source_rel",
+          "chunk_count"
+        ],
+        "chunks": [
+          "id",
+          "cid",
+          "mid",
+          "seq",
+          "speaker",
+          "external",
+          "ts",
+          "ts_end",
+          "sec",
+          "sec_end",
+          "turns_json",
+          "text"
+        ],
+        "cards_fts": [
+          "mid",
+          "title",
+          "client",
+          "attendees",
+          "purpose",
+          "decisions",
+          "actions",
+          "commitments",
+          "takeaways",
+          "topics",
+          "quotes"
+        ],
+        "chunks_fts": ["speaker", "text"],
+        "term_idf": ["term", "idf"],
+        "doc_term_weights": ["term", "mid", "weight"],
+        "dense_vectors": ["mid", "vec_json"]
+      },
+      "indexes": [
+        "idx_meetings_date",
+        "idx_meetings_client",
+        "idx_chunks_mid_seq",
+        "idx_chunks_speaker",
+        "idx_dtw_term"
+      ],
+      "required_meta_keys": [
+        "schema_version",
+        "build_hash",
+        "embed_backend",
+        "embed_model",
+        "embed_url",
+        "meetings",
+        "chunks",
+        "raw_turns"
+      ]
+    }
+  }
+}

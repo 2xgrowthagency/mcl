@@ -33,17 +33,21 @@ WORD_RE = re.compile(r"[a-z0-9][a-z0-9_-]{1,}", re.IGNORECASE)
 ALLOWED_LOCAL_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
 
 
+ALLOWED_LOCAL_SCHEMES = frozenset({"http", "https"})
+
+
 class LocalOnlyViolationError(ValueError):
     """Raised if a remote (non-loopback) endpoint is supplied for local embeddings."""
 
 
 def assert_loopback_url(url: str) -> None:
     parsed = urllib.parse.urlparse(url)
+    scheme = (parsed.scheme or "").lower()
     host = (parsed.hostname or "").lower()
-    if host not in ALLOWED_LOCAL_HOSTS:
+    if scheme not in ALLOWED_LOCAL_SCHEMES or host not in ALLOWED_LOCAL_HOSTS:
         raise LocalOnlyViolationError(
             f"Refusing non-local embedding endpoint '{url}'. "
-            "Only loopback hosts (127.0.0.1, localhost, ::1) are allowed."
+            "Only http/https loopback hosts (127.0.0.1, localhost, ::1) are allowed."
         )
 
 
@@ -151,7 +155,7 @@ class CorpusIndex:
         self.db_path = db_path
         if not db_path.exists():
             raise FileNotFoundError(
-                f"Index not found at {db_path}. Run `mcf build` first."
+                f"Index not found at {db_path}. Run `qml build` first."
             )
         self.conn = sqlite3.connect(str(db_path))
         self.conn.row_factory = sqlite3.Row

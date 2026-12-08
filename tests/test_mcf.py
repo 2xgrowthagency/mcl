@@ -1,8 +1,9 @@
-"""Unit and integration tests for meeting-corpus-format (mcf)."""
+"""Unit and integration tests for QML (Quick Meeting Lookup) and legacy `mcf` alias."""
 
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -12,13 +13,14 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
+from mcf import SCHEMA_VERSION
 from mcf.builder import build_corpus
 from mcf.eval_harness import run_eval_suite
 from mcf.privacy import scan_repo_for_leaks
 from mcf.search import CorpusIndex, LocalOnlyViolationError, assert_loopback_url
 
 
-class TestMCF(unittest.TestCase):
+class TestQML(unittest.TestCase):
     def setUp(self) -> None:
         self.fixtures_dir = REPO_ROOT / "fixtures"
         self.source_dir = self.fixtures_dir / "corpus"
@@ -27,7 +29,8 @@ class TestMCF(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp1, tempfile.TemporaryDirectory() as tmp2:
             m1 = build_corpus(self.source_dir, Path(tmp1), embed_backend="tfidf")
             m2 = build_corpus(self.source_dir, Path(tmp2), embed_backend="tfidf")
-            self.assertEqual(m1["build_hash"], m2["build_hash"])
+            self.assertEqual(m1["schema_version"], SCHEMA_VERSION)
+            self.assertEqual(m1, m2)
             self.assertEqual(m1["meetings"], 12)
             self.assertGreater(m1["chunks"], 0)
             self.assertLess(m1["index_bytes"], 46080)
@@ -38,10 +41,16 @@ class TestMCF(unittest.TestCase):
     def test_local_only_embedding_guardrail(self) -> None:
         assert_loopback_url("http://127.0.0.1:11434")
         assert_loopback_url("http://localhost:11434")
-        with self.assertRaises(LocalOnlyViolationError):
-            assert_loopback_url("https://api.openai.com/v1/embeddings")
-        with self.assertRaises(LocalOnlyViolationError):
-            assert_loopback_url("https://embed.example.com")
+        assert_loopback_url("http://[::1]:11434")
+        for bad in (
+            "https://api.openai.com/v1/embeddings",
+            "https://embed.example.com",
+            "http://127.0.0.1.evil.test:11434",
+            "ftp://localhost:11434",
+            "file:///etc/passwd",
+        ):
+            with self.assertRaises(LocalOnlyViolationError):
+                assert_loopback_url(bad)
 
     def test_search_show_cite_roundtrip(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -71,24 +80,92 @@ class TestMCF(unittest.TestCase):
                 self.assertIsNotNone(ts_cite)
                 self.assertEqual(ts_cite["mid"], "900008")
 
-    def test_cli_end_to_end(self) -> None:
-        proc = subprocess.run(
-            [sys.executable, "-m", "mcf", "--root", str(self.fixtures_dir), "search", "Snowplow BAA", "--json"],
+    def test_bin_qml_and_bin_mcf_alias_end_to_end(self) -> None:
+        # Primary bin/qml entry point
+        proc_qml = subprocess.run(
+            [str(REPO_ROOT / "bin" / "qml"), "--root", str(self.fixtures_dir), "search", "Snowplow BAA", "--json"],
             cwd=str(REPO_ROOT),
             capture_output=True,
             text=True,
             check=True,
         )
-        data = json.loads(proc.stdout)
-        self.assertGreater(len(data["hits"]), 0)
+        data_qml = json.loads(proc_qml.stdout)
+        self.assertGreater(len(data_qml["hits"]), 0)
+
+        # Legacy bin/mcf alias produces identical search results
+        proc_mcf = subprocess.run(
+            [str(REPO_ROOT / "bin" / "mcf"), "--root", str(self.fixtures_dir), "search", "Snowplow BAA", "--json"],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        data_mcf = json.loads(proc_mcf.stdout)
+        self.assertEqual(data_qml["hits"], data_mcf["hits"])
+
+        # Module entry points python3 -m qml and python3 -m mcf both work
+        for mod in ("qml", "mcf"):
+            proc = subprocess.run(
+                [sys.executable, "-m", mod, "--version"],
+                cwd=str(REPO_ROOT),
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            self.assertIn("qml-v1", proc.stdout)
+
+        # QML_ROOT and legacy MCF_ROOT env vars both resolve root
+        for env_key in ("QML_ROOT", "MCF_ROOT"):
+            env = {k: v for k, v in os.environ.items() if k not in ("QML_ROOT", "MCF_ROOT")}
+            env[env_key] = str(self.fixtures_dir)
+            proc = subprocess.run(
+                [str(REPO_ROOT / "bin" / "qml"), "stats", "--json"],
+                cwd=str(REPO_ROOT),
+                env=env,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            stats = json.loads(proc.stdout)
+            self.assertEqual(stats["schema_version"], "qml-v1")
+
+    def test_cli_validate_and_help_text(self) -> None:
+        proc_help = subprocess.run(
+            [str(REPO_ROOT / "bin" / "qml")],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        self.assertIn("QML (Quick Meeting Lookup)", proc_help.stdout)
+        self.assertIn("qml build", proc_help.stdout)
+
+        proc_val = subprocess.run(
+            [str(REPO_ROOT / "bin" / "qml"), "--root", str(self.fixtures_dir), "validate", "--json"],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        val = json.loads(proc_val.stdout)
+        self.assertTrue(val["valid"], val.get("errors"))
 
     def test_synthetic_eval_suite(self) -> None:
         report = run_eval_suite(self.fixtures_dir, REPO_ROOT / "evals" / "synthetic_questions.json")
         self.assertEqual(report["question_count"], 24)
         by_name = {s["strategy"]: s for s in report["summary"]}
-        self.assertGreaterEqual(by_name["mcf-bm25"]["accuracy_pct"], 90.0)
-        self.assertGreaterEqual(by_name["mcf-hybrid"]["accuracy_pct"], 90.0)
-        self.assertLess(by_name["mcf-bm25"]["avg_tokens"], by_name["raw-json"]["avg_tokens"])
+        self.assertGreaterEqual(by_name["qml-bm25"]["accuracy_pct"], 90.0)
+        self.assertGreaterEqual(by_name["qml-hybrid"]["accuracy_pct"], 90.0)
+        self.assertLess(by_name["qml-bm25"]["avg_tokens"], by_name["raw-json"]["avg_tokens"])
+
+        # Legacy strategy names still accepted as aliases
+        legacy = run_eval_suite(
+            self.fixtures_dir,
+            REPO_ROOT / "evals" / "synthetic_questions.json",
+            strategies=("mcf-bm25",),
+        )
+        self.assertEqual(legacy["summary"][0]["strategy"], "mcf-bm25")
+        self.assertEqual(legacy["summary"][0]["passed"], by_name["qml-bm25"]["passed"])
 
     def test_privacy_scanner_passes_on_synthetic_repo(self) -> None:
         scan = scan_repo_for_leaks(REPO_ROOT, private_corpus_dir=None)

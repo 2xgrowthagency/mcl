@@ -1,10 +1,10 @@
-# Meeting Corpus Index (mcf-v1)
+# Quick Meeting Lookup Index (qml-v1)
 meetings: 12 | span: 2026-01-08..2026-03-27 | clients: 4 | chunks: 89
 layout: agent/cards/YYYY/<date>-<id>.md | agent/chunks/YYYY/<date>-<id>.jsonl
-cli: mcf search "<query>" | mcf show <id> | mcf cite <cid>
+cli: qml search "<query>" | qml show <id> | qml cite <cid>
 
 ## Clients
-northwind-roasters(3), cedarline-health(3), harborlight-logistics(3), kestrel-robotics(2), internal(1)
+cedarline-health(3), harborlight-logistics(3), northwind-roasters(3), kestrel-robotics(2), internal(1)
 
 ## Meetings[12]{id|date|client|ext|min|title}
 900001|2026-01-08|northwind-roasters|1|45|Northwind Roasters / Q1 Checkout & Subscripti…

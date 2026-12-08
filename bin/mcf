@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-import os
+"""Backward-compatible `mcf` CLI alias for QML (Quick Meeting Lookup)."""
+
 import sys
 from pathlib import Path
 
@@ -10,4 +11,4 @@ if str(REPO_ROOT) not in sys.path:
 from mcf.cli import main
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main(prog="mcf"))

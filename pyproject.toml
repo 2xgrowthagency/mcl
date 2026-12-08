@@ -4,14 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "meeting-corpus-format"
-version = "0.1.0"
-description = "Agent-first meeting corpus format, zero-dependency local CLI, and evaluation harness"
+version = "0.2.0"
+description = "QML (Quick Meeting Lookup) — deterministic local meeting index, zero-dependency CLI, and evaluation harness"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
 
 [project.scripts]
+qml = "mcf.cli:main"
 mcf = "mcf.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["mcf*"]
+include = ["mcf*", "qml*"]
