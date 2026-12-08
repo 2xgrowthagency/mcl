@@ -2,13 +2,9 @@
 
 An open-sourceable, local-first, deterministic format, CLI (`qml`), and evaluation harness for private meeting archives.
 
-Inspired by [`gh-axi`](https://github.com/2xgrowthagency/gh-axi) (compact, token-cheap agent CLI defaults) and [`runneth-tools/corpus-search`](https://github.com/runneth-tools/corpus-search) (single-file SQLite + hybrid BM25/vector retrieval with zero external infrastructure).
-
-> **Backward compatibility:** QML was originally prototyped as `mcf` (`meeting-corpus-format`). `bin/mcf`, `python3 -m mcf`, and the `MCF_ROOT` environment variable remain working aliases for `bin/qml`, `python3 -m qml`, and `QML_ROOT`.
-
 ## Why
 
-Raw meeting exports (such as Fathom JSON archives) are designed for backup, not agent consumption:
+Raw meeting exports are designed for backup, not agent consumption:
 - A single 60-minute call produces ~250 KB of repetitive JSON (~65,000 tokens).
 - Summary bullets repeat 90-character share URLs dozens of times per meeting.
 - Finding "which meeting decided X", "what client Y committed to", or "when Z was last discussed" forces agents to burn thousands of tokens grepping raw JSON files.
@@ -31,9 +27,9 @@ The versioned output contract is defined in [`specs/qml-v1.md`](specs/qml-v1.md)
 ## Privacy & Local-Only Invariants
 
 - **Raw exports stay untouched.** Everything in `agent/` can be deleted and rebuilt byte-for-byte deterministically in seconds via `qml build`.
-- **Zero hosted APIs.** No OpenAI, Cohere, or cloud search calls. Core build and search (`--embed tfidf` and `--embed none`) make zero network calls and use only Python 3.10+ stdlib + SQLite FTS5.
-- **Loopback-only neural option.** Optional local Ollama embeddings (`--embed ollama`) strictly enforce `http`/`https` loopback URLs (`127.0.0.1` / `localhost` / `::1`) and refuse remote endpoints.
-- **Synthetic-only repository.** This repository contains 100% synthetic fixture meetings (`*.test` domains) and includes `mcf/privacy.py` to scan repos against private blocklists before open-sourcing.
+- **Zero hosted APIs.** No hosted embedding, LLM, or cloud search calls. Core build and search (`--embed tfidf` and `--embed none`) make zero network calls and use only Python 3.10+ stdlib + SQLite FTS5.
+- **Loopback-only neural option.** Optional local Ollama embeddings (`--embed ollama`) strictly enforce `http`/`https` loopback URLs (`127.0.0.1` / `localhost` / `::1`), pin validated loopback IPs across redirects, disable proxies, and refuse remote endpoints.
+- **Synthetic-only repository.** This repository contains 100% synthetic fixture meetings (`*.test` domains) and includes a local privacy scanner to check repositories against private blocklists before publishing.
 
 ## Quickstart
 
@@ -59,10 +55,9 @@ Requires **Python 3.10+** (zero third-party packages required).
 
 # 6. Verify any citation ID (<id>#cNNN or <id>@MM:SS) against verbatim transcript turns
 ./bin/qml --root fixtures cite 900001#c003 --context 2
-
-# Legacy alias still works identically
-./bin/mcf --root fixtures search "Stripe Checkout" --limit 5
 ```
+
+> **Usage note:** `mcf` remains supported as a legacy CLI alias for `qml`.
 
 ### Example CLI Output
 
@@ -76,6 +71,11 @@ help[2]:
   qml show 900001                 # inspect compact card (decisions/actions/quotes)
   qml cite 900008#c003 --context 2   # verify verbatim transcript turn
 ```
+
+## Supported Export Formats
+
+- **Currently supported:** Fathom JSON exports (`corpus/YYYY/<meeting_id>/{meeting,summary,transcript}.json`), as specified in [`specs/qml-v1.md`](specs/qml-v1.md).
+- **Planned:** Other meeting tools and export formats can be added through the input format/adapter layer while targeting the same `qml-v1` `agent/` output contract.
 
 ## Evaluation Harness
 
