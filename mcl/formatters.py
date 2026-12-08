@@ -1,4 +1,4 @@
-"""Compact gh-axi-style TOON output formatters for QML (Quick Meeting Lookup) CLI."""
+"""Compact TOON output formatters for MCL (Meeting Corpus Lookup) CLI."""
 
 from __future__ import annotations
 
@@ -34,8 +34,8 @@ def format_index(rows: list[dict[str, Any]], total: int, quiet: bool = False) ->
         )
     if not quiet:
         lines.append("help[2]:")
-        lines.append("  qml show <id>                  # inspect compact meeting card")
-        lines.append('  qml search "<query>" --limit 8 # search across cards and speaker turns')
+        lines.append("  mcl show <id>                  # inspect compact meeting card")
+        lines.append('  mcl search "<query>" --limit 8 # search across cards and speaker turns')
     return "\n".join(lines)
 
 
@@ -48,8 +48,8 @@ def format_search(result: dict[str, Any], quiet: bool = False) -> str:
         lines.append("results[0]: (no matches)")
         if not quiet:
             lines.append("help[2]:")
-            lines.append('  qml search "<broader query>" --hybrid   # retry with local vector hybrid')
-            lines.append("  qml index --limit 30                    # browse meetings by date/client")
+            lines.append('  mcl search "<broader query>" --hybrid   # retry with local vector hybrid')
+            lines.append("  mcl index --limit 30                    # browse meetings by date/client")
         return "\n".join(lines)
 
     lines.append(f"results[{len(hits)}]{{cid,date,client,speaker,ts,score,snippet}}:")
@@ -72,8 +72,8 @@ def format_search(result: dict[str, Any], quiet: bool = False) -> str:
         first_mid = hits[0]["mid"]
         first_chunk = next((h["cid"] for h in hits if "#" in h["cid"]), f"{first_mid}#c001")
         lines.append("help[2]:")
-        lines.append(f"  qml show {first_mid}                 # inspect compact card (decisions/actions/quotes)")
-        lines.append(f"  qml cite {first_chunk} --context 2   # verify verbatim transcript turn")
+        lines.append(f"  mcl show {first_mid}                 # inspect compact card (decisions/actions/quotes)")
+        lines.append(f"  mcl cite {first_chunk} --context 2   # verify verbatim transcript turn")
     return "\n".join(lines)
 
 
@@ -124,8 +124,8 @@ def format_show(
     if not quiet:
         card_md += (
             "\nhelp[2]:\n"
-            f"  qml cite {meeting['mid']}#c001 --context 2   # inspect verbatim transcript turns\n"
-            f"  qml show {meeting['mid']} --section decisions --full"
+            f"  mcl cite {meeting['mid']}#c001 --context 2   # inspect verbatim transcript turns\n"
+            f"  mcl show {meeting['mid']} --section decisions --full"
         )
     return card_md
 
@@ -141,8 +141,8 @@ def format_cite(res: dict[str, Any], quiet: bool = False) -> str:
         lines.append(f"  {mark} [{t['cid']} @{t['ts']}] {role}: {t['text']}")
     if not quiet:
         lines.append("help[2]:")
-        lines.append(f"  qml show {res['mid']}                      # view full meeting card")
-        lines.append(f"  qml cite {res['citation']} --context 4     # expand surrounding turns")
+        lines.append(f"  mcl show {res['mid']}                      # view full meeting card")
+        lines.append(f"  mcl cite {res['citation']} --context 4     # expand surrounding turns")
     return "\n".join(lines)
 
 

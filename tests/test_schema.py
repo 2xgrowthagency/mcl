@@ -1,4 +1,4 @@
-"""Schema contract, determinism, and local-only build tests for QML v1 (`qml-v1`)."""
+"""Schema contract, determinism, and local-only build tests for MCL v1 (`mcl-v1`)."""
 
 from __future__ import annotations
 
@@ -19,9 +19,9 @@ from unittest import mock
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
-from mcf.builder import build_corpus
-from mcf.schema import DEFAULT_SPEC_FILE, load_spec, validate_output_contract
-from mcf.search import (
+from mcl.builder import build_corpus
+from mcl.schema import DEFAULT_SPEC_FILE, load_spec, validate_output_contract
+from mcl.search import (
     CorpusIndex,
     LocalOnlyViolationError,
     assert_loopback_url,
@@ -38,17 +38,16 @@ def _tree_sha256(root: Path) -> dict[str, str]:
     return out
 
 
-class TestQMLSchemaAndDeterminism(unittest.TestCase):
+class TestMCLSchemaAndDeterminism(unittest.TestCase):
     def setUp(self) -> None:
         self.fixtures_dir = REPO_ROOT / "fixtures"
         self.source_dir = self.fixtures_dir / "corpus"
 
     def test_versioned_spec_files_exist_and_valid(self) -> None:
         self.assertTrue(DEFAULT_SPEC_FILE.exists())
-        self.assertTrue((REPO_ROOT / "specs" / "qml-v1.md").exists())
+        self.assertTrue((REPO_ROOT / "specs" / "mcl-v1.md").exists())
         spec = load_spec()
-        self.assertEqual(spec["schema_version"], "qml-v1")
-        self.assertIn("mcf-v1", spec["compatible_legacy_versions"])
+        self.assertEqual(spec["schema_version"], "mcl-v1")
         for section in ("manifest", "chunk", "card", "index_md", "sqlite"):
             self.assertIn(section, spec["$defs"])
 
@@ -101,7 +100,7 @@ class TestQMLSchemaAndDeterminism(unittest.TestCase):
 
     def test_build_and_search_make_zero_network_calls(self) -> None:
         def _forbid_network(*args, **kwargs):
-            raise AssertionError(f"Network access forbidden in local QML build/search: {args} {kwargs}")
+            raise AssertionError(f"Network access forbidden in local MCL build/search: {args} {kwargs}")
 
         with (
             mock.patch.object(socket, "create_connection", side_effect=_forbid_network),
@@ -386,7 +385,7 @@ class TestQMLSchemaAndDeterminism(unittest.TestCase):
 
             # Wrong schema_version must fail
             bad = dict(orig)
-            bad["schema_version"] = "mcf-v1"
+            bad["schema_version"] = "legacy-v0"
             mpath.write_text(json.dumps(bad, indent=2) + "\n", encoding="utf-8")
             res = validate_output_contract(out_dir)
             self.assertFalse(res["valid"])
@@ -399,7 +398,7 @@ class TestQMLSchemaAndDeterminism(unittest.TestCase):
             build_corpus(self.source_dir, out_dir, embed_backend="tfidf")
             idx_path = out_dir / "INDEX.md"
             idx_path.write_text(
-                idx_path.read_text(encoding="utf-8").replace("qml-v1", "broken-v0", 1),
+                idx_path.read_text(encoding="utf-8").replace("mcl-v1", "broken-v0", 1),
                 encoding="utf-8",
             )
             res = validate_output_contract(out_dir)

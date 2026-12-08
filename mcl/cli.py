@@ -1,7 +1,4 @@
-"""CLI entry point for `qml` (Quick Meeting Lookup) — compact, token-cheap agent interface.
-
-`mcf` remains supported as a backward-compatible alias.
-"""
+"""CLI entry point for `mcl` (Meeting Corpus Lookup) — compact, token-cheap agent interface."""
 
 from __future__ import annotations
 
@@ -12,9 +9,9 @@ import sys
 import time
 from pathlib import Path
 
-from mcf import SCHEMA_VERSION, __version__
-from mcf.builder import build_corpus
-from mcf.formatters import (
+from mcl import SCHEMA_VERSION, __version__
+from mcl.builder import build_corpus
+from mcl.formatters import (
     format_cite,
     format_index,
     format_search,
@@ -22,14 +19,14 @@ from mcf.formatters import (
     format_stats,
     format_validation,
 )
-from mcf.schema import validate_output_contract
-from mcf.search import CorpusIndex
+from mcl.schema import validate_output_contract
+from mcl.search import CorpusIndex
 
 
 def _resolve_root(explicit_root: str | None) -> Path:
     if explicit_root:
         return Path(explicit_root).expanduser().resolve()
-    env_root = os.environ.get("QML_ROOT") or os.environ.get("MCF_ROOT")
+    env_root = os.environ.get("MCL_ROOT")
     if env_root:
         return Path(env_root).expanduser().resolve()
     cwd = Path.cwd().resolve()
@@ -40,18 +37,21 @@ def _resolve_root(explicit_root: str | None) -> Path:
     return cwd
 
 
-def build_parser(prog: str = "qml") -> argparse.ArgumentParser:
+def build_parser(prog: str = "mcl") -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog=prog,
-        description="QML (Quick Meeting Lookup) — deterministic local meeting index & search CLI",
+        description="MCL (Meeting Corpus Lookup) — deterministic local meeting index & search CLI",
     )
     p.add_argument(
         "-v",
         "--version",
         action="version",
-        version=f"qml {__version__} ({SCHEMA_VERSION})",
+        version=f"mcl {__version__} ({SCHEMA_VERSION})",
     )
-    p.add_argument("--root", help="Corpus repository root (default: QML_ROOT, MCF_ROOT, or cwd)")
+    p.add_argument(
+        "--root",
+        help="Corpus repository root (default: MCL_ROOT or cwd)",
+    )
 
     sub = p.add_subparsers(dest="cmd")
 
@@ -71,7 +71,7 @@ def build_parser(prog: str = "qml") -> argparse.ArgumentParser:
     pb.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON manifest")
 
     # validate
-    pv = sub.add_parser("validate", help="Validate agent/ outputs against the versioned qml-v1 contract")
+    pv = sub.add_parser("validate", help="Validate agent/ outputs against the versioned mcl-v1 contract")
     pv.add_argument("--out", default="agent", help="Generated agent layer dir (default: agent)")
     pv.add_argument(
         "--no-sqlite",
@@ -134,12 +134,12 @@ def build_parser(prog: str = "qml") -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None, prog: str | None = None) -> int:
-    resolved_prog = prog or "qml"
+    resolved_prog = prog or "mcl"
     parser = build_parser(prog=resolved_prog)
     args = parser.parse_args(argv)
     if not args.cmd:
         print(
-            f"QML (Quick Meeting Lookup) — {SCHEMA_VERSION}\n"
+            f"MCL (Meeting Corpus Lookup) — {SCHEMA_VERSION}\n"
             f"usage: {resolved_prog} [--root DIR] <command> [args]\n"
             "commands[7]:\n"
             "  build, validate, index, search, show, cite, stats\n"
@@ -194,7 +194,7 @@ def main(argv: list[str] | None = None, prog: str | None = None) -> int:
     if args.cmd == "stats":
         manifest_path = root / "agent" / "manifest.json"
         if not manifest_path.exists():
-            print(f"error: manifest not found at {manifest_path}. Run `qml build` first.", file=sys.stderr)
+            print(f"error: manifest not found at {manifest_path}. Run `mcl build` first.", file=sys.stderr)
             return 1
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         if args.as_json:

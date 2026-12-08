@@ -37,6 +37,222 @@
         "display_name": "Samir Patel",
         "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
       },
+      "text": "Walking through the regional corridor capacity report with the operations desk, corridor transit-time estimates tracked within half a day of realized delivery timestamps across standard dry-van routes during the winter weather stretch.",
+      "timestamp": "00:00:20"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "On top of that, dock appointment lead times improved across three regional cross-dock hubs after dispatchers standardized cut-off notices in the broker confirmation view.",
+      "timestamp": "00:00:29"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Let's keep those replay tests running nightly so idempotency regressions never sneak in.",
+      "timestamp": "00:00:38"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Looking across the dispatch operations board from the past two weeks, billing export reconciliation scripts matched ninety-nine point six percent of linehaul invoices automatically, flagging only manual detention adjustments for review.",
+      "timestamp": "00:00:47"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, dashboard pagination queries dropped from four hundred milliseconds to thirty-five milliseconds after adding a composite index on dispatch date and corridor code.",
+      "timestamp": "00:00:56"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Let's keep those replay tests running nightly so idempotency regressions never sneak in.",
+      "timestamp": "00:01:05"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Walking through the regional corridor capacity report with the operations desk, dashboard pagination queries dropped from four hundred milliseconds to thirty-five milliseconds after adding a composite index on dispatch date and corridor code.",
+      "timestamp": "00:01:14"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, load-weight validation rules caught malformed pallet dimension entries before submission, cutting down manual dispatcher corrections by nearly a third.",
+      "timestamp": "00:01:23"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Dispatch leads will appreciate seeing fewer manual dimension fixes in the morning queue.",
+      "timestamp": "00:01:32"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Checking the staging integration test suite for shipment status webhooks, automated retry queues handled intermittent upstream carrier maintenance windows gracefully, draining delayed status updates within ninety seconds once endpoints recovered.",
+      "timestamp": "00:01:42"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "On top of that, synthetic shipment replay tests verified that duplicate webhook deliveries remain idempotent across concurrent worker processes in staging.",
+      "timestamp": "00:01:51"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "I will capture those broker documentation notes for the next portal release changelog.",
+      "timestamp": "00:02:00"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Reviewing the broker portal latency graphs from peak morning volume, billing export reconciliation scripts matched ninety-nine point six percent of linehaul invoices automatically, flagging only manual detention adjustments for review.",
+      "timestamp": "00:02:09"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, monitoring alerts on worker queue depth remained green throughout the end-of-month volume surge, giving us comfortable headroom for Q2 growth.",
+      "timestamp": "00:02:18"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Makes sense to keep corridor transit estimates calibrated every month as seasonal volume shifts.",
+      "timestamp": "00:02:27"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Comparing quote turnaround metrics across our Northeast and Midwest corridors, synthetic shipment replay tests verified that duplicate webhook deliveries remain idempotent across concurrent worker processes in staging.",
+      "timestamp": "00:02:36"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, dock appointment lead times improved across three regional cross-dock hubs after dispatchers standardized cut-off notices in the broker confirmation view.",
+      "timestamp": "00:02:45"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Let's keep those replay tests running nightly so idempotency regressions never sneak in.",
+      "timestamp": "00:02:55"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "From our routine warehouse dock scheduling sync earlier this morning, broker onboarding documentation now walks through multi-stop quote formatting with concrete JSON payload examples and clear error code descriptions.",
+      "timestamp": "00:03:04"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "On top of that, synthetic shipment replay tests verified that duplicate webhook deliveries remain idempotent across concurrent worker processes in staging.",
+      "timestamp": "00:03:13"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Dispatch leads will appreciate seeing fewer manual dimension fixes in the morning queue.",
+      "timestamp": "00:03:22"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Walking through the regional corridor capacity report with the operations desk, broker search filters for liftgate and appointment delivery accessorials held steady under peak Monday morning traffic with zero timeout spikes on the gateway.",
+      "timestamp": "00:03:31"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, broker onboarding documentation now walks through multi-stop quote formatting with concrete JSON payload examples and clear error code descriptions.",
+      "timestamp": "00:03:40"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Nice improvement on dashboard pagination\u2014brokers notice immediately when the table snaps open.",
+      "timestamp": "00:03:49"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Walking through the regional corridor capacity report with the operations desk, dock appointment lead times improved across three regional cross-dock hubs after dispatchers standardized cut-off notices in the broker confirmation view.",
+      "timestamp": "00:03:58"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, monitoring alerts on worker queue depth remained green throughout the end-of-month volume surge, giving us comfortable headroom for Q2 growth.",
+      "timestamp": "00:04:08"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "I will capture those broker documentation notes for the next portal release changelog.",
+      "timestamp": "00:04:17"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
       "text": "Brokers abandon our quote widget because waiting fourteen seconds for six LTL carriers feels broken.",
       "timestamp": "00:04:35"
     },
@@ -47,6 +263,494 @@
       },
       "text": "Every single carrier lookup currently runs sequentially one after another.",
       "timestamp": "00:04:40"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Checking the staging integration test suite for shipment status webhooks, synthetic shipment replay tests verified that duplicate webhook deliveries remain idempotent across concurrent worker processes in staging.",
+      "timestamp": "00:04:55"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "On top of that, billing export reconciliation scripts matched ninety-nine point six percent of linehaul invoices automatically, flagging only manual detention adjustments for review.",
+      "timestamp": "00:05:04"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Good to know the retry queue absorbed the weekend carrier maintenance window cleanly.",
+      "timestamp": "00:05:13"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Reviewing the broker portal latency graphs from peak morning volume, load-weight validation rules caught malformed pallet dimension entries before submission, cutting down manual dispatcher corrections by nearly a third.",
+      "timestamp": "00:05:22"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, dock appointment lead times improved across three regional cross-dock hubs after dispatchers standardized cut-off notices in the broker confirmation view.",
+      "timestamp": "00:05:31"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Good to know the retry queue absorbed the weekend carrier maintenance window cleanly.",
+      "timestamp": "00:05:40"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Reviewing the broker portal latency graphs from peak morning volume, corridor transit-time estimates tracked within half a day of realized delivery timestamps across standard dry-van routes during the winter weather stretch.",
+      "timestamp": "00:05:49"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, load-weight validation rules caught malformed pallet dimension entries before submission, cutting down manual dispatcher corrections by nearly a third.",
+      "timestamp": "00:05:59"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "I will capture those broker documentation notes for the next portal release changelog.",
+      "timestamp": "00:06:08"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "From our routine warehouse dock scheduling sync earlier this morning, broker onboarding documentation now walks through multi-stop quote formatting with concrete JSON payload examples and clear error code descriptions.",
+      "timestamp": "00:06:17"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "On top of that, broker onboarding documentation now walks through multi-stop quote formatting with concrete JSON payload examples and clear error code descriptions.",
+      "timestamp": "00:06:26"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Good to know the retry queue absorbed the weekend carrier maintenance window cleanly.",
+      "timestamp": "00:06:35"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Looking across the dispatch operations board from the past two weeks, billing export reconciliation scripts matched ninety-nine point six percent of linehaul invoices automatically, flagging only manual detention adjustments for review.",
+      "timestamp": "00:06:44"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, dock appointment lead times improved across three regional cross-dock hubs after dispatchers standardized cut-off notices in the broker confirmation view.",
+      "timestamp": "00:06:53"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Dispatch leads will appreciate seeing fewer manual dimension fixes in the morning queue.",
+      "timestamp": "00:07:02"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Checking the staging integration test suite for shipment status webhooks, automated retry queues handled intermittent upstream carrier maintenance windows gracefully, draining delayed status updates within ninety seconds once endpoints recovered.",
+      "timestamp": "00:07:12"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, dashboard pagination queries dropped from four hundred milliseconds to thirty-five milliseconds after adding a composite index on dispatch date and corridor code.",
+      "timestamp": "00:07:21"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Dispatch leads will appreciate seeing fewer manual dimension fixes in the morning queue.",
+      "timestamp": "00:07:30"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Comparing quote turnaround metrics across our Northeast and Midwest corridors, dashboard pagination queries dropped from four hundred milliseconds to thirty-five milliseconds after adding a composite index on dispatch date and corridor code.",
+      "timestamp": "00:07:39"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "On top of that, broker search filters for liftgate and appointment delivery accessorials held steady under peak Monday morning traffic with zero timeout spikes on the gateway.",
+      "timestamp": "00:07:48"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Good to know the retry queue absorbed the weekend carrier maintenance window cleanly.",
+      "timestamp": "00:07:57"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Reviewing the broker portal latency graphs from peak morning volume, monitoring alerts on worker queue depth remained green throughout the end-of-month volume surge, giving us comfortable headroom for Q2 growth.",
+      "timestamp": "00:08:06"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, billing export reconciliation scripts matched ninety-nine point six percent of linehaul invoices automatically, flagging only manual detention adjustments for review.",
+      "timestamp": "00:08:15"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Good to know the retry queue absorbed the weekend carrier maintenance window cleanly.",
+      "timestamp": "00:08:25"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Comparing quote turnaround metrics across our Northeast and Midwest corridors, monitoring alerts on worker queue depth remained green throughout the end-of-month volume surge, giving us comfortable headroom for Q2 growth.",
+      "timestamp": "00:08:34"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, corridor transit-time estimates tracked within half a day of realized delivery timestamps across standard dry-van routes during the winter weather stretch.",
+      "timestamp": "00:08:43"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Makes sense to keep corridor transit estimates calibrated every month as seasonal volume shifts.",
+      "timestamp": "00:08:52"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Checking the staging integration test suite for shipment status webhooks, dock appointment lead times improved across three regional cross-dock hubs after dispatchers standardized cut-off notices in the broker confirmation view.",
+      "timestamp": "00:09:01"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "On top of that, billing export reconciliation scripts matched ninety-nine point six percent of linehaul invoices automatically, flagging only manual detention adjustments for review.",
+      "timestamp": "00:09:10"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Dispatch leads will appreciate seeing fewer manual dimension fixes in the morning queue.",
+      "timestamp": "00:09:19"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Reviewing the broker portal latency graphs from peak morning volume, billing export reconciliation scripts matched ninety-nine point six percent of linehaul invoices automatically, flagging only manual detention adjustments for review.",
+      "timestamp": "00:09:28"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, broker onboarding documentation now walks through multi-stop quote formatting with concrete JSON payload examples and clear error code descriptions.",
+      "timestamp": "00:09:38"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Good to know the retry queue absorbed the weekend carrier maintenance window cleanly.",
+      "timestamp": "00:09:47"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Looking across the dispatch operations board from the past two weeks, broker search filters for liftgate and appointment delivery accessorials held steady under peak Monday morning traffic with zero timeout spikes on the gateway.",
+      "timestamp": "00:09:56"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, broker onboarding documentation now walks through multi-stop quote formatting with concrete JSON payload examples and clear error code descriptions.",
+      "timestamp": "00:10:05"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Good to know the retry queue absorbed the weekend carrier maintenance window cleanly.",
+      "timestamp": "00:10:14"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "From our routine warehouse dock scheduling sync earlier this morning, broker search filters for liftgate and appointment delivery accessorials held steady under peak Monday morning traffic with zero timeout spikes on the gateway.",
+      "timestamp": "00:10:23"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "On top of that, load-weight validation rules caught malformed pallet dimension entries before submission, cutting down manual dispatcher corrections by nearly a third.",
+      "timestamp": "00:10:32"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Makes sense to keep corridor transit estimates calibrated every month as seasonal volume shifts.",
+      "timestamp": "00:10:41"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Walking through the regional corridor capacity report with the operations desk, broker search filters for liftgate and appointment delivery accessorials held steady under peak Monday morning traffic with zero timeout spikes on the gateway.",
+      "timestamp": "00:10:50"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, billing export reconciliation scripts matched ninety-nine point six percent of linehaul invoices automatically, flagging only manual detention adjustments for review.",
+      "timestamp": "00:11:00"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "I will capture those broker documentation notes for the next portal release changelog.",
+      "timestamp": "00:11:09"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Comparing quote turnaround metrics across our Northeast and Midwest corridors, load-weight validation rules caught malformed pallet dimension entries before submission, cutting down manual dispatcher corrections by nearly a third.",
+      "timestamp": "00:11:18"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, broker search filters for liftgate and appointment delivery accessorials held steady under peak Monday morning traffic with zero timeout spikes on the gateway.",
+      "timestamp": "00:11:27"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Nice improvement on dashboard pagination\u2014brokers notice immediately when the table snaps open.",
+      "timestamp": "00:11:36"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Checking the staging integration test suite for shipment status webhooks, broker onboarding documentation now walks through multi-stop quote formatting with concrete JSON payload examples and clear error code descriptions.",
+      "timestamp": "00:11:45"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "On top of that, monitoring alerts on worker queue depth remained green throughout the end-of-month volume surge, giving us comfortable headroom for Q2 growth.",
+      "timestamp": "00:11:54"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Dispatch leads will appreciate seeing fewer manual dimension fixes in the morning queue.",
+      "timestamp": "00:12:03"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "From our routine warehouse dock scheduling sync earlier this morning, broker search filters for liftgate and appointment delivery accessorials held steady under peak Monday morning traffic with zero timeout spikes on the gateway.",
+      "timestamp": "00:12:13"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, load-weight validation rules caught malformed pallet dimension entries before submission, cutting down manual dispatcher corrections by nearly a third.",
+      "timestamp": "00:12:22"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Dispatch leads will appreciate seeing fewer manual dimension fixes in the morning queue.",
+      "timestamp": "00:12:31"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Checking the staging integration test suite for shipment status webhooks, synthetic shipment replay tests verified that duplicate webhook deliveries remain idempotent across concurrent worker processes in staging.",
+      "timestamp": "00:12:40"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, corridor transit-time estimates tracked within half a day of realized delivery timestamps across standard dry-van routes during the winter weather stretch.",
+      "timestamp": "00:12:49"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "I will capture those broker documentation notes for the next portal release changelog.",
+      "timestamp": "00:12:58"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Checking the staging integration test suite for shipment status webhooks, automated retry queues handled intermittent upstream carrier maintenance windows gracefully, draining delayed status updates within ninety seconds once endpoints recovered.",
+      "timestamp": "00:13:07"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "On top of that, dock appointment lead times improved across three regional cross-dock hubs after dispatchers standardized cut-off notices in the broker confirmation view.",
+      "timestamp": "00:13:16"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Dispatch leads will appreciate seeing fewer manual dimension fixes in the morning queue.",
+      "timestamp": "00:13:26"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Reviewing the broker portal latency graphs from peak morning volume, automated retry queues handled intermittent upstream carrier maintenance windows gracefully, draining delayed status updates within ninety seconds once endpoints recovered.",
+      "timestamp": "00:13:35"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, synthetic shipment replay tests verified that duplicate webhook deliveries remain idempotent across concurrent worker processes in staging.",
+      "timestamp": "00:13:44"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Dispatch leads will appreciate seeing fewer manual dimension fixes in the morning queue.",
+      "timestamp": "00:13:53"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Checking the staging integration test suite for shipment status webhooks, automated retry queues handled intermittent upstream carrier maintenance windows gracefully, draining delayed status updates within ninety seconds once endpoints recovered.",
+      "timestamp": "00:14:02"
     },
     {
       "speaker": {
@@ -74,6 +778,358 @@
     },
     {
       "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, automated retry queues handled intermittent upstream carrier maintenance windows gracefully, draining delayed status updates within ninety seconds once endpoints recovered.",
+      "timestamp": "00:15:00"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Dispatch leads will appreciate seeing fewer manual dimension fixes in the morning queue.",
+      "timestamp": "00:15:09"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "From our routine warehouse dock scheduling sync earlier this morning, broker onboarding documentation now walks through multi-stop quote formatting with concrete JSON payload examples and clear error code descriptions.",
+      "timestamp": "00:15:18"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "On top of that, load-weight validation rules caught malformed pallet dimension entries before submission, cutting down manual dispatcher corrections by nearly a third.",
+      "timestamp": "00:15:27"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Let's keep those replay tests running nightly so idempotency regressions never sneak in.",
+      "timestamp": "00:15:37"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Reviewing the broker portal latency graphs from peak morning volume, broker search filters for liftgate and appointment delivery accessorials held steady under peak Monday morning traffic with zero timeout spikes on the gateway.",
+      "timestamp": "00:15:46"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, dashboard pagination queries dropped from four hundred milliseconds to thirty-five milliseconds after adding a composite index on dispatch date and corridor code.",
+      "timestamp": "00:15:55"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Good to know the retry queue absorbed the weekend carrier maintenance window cleanly.",
+      "timestamp": "00:16:04"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Walking through the regional corridor capacity report with the operations desk, automated retry queues handled intermittent upstream carrier maintenance windows gracefully, draining delayed status updates within ninety seconds once endpoints recovered.",
+      "timestamp": "00:16:13"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, broker onboarding documentation now walks through multi-stop quote formatting with concrete JSON payload examples and clear error code descriptions.",
+      "timestamp": "00:16:22"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Dispatch leads will appreciate seeing fewer manual dimension fixes in the morning queue.",
+      "timestamp": "00:16:31"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Looking across the dispatch operations board from the past two weeks, monitoring alerts on worker queue depth remained green throughout the end-of-month volume surge, giving us comfortable headroom for Q2 growth.",
+      "timestamp": "00:16:40"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "On top of that, load-weight validation rules caught malformed pallet dimension entries before submission, cutting down manual dispatcher corrections by nearly a third.",
+      "timestamp": "00:16:50"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Good to know the retry queue absorbed the weekend carrier maintenance window cleanly.",
+      "timestamp": "00:16:59"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Looking across the dispatch operations board from the past two weeks, corridor transit-time estimates tracked within half a day of realized delivery timestamps across standard dry-van routes during the winter weather stretch.",
+      "timestamp": "00:17:08"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, monitoring alerts on worker queue depth remained green throughout the end-of-month volume surge, giving us comfortable headroom for Q2 growth.",
+      "timestamp": "00:17:17"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Good to know the retry queue absorbed the weekend carrier maintenance window cleanly.",
+      "timestamp": "00:17:26"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Looking across the dispatch operations board from the past two weeks, broker search filters for liftgate and appointment delivery accessorials held steady under peak Monday morning traffic with zero timeout spikes on the gateway.",
+      "timestamp": "00:17:35"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, automated retry queues handled intermittent upstream carrier maintenance windows gracefully, draining delayed status updates within ninety seconds once endpoints recovered.",
+      "timestamp": "00:17:44"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Good to know the retry queue absorbed the weekend carrier maintenance window cleanly.",
+      "timestamp": "00:17:53"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Looking across the dispatch operations board from the past two weeks, dashboard pagination queries dropped from four hundred milliseconds to thirty-five milliseconds after adding a composite index on dispatch date and corridor code.",
+      "timestamp": "00:18:03"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "On top of that, load-weight validation rules caught malformed pallet dimension entries before submission, cutting down manual dispatcher corrections by nearly a third.",
+      "timestamp": "00:18:12"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "I will capture those broker documentation notes for the next portal release changelog.",
+      "timestamp": "00:18:21"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Comparing quote turnaround metrics across our Northeast and Midwest corridors, dashboard pagination queries dropped from four hundred milliseconds to thirty-five milliseconds after adding a composite index on dispatch date and corridor code.",
+      "timestamp": "00:18:30"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, billing export reconciliation scripts matched ninety-nine point six percent of linehaul invoices automatically, flagging only manual detention adjustments for review.",
+      "timestamp": "00:18:39"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Nice improvement on dashboard pagination\u2014brokers notice immediately when the table snaps open.",
+      "timestamp": "00:18:48"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "From our routine warehouse dock scheduling sync earlier this morning, billing export reconciliation scripts matched ninety-nine point six percent of linehaul invoices automatically, flagging only manual detention adjustments for review.",
+      "timestamp": "00:18:57"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, dock appointment lead times improved across three regional cross-dock hubs after dispatchers standardized cut-off notices in the broker confirmation view.",
+      "timestamp": "00:19:06"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Let's keep those replay tests running nightly so idempotency regressions never sneak in.",
+      "timestamp": "00:19:16"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Comparing quote turnaround metrics across our Northeast and Midwest corridors, synthetic shipment replay tests verified that duplicate webhook deliveries remain idempotent across concurrent worker processes in staging.",
+      "timestamp": "00:19:25"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "On top of that, broker onboarding documentation now walks through multi-stop quote formatting with concrete JSON payload examples and clear error code descriptions.",
+      "timestamp": "00:19:34"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Dispatch leads will appreciate seeing fewer manual dimension fixes in the morning queue.",
+      "timestamp": "00:19:43"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Looking across the dispatch operations board from the past two weeks, load-weight validation rules caught malformed pallet dimension entries before submission, cutting down manual dispatcher corrections by nearly a third.",
+      "timestamp": "00:19:52"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, automated retry queues handled intermittent upstream carrier maintenance windows gracefully, draining delayed status updates within ninety seconds once endpoints recovered.",
+      "timestamp": "00:20:01"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Let's keep those replay tests running nightly so idempotency regressions never sneak in.",
+      "timestamp": "00:20:10"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Walking through the regional corridor capacity report with the operations desk, dock appointment lead times improved across three regional cross-dock hubs after dispatchers standardized cut-off notices in the broker confirmation view.",
+      "timestamp": "00:20:19"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, dock appointment lead times improved across three regional cross-dock hubs after dispatchers standardized cut-off notices in the broker confirmation view.",
+      "timestamp": "00:20:28"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Good to know the retry queue absorbed the weekend carrier maintenance window cleanly.",
+      "timestamp": "00:20:38"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Checking the staging integration test suite for shipment status webhooks, load-weight validation rules caught malformed pallet dimension entries before submission, cutting down manual dispatcher corrections by nearly a third.",
+      "timestamp": "00:20:47"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "On top of that, monitoring alerts on worker queue depth remained green throughout the end-of-month volume surge, giving us comfortable headroom for Q2 growth.",
+      "timestamp": "00:20:56"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Nice improvement on dashboard pagination\u2014brokers notice immediately when the table snaps open.",
+      "timestamp": "00:21:05"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Reviewing the broker portal latency graphs from peak morning volume, dashboard pagination queries dropped from four hundred milliseconds to thirty-five milliseconds after adding a composite index on dispatch date and corridor code.",
+      "timestamp": "00:21:14"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, synthetic shipment replay tests verified that duplicate webhook deliveries remain idempotent across concurrent worker processes in staging.",
+      "timestamp": "00:21:23"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Dispatch leads will appreciate seeing fewer manual dimension fixes in the morning queue.",
+      "timestamp": "00:21:32"
+    },
+    {
+      "speaker": {
         "display_name": "Samir Patel",
         "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
       },
@@ -82,11 +1138,411 @@
     },
     {
       "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Walking through the regional corridor capacity report with the operations desk, billing export reconciliation scripts matched ninety-nine point six percent of linehaul invoices automatically, flagging only manual detention adjustments for review.",
+      "timestamp": "00:22:05"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, automated retry queues handled intermittent upstream carrier maintenance windows gracefully, draining delayed status updates within ninety seconds once endpoints recovered.",
+      "timestamp": "00:22:15"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Makes sense to keep corridor transit estimates calibrated every month as seasonal volume shifts.",
+      "timestamp": "00:22:24"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Looking across the dispatch operations board from the past two weeks, dashboard pagination queries dropped from four hundred milliseconds to thirty-five milliseconds after adding a composite index on dispatch date and corridor code.",
+      "timestamp": "00:22:33"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "On top of that, synthetic shipment replay tests verified that duplicate webhook deliveries remain idempotent across concurrent worker processes in staging.",
+      "timestamp": "00:22:42"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Let's keep those replay tests running nightly so idempotency regressions never sneak in.",
+      "timestamp": "00:22:51"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Checking the staging integration test suite for shipment status webhooks, broker onboarding documentation now walks through multi-stop quote formatting with concrete JSON payload examples and clear error code descriptions.",
+      "timestamp": "00:23:00"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, broker onboarding documentation now walks through multi-stop quote formatting with concrete JSON payload examples and clear error code descriptions.",
+      "timestamp": "00:23:09"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Makes sense to keep corridor transit estimates calibrated every month as seasonal volume shifts.",
+      "timestamp": "00:23:18"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Reviewing the broker portal latency graphs from peak morning volume, automated retry queues handled intermittent upstream carrier maintenance windows gracefully, draining delayed status updates within ninety seconds once endpoints recovered.",
+      "timestamp": "00:23:28"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, broker onboarding documentation now walks through multi-stop quote formatting with concrete JSON payload examples and clear error code descriptions.",
+      "timestamp": "00:23:37"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Makes sense to keep corridor transit estimates calibrated every month as seasonal volume shifts.",
+      "timestamp": "00:23:46"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "From our routine warehouse dock scheduling sync earlier this morning, broker onboarding documentation now walks through multi-stop quote formatting with concrete JSON payload examples and clear error code descriptions.",
+      "timestamp": "00:23:55"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "On top of that, automated retry queues handled intermittent upstream carrier maintenance windows gracefully, draining delayed status updates within ninety seconds once endpoints recovered.",
+      "timestamp": "00:24:04"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Nice improvement on dashboard pagination\u2014brokers notice immediately when the table snaps open.",
+      "timestamp": "00:24:13"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Checking the staging integration test suite for shipment status webhooks, corridor transit-time estimates tracked within half a day of realized delivery timestamps across standard dry-van routes during the winter weather stretch.",
+      "timestamp": "00:24:22"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, load-weight validation rules caught malformed pallet dimension entries before submission, cutting down manual dispatcher corrections by nearly a third.",
+      "timestamp": "00:24:31"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Dispatch leads will appreciate seeing fewer manual dimension fixes in the morning queue.",
+      "timestamp": "00:24:41"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Comparing quote turnaround metrics across our Northeast and Midwest corridors, monitoring alerts on worker queue depth remained green throughout the end-of-month volume surge, giving us comfortable headroom for Q2 growth.",
+      "timestamp": "00:24:50"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, monitoring alerts on worker queue depth remained green throughout the end-of-month volume surge, giving us comfortable headroom for Q2 growth.",
+      "timestamp": "00:24:59"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Let's keep those replay tests running nightly so idempotency regressions never sneak in.",
+      "timestamp": "00:25:08"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Checking the staging integration test suite for shipment status webhooks, synthetic shipment replay tests verified that duplicate webhook deliveries remain idempotent across concurrent worker processes in staging.",
+      "timestamp": "00:25:17"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "On top of that, corridor transit-time estimates tracked within half a day of realized delivery timestamps across standard dry-van routes during the winter weather stretch.",
+      "timestamp": "00:25:26"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Let's keep those replay tests running nightly so idempotency regressions never sneak in.",
+      "timestamp": "00:25:35"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Checking the staging integration test suite for shipment status webhooks, load-weight validation rules caught malformed pallet dimension entries before submission, cutting down manual dispatcher corrections by nearly a third.",
+      "timestamp": "00:25:44"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, synthetic shipment replay tests verified that duplicate webhook deliveries remain idempotent across concurrent worker processes in staging.",
+      "timestamp": "00:25:53"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Makes sense to keep corridor transit estimates calibrated every month as seasonal volume shifts.",
+      "timestamp": "00:26:03"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Checking the staging integration test suite for shipment status webhooks, dock appointment lead times improved across three regional cross-dock hubs after dispatchers standardized cut-off notices in the broker confirmation view.",
+      "timestamp": "00:26:12"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, load-weight validation rules caught malformed pallet dimension entries before submission, cutting down manual dispatcher corrections by nearly a third.",
+      "timestamp": "00:26:21"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "I will capture those broker documentation notes for the next portal release changelog.",
+      "timestamp": "00:26:30"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Looking across the dispatch operations board from the past two weeks, dock appointment lead times improved across three regional cross-dock hubs after dispatchers standardized cut-off notices in the broker confirmation view.",
+      "timestamp": "00:26:39"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "On top of that, load-weight validation rules caught malformed pallet dimension entries before submission, cutting down manual dispatcher corrections by nearly a third.",
+      "timestamp": "00:26:48"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Good to know the retry queue absorbed the weekend carrier maintenance window cleanly.",
+      "timestamp": "00:26:57"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Checking the staging integration test suite for shipment status webhooks, dashboard pagination queries dropped from four hundred milliseconds to thirty-five milliseconds after adding a composite index on dispatch date and corridor code.",
+      "timestamp": "00:27:06"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, dashboard pagination queries dropped from four hundred milliseconds to thirty-five milliseconds after adding a composite index on dispatch date and corridor code.",
+      "timestamp": "00:27:16"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Let's keep those replay tests running nightly so idempotency regressions never sneak in.",
+      "timestamp": "00:27:25"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Comparing quote turnaround metrics across our Northeast and Midwest corridors, dock appointment lead times improved across three regional cross-dock hubs after dispatchers standardized cut-off notices in the broker confirmation view.",
+      "timestamp": "00:27:34"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, synthetic shipment replay tests verified that duplicate webhook deliveries remain idempotent across concurrent worker processes in staging.",
+      "timestamp": "00:27:43"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Let's keep those replay tests running nightly so idempotency regressions never sneak in.",
+      "timestamp": "00:27:52"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Reviewing the broker portal latency graphs from peak morning volume, synthetic shipment replay tests verified that duplicate webhook deliveries remain idempotent across concurrent worker processes in staging.",
+      "timestamp": "00:28:01"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "On top of that, broker search filters for liftgate and appointment delivery accessorials held steady under peak Monday morning traffic with zero timeout spikes on the gateway.",
+      "timestamp": "00:28:10"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Makes sense to keep corridor transit estimates calibrated every month as seasonal volume shifts.",
+      "timestamp": "00:28:19"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "From our routine warehouse dock scheduling sync earlier this morning, synthetic shipment replay tests verified that duplicate webhook deliveries remain idempotent across concurrent worker processes in staging.",
+      "timestamp": "00:28:29"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, automated retry queues handled intermittent upstream carrier maintenance windows gracefully, draining delayed status updates within ninety seconds once endpoints recovered.",
+      "timestamp": "00:28:38"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Good to know the retry queue absorbed the weekend carrier maintenance window cleanly.",
+      "timestamp": "00:28:47"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "From our routine warehouse dock scheduling sync earlier this morning, corridor transit-time estimates tracked within half a day of realized delivery timestamps across standard dry-van routes during the winter weather stretch.",
+      "timestamp": "00:28:56"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, broker onboarding documentation now walks through multi-stop quote formatting with concrete JSON payload examples and clear error code descriptions.",
+      "timestamp": "00:29:05"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Makes sense to keep corridor transit estimates calibrated every month as seasonal volume shifts.",
+      "timestamp": "00:29:14"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "Checking the staging integration test suite for shipment status webhooks, broker search filters for liftgate and appointment delivery accessorials held steady under peak Monday morning traffic with zero timeout spikes on the gateway.",
+      "timestamp": "00:29:23"
+    },
+    {
+      "speaker": {
+        "display_name": "Samir Patel",
+        "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
+      },
+      "text": "On top of that, broker search filters for liftgate and appointment delivery accessorials held steady under peak Monday morning traffic with zero timeout spikes on the gateway.",
+      "timestamp": "00:29:32"
+    },
+    {
+      "speaker": {
         "display_name": "Samir Patel",
         "matched_calendar_invitee_email": "samir@harborlight-logistics.test"
       },
       "text": "Awesome, I think we have everything captured cleanly.",
-      "timestamp": "00:22:45"
+      "timestamp": "00:29:48"
     },
     {
       "speaker": {
@@ -94,7 +1550,7 @@
         "matched_calendar_invitee_email": "priya@studio-alpha.test"
       },
       "text": "Great, talk next week.",
-      "timestamp": "00:22:49"
+      "timestamp": "00:29:54"
     }
   ]
 }

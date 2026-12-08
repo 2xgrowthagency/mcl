@@ -1,4 +1,4 @@
-"""First-class evaluation harness comparing raw JSON baseline vs QML (Quick Meeting Lookup).
+"""First-class evaluation harness comparing raw JSON baseline vs MCL (Meeting Corpus Lookup).
 
 Measures:
   1. Strict accuracy (meeting hit + all required facts + citation/recency check)
@@ -9,8 +9,8 @@ Measures:
 Strategies benchmarked on identical questions and queries:
   - raw-json   : Baseline — grep raw corpus/ JSON + read matching raw meeting/summary/transcript JSON
   - md-cards   : Format only (no CLI) — grep agent/cards/ + read matching compact cards (+ chunk line)
-  - qml-bm25   : CLI BM25 — qml search + qml show (+ qml cite when quote needed)
-  - qml-hybrid : CLI Hybrid — qml search --hybrid (BM25 + local vector RRF) + qml show (+ qml cite)
+  - mcl-bm25   : CLI BM25 — mcl search + mcl show (+ mcl cite when quote needed)
+  - mcl-hybrid : CLI Hybrid — mcl search --hybrid (BM25 + local vector RRF) + mcl show (+ mcl cite)
 """
 
 from __future__ import annotations
@@ -24,9 +24,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from mcf.formatters import format_cite, format_search, format_show
-from mcf.parser import parse_hms
-from mcf.search import STOPWORDS, WORD_RE, CorpusIndex
+from mcl.formatters import format_cite, format_search, format_show
+from mcl.parser import parse_hms
+from mcl.search import STOPWORDS, WORD_RE, CorpusIndex
 
 
 def estimate_tokens(text: str) -> int:
@@ -304,9 +304,9 @@ def _eval_cli(
     top_cards: int = 2,
     strategy_name: str | None = None,
 ) -> dict[str, Any]:
-    """Agent using `qml search` + `qml show` (+ `qml cite` when quote/chunk verification needed)."""
+    """Agent using `mcl search` + `mcl show` (+ `mcl cite` when quote/chunk verification needed)."""
     t0 = time.perf_counter()
-    strategy = strategy_name or ("qml-hybrid" if hybrid else "qml-bm25")
+    strategy = strategy_name or ("mcl-hybrid" if hybrid else "mcl-bm25")
     client = q.get("client") or None
     speaker = q.get("speaker") or None
     sort = "date" if (q.get("sort") == "date" or q.get("category") == "recency") else "relevance"
@@ -316,7 +316,7 @@ def _eval_cli(
     total_chars = 0
     evidence_parts: list[str] = []
 
-    # Tool call 1: `mcf search`
+    # Tool call 1: `mcl search`
     tool_calls += 1
     res = idx.search(
         query=q["query"],
@@ -342,7 +342,7 @@ def _eval_cli(
         if h["kind"] == "chunk" and h["cid"] not in chunk_cids:
             chunk_cids.append(h["cid"])
 
-    # Tool call 2..: `mcf show` for top meetings (usually 1-2 compact cards)
+    # Tool call 2..: `mcl show` for top meetings (usually 1-2 compact cards)
     for mid in seen_mids[:top_cards]:
         m = idx.get_meeting(mid)
         if not m:
@@ -400,12 +400,21 @@ def summarize_strategy(rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def _attach_relative_metrics(summaries: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    base = next((s for s in summaries if s["strategy"] == "raw-json"), None)
+    if base:
+        for s in summaries:
+            s["token_reduction_x"] = round(base["avg_tokens"] / max(1.0, s["avg_tokens"]), 1)
+            s["speedup_x"] = round(base["avg_latency_ms"] / max(0.01, s["avg_latency_ms"]), 1)
+    return summaries
+
+
 def run_eval_suite(
     root: Path,
     questions_path: Path,
-    strategies: tuple[str, ...] = ("raw-json", "md-cards", "qml-bm25", "qml-hybrid"),
+    strategies: tuple[str, ...] = ("raw-json", "md-cards", "mcl-bm25", "mcl-hybrid"),
 ) -> dict[str, Any]:
-    """Run all strategies across the question set and compute aggregate + per-category results."""
+    """Run all strategies across the question set and compute overall + per-length results."""
     root = root.resolve()
     questions = json.loads(questions_path.read_text(encoding="utf-8"))
     if isinstance(questions, dict) and "questions" in questions:
@@ -419,34 +428,58 @@ def run_eval_suite(
         if questions:
             idx.search(questions[0]["query"], limit=1)
         for q in questions:
+            dur = q.get("duration_min")
+            if dur is None and q.get("expected_meeting_ids"):
+                m_row = idx.get_meeting(str(q["expected_meeting_ids"][0]))
+                if m_row:
+                    dur = int(m_row["duration_min"])
             for strat in strategies:
                 if strat == "raw-json":
-                    results_by_strategy[strat].append(_eval_raw_json(root, q))
+                    row = _eval_raw_json(root, q)
                 elif strat == "md-cards":
-                    results_by_strategy[strat].append(_eval_md_cards(root, q))
-                elif strat in ("qml-bm25", "mcf-bm25"):
-                    results_by_strategy[strat].append(_eval_cli(idx, q, hybrid=False, strategy_name=strat))
-                elif strat in ("qml-hybrid", "mcf-hybrid"):
-                    results_by_strategy[strat].append(_eval_cli(idx, q, hybrid=True, strategy_name=strat))
+                    row = _eval_md_cards(root, q)
+                elif strat == "mcl-bm25":
+                    row = _eval_cli(idx, q, hybrid=False, strategy_name=strat)
+                elif strat == "mcl-hybrid":
+                    row = _eval_cli(idx, q, hybrid=True, strategy_name=strat)
                 else:
                     raise ValueError(f"Unsupported eval strategy: {strat}")
+                if dur is not None:
+                    row["duration_min"] = int(dur)
+                results_by_strategy[strat].append(row)
 
-    summaries = [summarize_strategy(results_by_strategy[s]) for s in strategies]
+    summaries = _attach_relative_metrics(
+        [summarize_strategy(results_by_strategy[s]) for s in strategies]
+    )
 
     # Pick winner: highest accuracy first, then lowest avg_tokens on tie
     winner = sorted(summaries, key=lambda s: (-s["accuracy_pct"], s["avg_tokens"], s["avg_latency_ms"]))[0]
 
-    # Token reduction ratio vs raw-json baseline
-    base = next((s for s in summaries if s["strategy"] == "raw-json"), None)
-    if base:
-        for s in summaries:
-            s["token_reduction_x"] = round(base["avg_tokens"] / max(1.0, s["avg_tokens"]), 1)
-            s["speedup_x"] = round(base["avg_latency_ms"] / max(0.01, s["avg_latency_ms"]), 1)
+    # Per-length-condition breakdown when questions span multiple standard length conditions
+    duration_buckets = sorted(
+        {
+            r["duration_min"]
+            for s in strategies
+            for r in results_by_strategy[s]
+            if r.get("duration_min") is not None
+        }
+    )
+    by_duration: dict[str, list[dict[str, Any]]] = {}
+    if len(duration_buckets) >= 2 and all(d in (30, 60, 90) for d in duration_buckets):
+        for d in duration_buckets:
+            d_summaries = []
+            for s in strategies:
+                sub = [r for r in results_by_strategy[s] if r.get("duration_min") == d]
+                if sub:
+                    d_summaries.append(summarize_strategy(sub))
+            if d_summaries:
+                by_duration[str(d)] = _attach_relative_metrics(d_summaries)
 
     return {
         "question_count": len(questions),
         "winner": winner["strategy"],
         "summary": summaries,
+        "by_duration": by_duration,
         "details": results_by_strategy,
     }
 
@@ -457,6 +490,8 @@ def render_markdown_report(report: dict[str, Any], title: str = "Evaluation Resu
         "",
         f"- **Questions evaluated:** {report['question_count']}",
         f"- **Winning format:** `{report['winner']}`",
+        "",
+        "## Overall",
         "",
         "| Format | Accuracy | Meeting Recall | Avg Tokens Read | Token Reduction | Avg Tool Calls | Avg Latency | Speedup |",
         "|---|---:|---:|---:|---:|---:|---:|---:|",
@@ -469,5 +504,27 @@ def render_markdown_report(report: dict[str, Any], title: str = "Evaluation Resu
             f"{s['meeting_recall_pct']}% | {s['avg_tokens']:,.0f} | {tr} | "
             f"{s['avg_tool_calls']:.2f} | {s['avg_latency_ms']:.1f} ms | {sp} |"
         )
+
+    by_duration = report.get("by_duration") or {}
+    if by_duration:
+        lines.extend(
+            [
+                "",
+                "## By Meeting Length Condition",
+                "",
+                "| Length | Format | Accuracy | Avg Tokens Read | Token Reduction | Avg Tool Calls | Avg Latency | Speedup |",
+                "|---|---|---:|---:|---:|---:|---:|---:|",
+            ]
+        )
+        for dur_key in sorted(by_duration.keys(), key=lambda x: int(x)):
+            for s in by_duration[dur_key]:
+                tr = f"{s.get('token_reduction_x', 1.0):.1f}x"
+                sp = f"{s.get('speedup_x', 1.0):.1f}x"
+                lines.append(
+                    f"| {dur_key} min | `{s['strategy']}` | {s['passed']}/{s['questions']} ({s['accuracy_pct']}%) | "
+                    f"{s['avg_tokens']:,.0f} | {tr} | {s['avg_tool_calls']:.2f} | "
+                    f"{s['avg_latency_ms']:.1f} ms | {sp} |"
+                )
+
     lines.append("")
     return "\n".join(lines)

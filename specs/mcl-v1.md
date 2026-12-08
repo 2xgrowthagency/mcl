@@ -1,15 +1,15 @@
-# QML (Quick Meeting Lookup) Output Contract Specification — `qml-v1`
+# MCL (Meeting Corpus Lookup) Output Contract Specification — `mcl-v1`
 
-- **Schema version:** `qml-v1`
-- **Machine-readable contract:** [`specs/qml-v1.schema.json`](qml-v1.schema.json)
-- **Primary CLI:** `qml` (`mcf` supported as a backward-compatible alias)
+- **Schema version:** `mcl-v1`
+- **Machine-readable contract:** [`specs/mcl-v1.schema.json`](mcl-v1.schema.json)
+- **CLI:** `mcl`
 - **Status:** Standardised v1
 
 ---
 
 ## 1. Overview & Invariants
 
-QML (Quick Meeting Lookup) defines a deterministic, strictly local, rebuildable `agent/` layer generated beside an immutable raw `corpus/` archive:
+MCL (Meeting Corpus Lookup) is the companion CLI and format for a `meeting-corpus` archive. It defines a deterministic, strictly local, rebuildable `agent/` layer generated beside an immutable raw `corpus/` archive:
 
 ```text
 <corpus-root>/
@@ -19,7 +19,7 @@ QML (Quick Meeting Lookup) defines a deterministic, strictly local, rebuildable 
         meeting.json
         summary.json
         transcript.json
-  agent/                                # GENERATED layer (100% rebuildable via `qml build`)
+  agent/                                # GENERATED layer (100% rebuildable via `mcl build`)
     INDEX.md                            # Single-call compact top-level index
     cards/
       YYYY/
@@ -33,11 +33,10 @@ QML (Quick Meeting Lookup) defines a deterministic, strictly local, rebuildable 
 
 ### Mandatory Invariants
 
-1. **Immutability of `corpus/`**: `qml build` only reads from `corpus/`. Raw files are never created, modified, moved, or deleted.
-2. **Byte-for-byte determinism**: Running `qml build` repeatedly on the same `corpus/` with the same flags MUST produce byte-for-byte identical `INDEX.md`, `cards/**/*.md`, `chunks/**/*.jsonl`, `index.sqlite`, and `manifest.json`. Stale generated files in `cards/` and `chunks/` from removed meetings MUST be cleaned on rebuild while preserving non-generated files (e.g. `agent/README.md`, `agent/clients.json`).
+1. **Immutability of `corpus/`**: `mcl build` only reads from `corpus/`. Raw files are never created, modified, moved, or deleted.
+2. **Byte-for-byte determinism**: Running `mcl build` repeatedly on the same `corpus/` with the same flags MUST produce byte-for-byte identical `INDEX.md`, `cards/**/*.md`, `chunks/**/*.jsonl`, `index.sqlite`, and `manifest.json`. Stale generated files in `cards/` and `chunks/` from removed meetings MUST be cleaned on rebuild while preserving non-generated files (e.g. `agent/README.md`, `agent/clients.json`).
 3. **Strictly local execution**: No raw or derived meeting content may be sent to any hosted API or remote endpoint. Core build and search (`--embed none` and `--embed tfidf`) make zero network calls. Optional local Ollama embeddings (`--embed ollama`) MUST enforce `http`/`https` loopback URLs (`127.0.0.1`, `localhost`, `::1`), disable HTTP proxies, resolve `localhost` once and connect directly to the validated loopback IP literal (preventing DNS-rebinding TOCTOU while setting the `Host` header), refuse any other DNS hostname or non-loopback IP, and apply the same validate-and-pin rule to every HTTP redirect hop.
 4. **Stable citation IDs**: Every transcript chunk receives a deterministic ID `<meeting_id>#c<NNN>` (zero-padded to at least 3 digits, 1-indexed) derived strictly from speaker-turn merging rules over `transcript.json`.
-5. **Backward compatibility**: Readers accept `schema_version` values `qml-v1` and legacy `mcf-v1`. `bin/mcf` and `MCF_ROOT` remain supported aliases for `bin/qml` and `QML_ROOT`.
 
 ---
 
@@ -56,20 +55,20 @@ Each meeting lives in `corpus/<YYYY>/<meeting_id>/` with up to three JSON files:
 Designed to be read by an agent in **one file read** (target < 44 KB and < 750 lines for ~500 meetings).
 
 ```markdown
-# Quick Meeting Lookup Index (qml-v1)
+# Meeting Corpus Lookup Index (mcl-v1)
 meetings: 12 | span: 2026-01-08..2026-03-27 | clients: 4 | chunks: 89
 layout: agent/cards/YYYY/<date>-<id>.md | agent/chunks/YYYY/<date>-<id>.jsonl
-cli: qml search "<query>" | qml show <id> | qml cite <cid>
+cli: mcl search "<query>" | mcl show <id> | mcl cite <cid>
 
 ## Clients
 cedarline-health(3), harborlight-logistics(3), northwind-roasters(3), kestrel-robotics(2), internal(1)
 
 ## Meetings[12]{id|date|client|ext|min|title}
-900001|2026-01-08|northwind-roasters|1|45|Northwind Roasters / Q1 Checkout & Subscripti…
+900001|2026-01-08|northwind-roasters|1|30|Northwind Roasters / Q1 Checkout & Subscripti…
 ```
 
 Contract rules:
-- Line 1 MUST be `# Quick Meeting Lookup Index (qml-v1)`.
+- Line 1 MUST be `# Meeting Corpus Lookup Index (mcl-v1)`.
 - Line 2 MUST report exact counts matching `manifest.json`: `meetings: <N> | span: <first>..<last> | clients: <C> | chunks: <K>`.
 - `## Clients` lists external clients sorted by `(-count, slug)`, followed by `internal(<count>)` if present.
 - `## Meetings[<N>]{id|date|client|ext|min|title}` is followed by exactly `<N>` pipe-delimited rows sorted ascending by `(date, id)`:
@@ -84,7 +83,7 @@ Contract rules:
 
 ## 4. Output Artifact 2: Per-Meeting Cards (`agent/cards/YYYY/<YYYY-MM-DD>-<id>.md`)
 
-YAML frontmatter followed by compact structured Markdown sections. Redundant Fathom share URLs are stripped and replaced with compact inline citations `[<id>#c<NNN> @MM:SS]`.
+YAML frontmatter followed by compact structured Markdown sections. Redundant share URLs are stripped and replaced with compact inline citations `[<id>#c<NNN> @MM:SS]`.
 
 ### Required Frontmatter Fields
 
@@ -93,7 +92,7 @@ YAML frontmatter followed by compact structured Markdown sections. Redundant Fat
 id: "900001"
 date: "2026-01-08"
 start: "17:00Z"
-duration_min: 45
+duration_min: 30
 title: "Northwind Roasters / Q1 Checkout & Subscription Kickoff"
 type: "Client Calls"            # optional; present when meeting_type is non-empty
 client: "northwind-roasters"
@@ -153,7 +152,7 @@ Contract rules:
 Self-contained SQLite 3 database (`PRAGMA journal_mode = DELETE`, no `-wal`/`-shm` sidecars) with deterministic sorted inserts.
 
 Required tables:
-- `meta(key, value)` — MUST include `schema_version` (`qml-v1`), `build_hash`, `embed_backend`, `embed_model`, `embed_url`, `meetings`, `chunks`, `raw_turns`.
+- `meta(key, value)` — MUST include `schema_version` (`mcl-v1`), `build_hash`, `embed_backend`, `embed_model`, `embed_url`, `meetings`, `chunks`, `raw_turns`.
 - `meetings(mid, year, date, start_utc, duration_min, title, meeting_type, client, external, attendees_text, speakers_text, purpose, decisions_text, actions_text, commitments_text, takeaways_text, topics_text, quotes_text, card_md, card_rel, chunks_rel, source_rel, chunk_count)`
 - `chunks(id, cid, mid, seq, speaker, external, ts, ts_end, sec, sec_end, turns_json, text)`
 - `cards_fts` — FTS5 virtual table (`tokenize = 'porter unicode61'`) over card fields.
@@ -172,8 +171,8 @@ Strictly deterministic JSON object (no volatile wall-clock timestamps or runtime
 
 ```json
 {
-  "schema_version": "qml-v1",
-  "spec": "specs/qml-v1.schema.json",
+  "schema_version": "mcl-v1",
+  "spec": "specs/mcl-v1.schema.json",
   "build_hash": "0123456789abcdef",
   "meetings": 12,
   "raw_turns": 124,
@@ -212,19 +211,19 @@ Strictly deterministic JSON object (no volatile wall-clock timestamps or runtime
 
 ---
 
-## 9. CLI Contract (`qml`, alias `mcf`)
+## 9. CLI Contract (`mcl`)
 
 - Default output is compact TOON-style structured text.
 - Long bodies truncate cleanly with a `--full` hint.
 - Next-step `help[N]:` hints are appended unless `--quiet` or `--json` is passed.
 - `--json` returns machine-readable JSON for pipelines and eval harnesses.
-- Root resolution order: `--root`, `QML_ROOT`, `MCF_ROOT` (legacy alias), or cwd/ancestors containing `agent/index.sqlite` or `corpus/`.
+- Root resolution order: `--root`, `MCL_ROOT`, or cwd/ancestors containing `agent/index.sqlite` or `corpus/`.
 
 ### Commands
-- `qml build [--source corpus] [--out agent] [--internal-domain DOM] [--embed none|tfidf|ollama]`
-- `qml validate [--out agent] [--json]`
-- `qml index [--client SLUG] [--since YYYY-MM-DD] [--until YYYY-MM-DD] [--external] [--limit N] [--json]`
-- `qml search <query> [--client SLUG] [--speaker NAME] [--attendee NAME] [--since YYYY-MM-DD] [--until YYYY-MM-DD] [--kind all|card|chunk] [--hybrid] [--sort relevance|date] [--limit N] [--json]`
-- `qml show <meeting_id> [--section all|purpose|decisions|actions|commitments|takeaways|topics|quotes] [--full] [--json]`
-- `qml cite <cite_id> [--context N] [--json]`
-- `qml stats [--json]`
+- `mcl build [--source corpus] [--out agent] [--internal-domain DOM] [--embed none|tfidf|ollama]`
+- `mcl validate [--out agent] [--json]`
+- `mcl index [--client SLUG] [--since YYYY-MM-DD] [--until YYYY-MM-DD] [--external] [--limit N] [--json]`
+- `mcl search <query> [--client SLUG] [--speaker NAME] [--attendee NAME] [--since YYYY-MM-DD] [--until YYYY-MM-DD] [--kind all|card|chunk] [--hybrid] [--sort relevance|date] [--limit N] [--json]`
+- `mcl show <meeting_id> [--section all|purpose|decisions|actions|commitments|takeaways|topics|quotes] [--full] [--json]`
+- `mcl cite <cite_id> [--context N] [--json]`
+- `mcl stats [--json]`

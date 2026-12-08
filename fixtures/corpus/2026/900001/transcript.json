@@ -37,6 +37,230 @@
         "display_name": "Maya Lin",
         "matched_calendar_invitee_email": "maya@northwind-roasters.test"
       },
+      "text": "Looking at the storefront telemetry dashboard from the last two sprints, our weekly cohort retention chart shows steady week-four reorders across single-origin packs, while gift samplers taper off as expected after holiday promotions.",
+      "timestamp": "00:00:20"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "On top of that, customer service tickets around address edits dropped steadily after we added clearer confirmation copy on the order summary email template.",
+      "timestamp": "00:00:30"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "That lines up with what the warehouse coordinator flagged during Tuesday's inventory review.",
+      "timestamp": "00:00:40"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "From the support queue triage earlier this morning, regional shipping zone tables need a routine quarterly audit so rural surcharge tiers stay aligned with our updated fulfillment partner schedule.",
+      "timestamp": "00:00:51"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "On top of that, regional shipping zone tables need a routine quarterly audit so rural surcharge tiers stay aligned with our updated fulfillment partner schedule.",
+      "timestamp": "00:01:01"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "I will leave a quick note in the sprint backlog so QA can re-verify it during the next regression sweep.",
+      "timestamp": "00:01:12"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Before we jump to the next agenda item, let me share context from the weekly fulfillment standup. our weekly cohort retention chart shows steady week-four reorders across single-origin packs, while gift samplers taper off as expected after holiday promotions.",
+      "timestamp": "00:01:22"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, QA sign-off on the account portal password reset flow went smoothly once we standardized rate-limit headers across the staging reverse proxy.",
+      "timestamp": "00:01:33"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Right, and once the seasonal photography lands we can rerun the lighthouse audit on both mobile and desktop.",
+      "timestamp": "00:01:43"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On the merchandising operations board we noticed a few patterns worth unpacking: automated smoke checks in the staging environment caught a CSS layout shift on compact tablet viewports before it ever reached the release candidate branch.",
+      "timestamp": "00:01:54"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, automated smoke checks in the staging environment caught a CSS layout shift on compact tablet viewports before it ever reached the release candidate branch.",
+      "timestamp": "00:02:04"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "Right, and once the seasonal photography lands we can rerun the lighthouse audit on both mobile and desktop.",
+      "timestamp": "00:02:15"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "Comparing our desktop and mobile funnel instrumentation across regional cohorts, page rendering stayed well below our latency budget even during the weekend promotional spike, though image compression on seasonal banners can still be trimmed by another twenty percent.",
+      "timestamp": "00:02:25"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "On top of that, our weekly cohort retention chart shows steady week-four reorders across single-origin packs, while gift samplers taper off as expected after holiday promotions.",
+      "timestamp": "00:02:36"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "That lines up with what the warehouse coordinator flagged during Tuesday's inventory review.",
+      "timestamp": "00:02:46"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "Comparing our desktop and mobile funnel instrumentation across regional cohorts, merchandising previews now rebuild in under forty seconds on the continuous integration runner after splitting static asset hashing from template linting.",
+      "timestamp": "00:02:56"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "On top of that, our weekly cohort retention chart shows steady week-four reorders across single-origin packs, while gift samplers taper off as expected after holiday promotions.",
+      "timestamp": "00:03:07"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Makes sense\u2014let's keep that telemetry panel pinned on the weekly dashboard so everyone sees the same baseline.",
+      "timestamp": "00:03:17"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On the merchandising operations board we noticed a few patterns worth unpacking: our weekly cohort retention chart shows steady week-four reorders across single-origin packs, while gift samplers taper off as expected after holiday promotions.",
+      "timestamp": "00:03:28"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, regional shipping zone tables need a routine quarterly audit so rural surcharge tiers stay aligned with our updated fulfillment partner schedule.",
+      "timestamp": "00:03:38"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Right, and once the seasonal photography lands we can rerun the lighthouse audit on both mobile and desktop.",
+      "timestamp": "00:03:49"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On the merchandising operations board we noticed a few patterns worth unpacking: automated smoke checks in the staging environment caught a CSS layout shift on compact tablet viewports before it ever reached the release candidate branch.",
+      "timestamp": "00:03:59"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, merchandising previews now rebuild in under forty seconds on the continuous integration runner after splitting static asset hashing from template linting.",
+      "timestamp": "00:04:10"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "Appreciate the thorough breakdown; let's keep the operations checklist lightweight so nothing slips between syncs.",
+      "timestamp": "00:04:20"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "Comparing our desktop and mobile funnel instrumentation across regional cohorts, automated smoke checks in the staging environment caught a CSS layout shift on compact tablet viewports before it ever reached the release candidate branch.",
+      "timestamp": "00:04:31"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "On top of that, returning buyers spent noticeably longer on the tasting notes tab than first-time visitors, which suggests our visual hierarchy is helping repeat orders move quickly.",
+      "timestamp": "00:04:41"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "Right, and once the seasonal photography lands we can rerun the lighthouse audit on both mobile and desktop.",
+      "timestamp": "00:04:52"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "From the support queue triage earlier this morning, customer service tickets around address edits dropped steadily after we added clearer confirmation copy on the order summary email template.",
+      "timestamp": "00:05:02"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
       "text": "We have been nursing LegacyCart for two years and the mobile drop-off is brutal.",
       "timestamp": "00:05:15"
     },
@@ -47,6 +271,110 @@
       },
       "text": "Let's officially decide to migrate to Stripe Checkout and lock February 14 as our launch target.",
       "timestamp": "00:05:20"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "On top of that, bundle inventory sync between the warehouse spreadsheet and the storefront cache ran cleanly on the hourly cron, with only two minor SKU formatting warnings in the logs.",
+      "timestamp": "00:05:42"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Appreciate the thorough breakdown; let's keep the operations checklist lightweight so nothing slips between syncs.",
+      "timestamp": "00:05:52"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "From the support queue triage earlier this morning, automated smoke checks in the staging environment caught a CSS layout shift on compact tablet viewports before it ever reached the release candidate branch.",
+      "timestamp": "00:06:02"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, automated smoke checks in the staging environment caught a CSS layout shift on compact tablet viewports before it ever reached the release candidate branch.",
+      "timestamp": "00:06:13"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "That lines up with what the warehouse coordinator flagged during Tuesday's inventory review.",
+      "timestamp": "00:06:23"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On the merchandising operations board we noticed a few patterns worth unpacking: page rendering stayed well below our latency budget even during the weekend promotional spike, though image compression on seasonal banners can still be trimmed by another twenty percent.",
+      "timestamp": "00:06:34"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, gift note character limits caused a few truncated packing slips during peak volume, so expanding the thermal label field width is on the next maintenance sprint.",
+      "timestamp": "00:06:44"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "That lines up with what the warehouse coordinator flagged during Tuesday's inventory review.",
+      "timestamp": "00:06:55"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "Walking through the catalog staging checklist with the operations team, merchandising previews now rebuild in under forty seconds on the continuous integration runner after splitting static asset hashing from template linting.",
+      "timestamp": "00:07:05"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "On top of that, customer service tickets around address edits dropped steadily after we added clearer confirmation copy on the order summary email template.",
+      "timestamp": "00:07:16"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "Makes sense\u2014let's keep that telemetry panel pinned on the weekly dashboard so everyone sees the same baseline.",
+      "timestamp": "00:07:26"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "Looking at the storefront telemetry dashboard from the last two sprints, bundle inventory sync between the warehouse spreadsheet and the storefront cache ran cleanly on the hourly cron, with only two minor SKU formatting warnings in the logs.",
+      "timestamp": "00:07:37"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "On top of that, customer service tickets around address edits dropped steadily after we added clearer confirmation copy on the order summary email template.",
+      "timestamp": "00:07:47"
     },
     {
       "speaker": {
@@ -66,6 +394,206 @@
     },
     {
       "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "That lines up with what the warehouse coordinator flagged during Tuesday's inventory review.",
+      "timestamp": "00:08:27"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Walking through the catalog staging checklist with the operations team, automated smoke checks in the staging environment caught a CSS layout shift on compact tablet viewports before it ever reached the release candidate branch.",
+      "timestamp": "00:08:37"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, customer service tickets around address edits dropped steadily after we added clearer confirmation copy on the order summary email template.",
+      "timestamp": "00:08:47"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Good catch on the staging alerts; catching those layout glitches early saves a lot of back-and-forth on release day.",
+      "timestamp": "00:08:58"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Comparing our desktop and mobile funnel instrumentation across regional cohorts, bundle inventory sync between the warehouse spreadsheet and the storefront cache ran cleanly on the hourly cron, with only two minor SKU formatting warnings in the logs.",
+      "timestamp": "00:09:08"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, QA sign-off on the account portal password reset flow went smoothly once we standardized rate-limit headers across the staging reverse proxy.",
+      "timestamp": "00:09:19"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "I will leave a quick note in the sprint backlog so QA can re-verify it during the next regression sweep.",
+      "timestamp": "00:09:29"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "Walking through the catalog staging checklist with the operations team, regional shipping zone tables need a routine quarterly audit so rural surcharge tiers stay aligned with our updated fulfillment partner schedule.",
+      "timestamp": "00:09:40"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "On top of that, merchandising previews now rebuild in under forty seconds on the continuous integration runner after splitting static asset hashing from template linting.",
+      "timestamp": "00:09:50"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "That lines up with what the warehouse coordinator flagged during Tuesday's inventory review.",
+      "timestamp": "00:10:01"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "Looking at the storefront telemetry dashboard from the last two sprints, page rendering stayed well below our latency budget even during the weekend promotional spike, though image compression on seasonal banners can still be trimmed by another twenty percent.",
+      "timestamp": "00:10:11"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "On top of that, gift note character limits caused a few truncated packing slips during peak volume, so expanding the thermal label field width is on the next maintenance sprint.",
+      "timestamp": "00:10:22"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Right, and once the seasonal photography lands we can rerun the lighthouse audit on both mobile and desktop.",
+      "timestamp": "00:10:32"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Looking at the storefront telemetry dashboard from the last two sprints, automated smoke checks in the staging environment caught a CSS layout shift on compact tablet viewports before it ever reached the release candidate branch.",
+      "timestamp": "00:10:43"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, page rendering stayed well below our latency budget even during the weekend promotional spike, though image compression on seasonal banners can still be trimmed by another twenty percent.",
+      "timestamp": "00:10:53"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Good catch on the staging alerts; catching those layout glitches early saves a lot of back-and-forth on release day.",
+      "timestamp": "00:11:04"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On the merchandising operations board we noticed a few patterns worth unpacking: customer service tickets around address edits dropped steadily after we added clearer confirmation copy on the order summary email template.",
+      "timestamp": "00:11:14"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, automated smoke checks in the staging environment caught a CSS layout shift on compact tablet viewports before it ever reached the release candidate branch.",
+      "timestamp": "00:11:24"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "Good catch on the staging alerts; catching those layout glitches early saves a lot of back-and-forth on release day.",
+      "timestamp": "00:11:35"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "Comparing our desktop and mobile funnel instrumentation across regional cohorts, gift note character limits caused a few truncated packing slips during peak volume, so expanding the thermal label field width is on the next maintenance sprint.",
+      "timestamp": "00:11:45"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "On top of that, page rendering stayed well below our latency budget even during the weekend promotional spike, though image compression on seasonal banners can still be trimmed by another twenty percent.",
+      "timestamp": "00:11:56"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "Makes sense\u2014let's keep that telemetry panel pinned on the weekly dashboard so everyone sees the same baseline.",
+      "timestamp": "00:12:06"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "Before we jump to the next agenda item, let me share context from the weekly fulfillment standup. regional shipping zone tables need a routine quarterly audit so rural surcharge tiers stay aligned with our updated fulfillment partner schedule.",
+      "timestamp": "00:12:17"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "On top of that, QA sign-off on the account portal password reset flow went smoothly once we standardized rate-limit headers across the staging reverse proxy.",
+      "timestamp": "00:12:27"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "That lines up with what the warehouse coordinator flagged during Tuesday's inventory review.",
+      "timestamp": "00:12:38"
+    },
+    {
+      "speaker": {
         "display_name": "Priya Nair",
         "matched_calendar_invitee_email": "priya@studio-alpha.test"
       },
@@ -79,6 +607,414 @@
       },
       "text": "Adding a one-click pause-delivery button should recover at least a third of those cancels.",
       "timestamp": "00:13:00"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Walking through the catalog staging checklist with the operations team, page rendering stayed well below our latency budget even during the weekend promotional spike, though image compression on seasonal banners can still be trimmed by another twenty percent.",
+      "timestamp": "00:13:17"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, gift note character limits caused a few truncated packing slips during peak volume, so expanding the thermal label field width is on the next maintenance sprint.",
+      "timestamp": "00:13:28"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "That lines up with what the warehouse coordinator flagged during Tuesday's inventory review.",
+      "timestamp": "00:13:38"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On the merchandising operations board we noticed a few patterns worth unpacking: gift note character limits caused a few truncated packing slips during peak volume, so expanding the thermal label field width is on the next maintenance sprint.",
+      "timestamp": "00:13:49"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, returning buyers spent noticeably longer on the tasting notes tab than first-time visitors, which suggests our visual hierarchy is helping repeat orders move quickly.",
+      "timestamp": "00:13:59"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "Appreciate the thorough breakdown; let's keep the operations checklist lightweight so nothing slips between syncs.",
+      "timestamp": "00:14:09"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "From the support queue triage earlier this morning, returning buyers spent noticeably longer on the tasting notes tab than first-time visitors, which suggests our visual hierarchy is helping repeat orders move quickly.",
+      "timestamp": "00:14:20"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "On top of that, customer service tickets around address edits dropped steadily after we added clearer confirmation copy on the order summary email template.",
+      "timestamp": "00:14:30"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "That lines up with what the warehouse coordinator flagged during Tuesday's inventory review.",
+      "timestamp": "00:14:41"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "Walking through the catalog staging checklist with the operations team, bundle inventory sync between the warehouse spreadsheet and the storefront cache ran cleanly on the hourly cron, with only two minor SKU formatting warnings in the logs.",
+      "timestamp": "00:14:51"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "On top of that, bundle inventory sync between the warehouse spreadsheet and the storefront cache ran cleanly on the hourly cron, with only two minor SKU formatting warnings in the logs.",
+      "timestamp": "00:15:02"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Good catch on the staging alerts; catching those layout glitches early saves a lot of back-and-forth on release day.",
+      "timestamp": "00:15:12"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "From the support queue triage earlier this morning, regional shipping zone tables need a routine quarterly audit so rural surcharge tiers stay aligned with our updated fulfillment partner schedule.",
+      "timestamp": "00:15:23"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, automated smoke checks in the staging environment caught a CSS layout shift on compact tablet viewports before it ever reached the release candidate branch.",
+      "timestamp": "00:15:33"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Makes sense\u2014let's keep that telemetry panel pinned on the weekly dashboard so everyone sees the same baseline.",
+      "timestamp": "00:15:44"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Walking through the catalog staging checklist with the operations team, bundle inventory sync between the warehouse spreadsheet and the storefront cache ran cleanly on the hourly cron, with only two minor SKU formatting warnings in the logs.",
+      "timestamp": "00:15:54"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, regional shipping zone tables need a routine quarterly audit so rural surcharge tiers stay aligned with our updated fulfillment partner schedule.",
+      "timestamp": "00:16:05"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "I will leave a quick note in the sprint backlog so QA can re-verify it during the next regression sweep.",
+      "timestamp": "00:16:15"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "From the support queue triage earlier this morning, our weekly cohort retention chart shows steady week-four reorders across single-origin packs, while gift samplers taper off as expected after holiday promotions.",
+      "timestamp": "00:16:26"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "On top of that, bundle inventory sync between the warehouse spreadsheet and the storefront cache ran cleanly on the hourly cron, with only two minor SKU formatting warnings in the logs.",
+      "timestamp": "00:16:36"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "Good catch on the staging alerts; catching those layout glitches early saves a lot of back-and-forth on release day.",
+      "timestamp": "00:16:46"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "Before we jump to the next agenda item, let me share context from the weekly fulfillment standup. our weekly cohort retention chart shows steady week-four reorders across single-origin packs, while gift samplers taper off as expected after holiday promotions.",
+      "timestamp": "00:16:57"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "On top of that, our weekly cohort retention chart shows steady week-four reorders across single-origin packs, while gift samplers taper off as expected after holiday promotions.",
+      "timestamp": "00:17:07"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "That lines up with what the warehouse coordinator flagged during Tuesday's inventory review.",
+      "timestamp": "00:17:18"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On the merchandising operations board we noticed a few patterns worth unpacking: merchandising previews now rebuild in under forty seconds on the continuous integration runner after splitting static asset hashing from template linting.",
+      "timestamp": "00:17:28"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, customer service tickets around address edits dropped steadily after we added clearer confirmation copy on the order summary email template.",
+      "timestamp": "00:17:39"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Good catch on the staging alerts; catching those layout glitches early saves a lot of back-and-forth on release day.",
+      "timestamp": "00:17:49"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Before we jump to the next agenda item, let me share context from the weekly fulfillment standup. merchandising previews now rebuild in under forty seconds on the continuous integration runner after splitting static asset hashing from template linting.",
+      "timestamp": "00:18:00"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, automated smoke checks in the staging environment caught a CSS layout shift on compact tablet viewports before it ever reached the release candidate branch.",
+      "timestamp": "00:18:10"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "That lines up with what the warehouse coordinator flagged during Tuesday's inventory review.",
+      "timestamp": "00:18:21"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "On the merchandising operations board we noticed a few patterns worth unpacking: returning buyers spent noticeably longer on the tasting notes tab than first-time visitors, which suggests our visual hierarchy is helping repeat orders move quickly.",
+      "timestamp": "00:18:31"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "On top of that, regional shipping zone tables need a routine quarterly audit so rural surcharge tiers stay aligned with our updated fulfillment partner schedule.",
+      "timestamp": "00:18:42"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "That lines up with what the warehouse coordinator flagged during Tuesday's inventory review.",
+      "timestamp": "00:18:52"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "Looking at the storefront telemetry dashboard from the last two sprints, returning buyers spent noticeably longer on the tasting notes tab than first-time visitors, which suggests our visual hierarchy is helping repeat orders move quickly.",
+      "timestamp": "00:19:02"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "On top of that, gift note character limits caused a few truncated packing slips during peak volume, so expanding the thermal label field width is on the next maintenance sprint.",
+      "timestamp": "00:19:13"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Good catch on the staging alerts; catching those layout glitches early saves a lot of back-and-forth on release day.",
+      "timestamp": "00:19:23"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Looking at the storefront telemetry dashboard from the last two sprints, QA sign-off on the account portal password reset flow went smoothly once we standardized rate-limit headers across the staging reverse proxy.",
+      "timestamp": "00:19:34"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, customer service tickets around address edits dropped steadily after we added clearer confirmation copy on the order summary email template.",
+      "timestamp": "00:19:44"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Appreciate the thorough breakdown; let's keep the operations checklist lightweight so nothing slips between syncs.",
+      "timestamp": "00:19:55"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "From the support queue triage earlier this morning, regional shipping zone tables need a routine quarterly audit so rural surcharge tiers stay aligned with our updated fulfillment partner schedule.",
+      "timestamp": "00:20:05"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, automated smoke checks in the staging environment caught a CSS layout shift on compact tablet viewports before it ever reached the release candidate branch.",
+      "timestamp": "00:20:16"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "That lines up with what the warehouse coordinator flagged during Tuesday's inventory review.",
+      "timestamp": "00:20:26"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "Before we jump to the next agenda item, let me share context from the weekly fulfillment standup. gift note character limits caused a few truncated packing slips during peak volume, so expanding the thermal label field width is on the next maintenance sprint.",
+      "timestamp": "00:20:37"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "On top of that, bundle inventory sync between the warehouse spreadsheet and the storefront cache ran cleanly on the hourly cron, with only two minor SKU formatting warnings in the logs.",
+      "timestamp": "00:20:47"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "Good catch on the staging alerts; catching those layout glitches early saves a lot of back-and-forth on release day.",
+      "timestamp": "00:20:58"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "Before we jump to the next agenda item, let me share context from the weekly fulfillment standup. gift note character limits caused a few truncated packing slips during peak volume, so expanding the thermal label field width is on the next maintenance sprint.",
+      "timestamp": "00:21:08"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "On top of that, our weekly cohort retention chart shows steady week-four reorders across single-origin packs, while gift samplers taper off as expected after holiday promotions.",
+      "timestamp": "00:21:19"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Right, and once the seasonal photography lands we can rerun the lighthouse audit on both mobile and desktop.",
+      "timestamp": "00:21:29"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Comparing our desktop and mobile funnel instrumentation across regional cohorts, customer service tickets around address edits dropped steadily after we added clearer confirmation copy on the order summary email template.",
+      "timestamp": "00:21:39"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, our weekly cohort retention chart shows steady week-four reorders across single-origin packs, while gift samplers taper off as expected after holiday promotions.",
+      "timestamp": "00:21:50"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "That lines up with what the warehouse coordinator flagged during Tuesday's inventory review.",
+      "timestamp": "00:22:00"
     },
     {
       "speaker": {
@@ -98,6 +1034,118 @@
     },
     {
       "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On the merchandising operations board we noticed a few patterns worth unpacking: automated smoke checks in the staging environment caught a CSS layout shift on compact tablet viewports before it ever reached the release candidate branch.",
+      "timestamp": "00:22:40"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, bundle inventory sync between the warehouse spreadsheet and the storefront cache ran cleanly on the hourly cron, with only two minor SKU formatting warnings in the logs.",
+      "timestamp": "00:22:50"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "Appreciate the thorough breakdown; let's keep the operations checklist lightweight so nothing slips between syncs.",
+      "timestamp": "00:23:01"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "Comparing our desktop and mobile funnel instrumentation across regional cohorts, bundle inventory sync between the warehouse spreadsheet and the storefront cache ran cleanly on the hourly cron, with only two minor SKU formatting warnings in the logs.",
+      "timestamp": "00:23:11"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "On top of that, our weekly cohort retention chart shows steady week-four reorders across single-origin packs, while gift samplers taper off as expected after holiday promotions.",
+      "timestamp": "00:23:22"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "Makes sense\u2014let's keep that telemetry panel pinned on the weekly dashboard so everyone sees the same baseline.",
+      "timestamp": "00:23:32"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "Walking through the catalog staging checklist with the operations team, our weekly cohort retention chart shows steady week-four reorders across single-origin packs, while gift samplers taper off as expected after holiday promotions.",
+      "timestamp": "00:23:43"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "On top of that, page rendering stayed well below our latency budget even during the weekend promotional spike, though image compression on seasonal banners can still be trimmed by another twenty percent.",
+      "timestamp": "00:23:53"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Makes sense\u2014let's keep that telemetry panel pinned on the weekly dashboard so everyone sees the same baseline.",
+      "timestamp": "00:24:04"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Walking through the catalog staging checklist with the operations team, returning buyers spent noticeably longer on the tasting notes tab than first-time visitors, which suggests our visual hierarchy is helping repeat orders move quickly.",
+      "timestamp": "00:24:14"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, our weekly cohort retention chart shows steady week-four reorders across single-origin packs, while gift samplers taper off as expected after holiday promotions.",
+      "timestamp": "00:24:24"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Makes sense\u2014let's keep that telemetry panel pinned on the weekly dashboard so everyone sees the same baseline.",
+      "timestamp": "00:24:35"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Looking at the storefront telemetry dashboard from the last two sprints, bundle inventory sync between the warehouse spreadsheet and the storefront cache ran cleanly on the hourly cron, with only two minor SKU formatting warnings in the logs.",
+      "timestamp": "00:24:45"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, bundle inventory sync between the warehouse spreadsheet and the storefront cache ran cleanly on the hourly cron, with only two minor SKU formatting warnings in the logs.",
+      "timestamp": "00:24:56"
+    },
+    {
+      "speaker": {
         "display_name": "Devon Brooks",
         "matched_calendar_invitee_email": "devon@studio-alpha.test"
       },
@@ -109,8 +1157,200 @@
         "display_name": "Maya Lin",
         "matched_calendar_invitee_email": "maya@northwind-roasters.test"
       },
+      "text": "That lines up with what the warehouse coordinator flagged during Tuesday's inventory review.",
+      "timestamp": "00:25:30"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "From the support queue triage earlier this morning, page rendering stayed well below our latency budget even during the weekend promotional spike, though image compression on seasonal banners can still be trimmed by another twenty percent.",
+      "timestamp": "00:25:41"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "On top of that, page rendering stayed well below our latency budget even during the weekend promotional spike, though image compression on seasonal banners can still be trimmed by another twenty percent.",
+      "timestamp": "00:25:51"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "Right, and once the seasonal photography lands we can rerun the lighthouse audit on both mobile and desktop.",
+      "timestamp": "00:26:02"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "On the merchandising operations board we noticed a few patterns worth unpacking: gift note character limits caused a few truncated packing slips during peak volume, so expanding the thermal label field width is on the next maintenance sprint.",
+      "timestamp": "00:26:12"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "On top of that, gift note character limits caused a few truncated packing slips during peak volume, so expanding the thermal label field width is on the next maintenance sprint.",
+      "timestamp": "00:26:23"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Good catch on the staging alerts; catching those layout glitches early saves a lot of back-and-forth on release day.",
+      "timestamp": "00:26:33"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "From the support queue triage earlier this morning, bundle inventory sync between the warehouse spreadsheet and the storefront cache ran cleanly on the hourly cron, with only two minor SKU formatting warnings in the logs.",
+      "timestamp": "00:26:44"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, automated smoke checks in the staging environment caught a CSS layout shift on compact tablet viewports before it ever reached the release candidate branch.",
+      "timestamp": "00:26:54"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Makes sense\u2014let's keep that telemetry panel pinned on the weekly dashboard so everyone sees the same baseline.",
+      "timestamp": "00:27:05"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "From the support queue triage earlier this morning, returning buyers spent noticeably longer on the tasting notes tab than first-time visitors, which suggests our visual hierarchy is helping repeat orders move quickly.",
+      "timestamp": "00:27:15"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, returning buyers spent noticeably longer on the tasting notes tab than first-time visitors, which suggests our visual hierarchy is helping repeat orders move quickly.",
+      "timestamp": "00:27:25"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "I will leave a quick note in the sprint backlog so QA can re-verify it during the next regression sweep.",
+      "timestamp": "00:27:36"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "Walking through the catalog staging checklist with the operations team, bundle inventory sync between the warehouse spreadsheet and the storefront cache ran cleanly on the hourly cron, with only two minor SKU formatting warnings in the logs.",
+      "timestamp": "00:27:46"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
+      "text": "On top of that, merchandising previews now rebuild in under forty seconds on the continuous integration runner after splitting static asset hashing from template linting.",
+      "timestamp": "00:27:57"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "Good catch on the staging alerts; catching those layout glitches early saves a lot of back-and-forth on release day.",
+      "timestamp": "00:28:07"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "Walking through the catalog staging checklist with the operations team, returning buyers spent noticeably longer on the tasting notes tab than first-time visitors, which suggests our visual hierarchy is helping repeat orders move quickly.",
+      "timestamp": "00:28:18"
+    },
+    {
+      "speaker": {
+        "display_name": "Owen Mercer",
+        "matched_calendar_invitee_email": "owen@northwind-roasters.test"
+      },
+      "text": "On top of that, gift note character limits caused a few truncated packing slips during peak volume, so expanding the thermal label field width is on the next maintenance sprint.",
+      "timestamp": "00:28:28"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Makes sense\u2014let's keep that telemetry panel pinned on the weekly dashboard so everyone sees the same baseline.",
+      "timestamp": "00:28:39"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "From the support queue triage earlier this morning, regional shipping zone tables need a routine quarterly audit so rural surcharge tiers stay aligned with our updated fulfillment partner schedule.",
+      "timestamp": "00:28:49"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, returning buyers spent noticeably longer on the tasting notes tab than first-time visitors, which suggests our visual hierarchy is helping repeat orders move quickly.",
+      "timestamp": "00:29:00"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Right, and once the seasonal photography lands we can rerun the lighthouse audit on both mobile and desktop.",
+      "timestamp": "00:29:10"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "Looking at the storefront telemetry dashboard from the last two sprints, returning buyers spent noticeably longer on the tasting notes tab than first-time visitors, which suggests our visual hierarchy is helping repeat orders move quickly.",
+      "timestamp": "00:29:21"
+    },
+    {
+      "speaker": {
+        "display_name": "Priya Nair",
+        "matched_calendar_invitee_email": "priya@studio-alpha.test"
+      },
+      "text": "On top of that, customer service tickets around address edits dropped steadily after we added clearer confirmation copy on the order summary email template.",
+      "timestamp": "00:29:31"
+    },
+    {
+      "speaker": {
+        "display_name": "Maya Lin",
+        "matched_calendar_invitee_email": "maya@northwind-roasters.test"
+      },
       "text": "Awesome, I think we have everything captured cleanly.",
-      "timestamp": "00:26:15"
+      "timestamp": "00:29:48"
     },
     {
       "speaker": {
@@ -118,7 +1358,7 @@
         "matched_calendar_invitee_email": "priya@studio-alpha.test"
       },
       "text": "Great, talk next week.",
-      "timestamp": "00:26:19"
+      "timestamp": "00:29:54"
     }
   ]
 }

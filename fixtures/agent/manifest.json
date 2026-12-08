@@ -1,11 +1,11 @@
 {
-  "schema_version": "qml-v1",
-  "spec": "specs/qml-v1.schema.json",
-  "build_hash": "1aca31b8f97a9de9",
+  "schema_version": "mcl-v1",
+  "spec": "specs/mcl-v1.schema.json",
+  "build_hash": "072f561cabce731c",
   "meetings": 12,
-  "raw_turns": 124,
-  "chunks": 89,
-  "chunk_compression_ratio": 1.39,
+  "raw_turns": 4450,
+  "chunks": 1537,
+  "chunk_compression_ratio": 2.9,
   "date_span": {
     "first": "2026-01-08",
     "last": "2026-03-27"
@@ -19,9 +19,9 @@
   "internal_domains": [
     "studio-alpha.test"
   ],
-  "index_bytes": 1481,
+  "index_bytes": 1484,
   "index_lines": 21,
-  "sqlite_bytes": 442368,
+  "sqlite_bytes": 2011136,
   "embed_backend": "tfidf",
   "artifacts": {
     "index": "INDEX.md",

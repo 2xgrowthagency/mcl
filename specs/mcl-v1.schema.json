@@ -1,10 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/2xgrowthagency/meeting-corpus-format/specs/qml-v1.schema.json",
-  "title": "QML (Quick Meeting Lookup) Output Contract v1",
-  "description": "Versioned machine-readable output contract for QML v1 (INDEX.md, cards, chunks, index.sqlite, manifest.json).",
-  "schema_version": "qml-v1",
-  "compatible_legacy_versions": ["mcf-v1"],
+  "$id": "https://github.com/2xgrowthagency/mcl/specs/mcl-v1.schema.json",
+  "title": "MCL (Meeting Corpus Lookup) Output Contract v1",
+  "description": "Versioned machine-readable output contract for MCL v1 (INDEX.md, cards, chunks, index.sqlite, manifest.json).",
+  "schema_version": "mcl-v1",
   "artifacts": {
     "index": "INDEX.md",
     "cards_dir": "cards",
@@ -34,8 +33,8 @@
         "artifacts"
       ],
       "properties": {
-        "schema_version": { "const": "qml-v1" },
-        "spec": { "const": "specs/qml-v1.schema.json" },
+        "schema_version": { "const": "mcl-v1" },
+        "spec": { "const": "specs/mcl-v1.schema.json" },
         "build_hash": { "type": "string", "pattern": "^[0-9a-f]{16}$" },
         "meetings": { "type": "integer", "minimum": 0 },
         "raw_turns": { "type": "integer", "minimum": 0 },
@@ -139,10 +138,10 @@
       "filename_pattern": "^\\d{4}-\\d{2}-\\d{2}-.+\\.md$"
     },
     "index_md": {
-      "header_line": "# Quick Meeting Lookup Index (qml-v1)",
+      "header_line": "# Meeting Corpus Lookup Index (mcl-v1)",
       "summary_pattern": "^meetings: (\\d+) \\| span: (\\d{4}-\\d{2}-\\d{2}\\.\\.[0-9]{4}-\\d{2}-\\d{2}|empty) \\| clients: (\\d+) \\| chunks: (\\d+)$",
       "layout_line": "layout: agent/cards/YYYY/<date>-<id>.md | agent/chunks/YYYY/<date>-<id>.jsonl",
-      "cli_line": "cli: qml search \"<query>\" | qml show <id> | qml cite <cid>",
+      "cli_line": "cli: mcl search \"<query>\" | mcl show <id> | mcl cite <cid>",
       "table_heading_pattern": "^## Meetings\\[(\\d+)\\]\\{id\\|date\\|client\\|ext\\|min\\|title\\}$",
       "row_pattern": "^([^|]+)\\|(\\d{4}-\\d{2}-\\d{2})\\|([^|]+)\\|(0|1)\\|(\\d+)\\|(.+)$"
     },

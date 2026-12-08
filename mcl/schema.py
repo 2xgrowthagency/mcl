@@ -1,6 +1,6 @@
-"""Zero-dependency contract validator for QML v1 (`specs/qml-v1.schema.json`).
+"""Zero-dependency contract validator for MCL v1 (`specs/mcl-v1.schema.json`).
 
-Validates all five QML output artifacts:
+Validates all five MCL output artifacts:
   1. INDEX.md
   2. cards/YYYY/<date>-<id>.md
   3. chunks/YYYY/<date>-<id>.jsonl
@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_SPEC_FILE = REPO_ROOT / "specs" / "qml-v1.schema.json"
+DEFAULT_SPEC_FILE = REPO_ROOT / "specs" / "mcl-v1.schema.json"
 
 
 def load_spec(spec_path: Path | None = None) -> dict[str, Any]:
@@ -472,7 +472,7 @@ def validate_output_contract(
     require_sqlite: bool = True,
     spec_path: Path | None = None,
 ) -> dict[str, Any]:
-    """Validate a built QML agent/ directory against the versioned qml-v1 contract."""
+    """Validate a built MCL agent/ directory against the versioned mcl-v1 contract."""
     out_dir = out_dir.resolve()
     spec = load_spec(spec_path)
     errors: list[str] = []
@@ -582,7 +582,7 @@ def validate_output_contract(
 
     return {
         "valid": len(errors) == 0,
-        "schema_version": spec["schema_version"],
+        "schema_version": manifest.get("schema_version") or spec["schema_version"],
         "build_hash": manifest.get("build_hash"),
         "meetings_checked": len(card_files),
         "chunks_checked": total_chunks_verified,

@@ -10,8 +10,8 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from mcf import SCHEMA_VERSION, SPEC_PATH
-from mcf.parser import (
+from mcl import SCHEMA_VERSION, SPEC_PATH
+from mcl.parser import (
     FREEMAIL_DOMAINS,
     AnnotatedItem,
     ParsedMeeting,
@@ -19,7 +19,7 @@ from mcf.parser import (
     load_raw_meeting_dir,
     parse_meeting,
 )
-from mcf.search import (
+from mcl.search import (
     assert_loopback_url,
     compute_ollama_embedding,
     extract_subword_features,
@@ -184,10 +184,10 @@ def render_index_markdown(meetings: list[ParsedMeeting], total_chunks: int) -> s
     )
 
     lines: list[str] = [
-        f"# Quick Meeting Lookup Index ({SCHEMA_VERSION})",
+        f"# Meeting Corpus Lookup Index ({SCHEMA_VERSION})",
         f"meetings: {len(ordered)} | span: {span} | clients: {len(ext_clients)} | chunks: {total_chunks}",
         "layout: agent/cards/YYYY/<date>-<id>.md | agent/chunks/YYYY/<date>-<id>.jsonl",
-        'cli: qml search "<query>" | qml show <id> | qml cite <cid>',
+        'cli: mcl search "<query>" | mcl show <id> | mcl cite <cid>',
         "",
         "## Clients",
     ]

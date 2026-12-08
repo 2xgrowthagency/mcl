@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""QML (Quick Meeting Lookup) CLI entry point."""
+"""MCL (Meeting Corpus Lookup) CLI entry point."""
 
 import sys
 from pathlib import Path
@@ -8,7 +8,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from mcf.cli import main
+from mcl.cli import main
 
 if __name__ == "__main__":
-    raise SystemExit(main(prog="qml"))
+    raise SystemExit(main(prog="mcl"))

@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Generate 12 100% synthetic Fathom-format fixture meetings for testing and evals.
 
+Seeded and deterministic. Meetings span three realistic length conditions
+(4x 30 min, 4x 60 min, 4x 90 min) at ~140 spoken words per minute (~4.2k, ~8.4k,
+and ~12.6k words) with speaker turns, timestamps, summaries, and action items in
+the same shape as real exports.
+
 All people, companies, domains (*.test), URLs (SYNTH_*), and transcripts are
 completely fictional.
 """
@@ -8,10 +13,314 @@ completely fictional.
 from __future__ import annotations
 
 import json
+import random
 from pathlib import Path
 from typing import Any
 
 FIXTURES_ROOT = Path(__file__).resolve().parent / "corpus" / "2026"
+GENERATOR_SEED = 20261207
+TARGET_WPM = 140
+
+# Balanced length conditions: 4 meetings (8 eval questions) per condition
+MEETING_CONDITIONS: dict[int, tuple[int, str]] = {
+    900001: (30, "ecommerce"),
+    900003: (30, "logistics"),
+    900008: (30, "ecommerce"),
+    900010: (30, "robotics"),
+    900002: (60, "healthcare"),
+    900004: (60, "ecommerce"),
+    900006: (60, "internal"),
+    900011: (60, "healthcare"),
+    900005: (90, "robotics"),
+    900007: (90, "healthcare"),
+    900009: (90, "logistics"),
+    900012: (90, "logistics"),
+}
+
+# Synthetic, tool-neutral operational discussion vocabularies (zero real names/clients,
+# and free of cross-meeting evaluation anchor terms).
+_THEME_PHRASES: dict[str, dict[str, list[str]]] = {
+    "ecommerce": {
+        "openers": [
+            "Looking at the storefront telemetry dashboard from the last two sprints,",
+            "On the merchandising operations board we noticed a few patterns worth unpacking:",
+            "Before we jump to the next agenda item, let me share context from the weekly fulfillment standup.",
+            "From the support queue triage earlier this morning,",
+            "Walking through the catalog staging checklist with the operations team,",
+            "Comparing our desktop and mobile funnel instrumentation across regional cohorts,",
+        ],
+        "bodies": [
+            "page rendering stayed well below our latency budget even during the weekend promotional spike, though image compression on seasonal banners can still be trimmed by another twenty percent.",
+            "bundle inventory sync between the warehouse spreadsheet and the storefront cache ran cleanly on the hourly cron, with only two minor SKU formatting warnings in the logs.",
+            "returning buyers spent noticeably longer on the tasting notes tab than first-time visitors, which suggests our visual hierarchy is helping repeat orders move quickly.",
+            "automated smoke checks in the staging environment caught a CSS layout shift on compact tablet viewports before it ever reached the release candidate branch.",
+            "customer service tickets around address edits dropped steadily after we added clearer confirmation copy on the order summary email template.",
+            "regional shipping zone tables need a routine quarterly audit so rural surcharge tiers stay aligned with our updated fulfillment partner schedule.",
+            "gift note character limits caused a few truncated packing slips during peak volume, so expanding the thermal label field width is on the next maintenance sprint.",
+            "our weekly cohort retention chart shows steady week-four reorders across single-origin packs, while gift samplers taper off as expected after holiday promotions.",
+            "QA sign-off on the account portal password reset flow went smoothly once we standardized rate-limit headers across the staging reverse proxy.",
+            "merchandising previews now rebuild in under forty seconds on the continuous integration runner after splitting static asset hashing from template linting.",
+        ],
+        "followups": [
+            "That lines up with what the warehouse coordinator flagged during Tuesday's inventory review.",
+            "Makes sense—let's keep that telemetry panel pinned on the weekly dashboard so everyone sees the same baseline.",
+            "Good catch on the staging alerts; catching those layout glitches early saves a lot of back-and-forth on release day.",
+            "I will leave a quick note in the sprint backlog so QA can re-verify it during the next regression sweep.",
+            "Right, and once the seasonal photography lands we can rerun the lighthouse audit on both mobile and desktop.",
+            "Appreciate the thorough breakdown; let's keep the operations checklist lightweight so nothing slips between syncs.",
+        ],
+        "topics": [
+            ("Storefront Performance & Asset Caching", [
+                "Observed stable storefront p95 response times under weekend promotional traffic.",
+                "Noted opportunity to trim seasonal hero banner image payloads by roughly 20%.",
+                "Reviewed static asset caching headers across the staging CDN edge nodes.",
+                "Verified mobile viewport layout checks remain green in automated regression suites.",
+                "Logged follow-up maintenance item to audit unused font weights in the storefront bundle.",
+                "Compared desktop and mobile scroll-depth baselines across recent buyer cohorts.",
+            ]),
+            ("Catalog & Inventory Sync Hygiene", [
+                "Reviewed hourly catalog synchronization logs between warehouse sheets and storefront cache.",
+                "Flagged two minor SKU label formatting warnings for cleanup in the next sprint.",
+                "Walked through quarterly review schedule for regional shipping zone tables.",
+                "Checked packing slip character wrapping for long customer gift messages.",
+                "Verified staging inventory fixtures mirror current seasonal product categories.",
+                "Reviewed archive cleanup cadence for retired seasonal SKUs.",
+            ]),
+            ("Support Queue & Order Notifications", [
+                "Observed lower ticket volume around shipping address edits after copy updates.",
+                "Reviewed transactional email rendering across major desktop and mobile mail clients.",
+                "Checked escalation handoff steps between frontline support and engineering on-call.",
+                "Walked through weekly cohort retention notes from the merchandising dashboard.",
+                "Documented staging test cases for order status webhooks and retry backoff.",
+                "Confirmed release checklist includes verification of packing slip printouts.",
+            ]),
+        ],
+    },
+    "healthcare": {
+        "openers": [
+            "Reviewing the clinic operations summary from this week's regional check-in,",
+            "From the compliance engineering review we ran on the staging environment,",
+            "Looking at appointment scheduling throughput across the metro locations,",
+            "On the intake portal accessibility audit we completed earlier this week,",
+            "Sharing a quick status update from the front-desk workflow shadowing session,",
+            "Walking through the quarterly uptime and alerting report for patient scheduling,",
+        ],
+        "bodies": [
+            "form validation feedback on mobile browsers reduced incomplete intake submissions noticeably, especially for returning patients updating insurance details.",
+            "role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+            "appointment reminder SMS delivery rates remained above ninety-eight percent across all regional clinics, with carrier throttling alerts staying quiet all month.",
+            "synthetic test fixtures for the scheduling calendar now cover multi-provider split shifts and holiday closures without touching any production records.",
+            "front-desk staff reported fewer manual callback handoffs after we clarified clinic parking and check-in instructions on the confirmation screen.",
+            "log retention rotation scripts ran cleanly across staging containers, pruning debug artifacts automatically after seven days as required by internal policy.",
+            "keyboard navigation and screen-reader labels passed our internal accessibility checklist across the location finder and hours directory pages.",
+            "regional clinic managers asked for a simpler weekly utilization summary showing open morning slots versus afternoon demand by zip code.",
+            "database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+            "network egress policies on the staging cluster were reviewed to verify that third-party font and script hosts remain blocked by default.",
+        ],
+        "followups": [
+            "That matches the feedback we heard from the clinic coordinators during Thursday's walkthrough.",
+            "Great to see the backup drill and log rotation both staying completely routine.",
+            "Let's keep the accessibility test cases part of every pull request check going forward.",
+            "Agreed—having clean synthetic fixtures makes staging verification much faster for the whole team.",
+            "Thanks for walking through the regional slot utilization numbers; that helps us prioritize the next UX sprint.",
+            "I will include those front-desk notes in the quarterly operational review packet.",
+        ],
+        "topics": [
+            ("Intake Portal UX & Accessibility", [
+                "Reviewed mobile form validation improvements and lower incomplete submission rates.",
+                "Verified keyboard navigation and screen-reader labels across location directory pages.",
+                "Reviewed updated parking and check-in copy on appointment confirmation views.",
+                "Logged minor spacing refinements for older tablet screens used at clinic check-in desks.",
+                "Checked browser compatibility matrix for current regional clinic workstations.",
+                "Observed steady completion times across first-time and returning visitor flows.",
+            ]),
+            ("Staging Security & Log Hygiene", [
+                "Audited role-based access views in the staging environment for least-privilege boundaries.",
+                "Verified automated seven-day log rotation scripts on staging application containers.",
+                "Reviewed weekend backup restoration drill timings against internal recovery targets.",
+                "Checked egress allowlists to confirm external script and font hosts stay blocked.",
+                "Reviewed synthetic test dataset coverage for multi-provider scheduling edge cases.",
+                "Noted routine dependency patching window scheduled for next maintenance cycle.",
+            ]),
+            ("Regional Clinic Operations & Scheduling", [
+                "Reviewed SMS appointment reminder delivery stability across regional carriers.",
+                "Walked through morning versus afternoon slot utilization trends across metro clinics.",
+                "Discussed front-desk callback handoff notes from recent clinic shadowing sessions.",
+                "Reviewed holiday hours calendar propagation across public directory listings.",
+                "Checked alert thresholds for scheduling API latency during Monday morning peaks.",
+                "Summarized clinic coordinator requests for the upcoming quarterly operations sync.",
+            ]),
+        ],
+    },
+    "logistics": {
+        "openers": [
+            "Looking across the dispatch operations board from the past two weeks,",
+            "Reviewing the broker portal latency graphs from peak morning volume,",
+            "From our routine warehouse dock scheduling sync earlier this morning,",
+            "Walking through the regional corridor capacity report with the operations desk,",
+            "Checking the staging integration test suite for shipment status webhooks,",
+            "Comparing quote turnaround metrics across our Northeast and Midwest corridors,",
+        ],
+        "bodies": [
+            "broker search filters for liftgate and appointment delivery accessorials held steady under peak Monday morning traffic with zero timeout spikes on the gateway.",
+            "automated retry queues handled intermittent upstream carrier maintenance windows gracefully, draining delayed status updates within ninety seconds once endpoints recovered.",
+            "dock appointment lead times improved across three regional cross-dock hubs after dispatchers standardized cut-off notices in the broker confirmation view.",
+            "load-weight validation rules caught malformed pallet dimension entries before submission, cutting down manual dispatcher corrections by nearly a third.",
+            "synthetic shipment replay tests verified that duplicate webhook deliveries remain idempotent across concurrent worker processes in staging.",
+            "corridor transit-time estimates tracked within half a day of realized delivery timestamps across standard dry-van routes during the winter weather stretch.",
+            "broker onboarding documentation now walks through multi-stop quote formatting with concrete JSON payload examples and clear error code descriptions.",
+            "monitoring alerts on worker queue depth remained green throughout the end-of-month volume surge, giving us comfortable headroom for Q2 growth.",
+            "billing export reconciliation scripts matched ninety-nine point six percent of linehaul invoices automatically, flagging only manual detention adjustments for review.",
+            "dashboard pagination queries dropped from four hundred milliseconds to thirty-five milliseconds after adding a composite index on dispatch date and corridor code.",
+        ],
+        "followups": [
+            "Dispatch leads will appreciate seeing fewer manual dimension fixes in the morning queue.",
+            "Nice improvement on dashboard pagination—brokers notice immediately when the table snaps open.",
+            "Let's keep those replay tests running nightly so idempotency regressions never sneak in.",
+            "Good to know the retry queue absorbed the weekend carrier maintenance window cleanly.",
+            "Makes sense to keep corridor transit estimates calibrated every month as seasonal volume shifts.",
+            "I will capture those broker documentation notes for the next portal release changelog.",
+        ],
+        "topics": [
+            ("Broker Portal Throughput & Indexing", [
+                "Observed stable gateway latency during Monday morning broker quoting peaks.",
+                "Noted query speedup on dispatch table pagination after composite index tuning.",
+                "Reviewed accessorial filter usage for liftgate and appointment delivery options.",
+                "Checked worker queue depth headroom during end-of-month shipping surges.",
+                "Verified error message clarity for malformed pallet dimension inputs.",
+                "Reviewed broker onboarding docs and example payload formatting.",
+            ]),
+            ("Carrier Webhook Resilience & Replay Testing", [
+                "Reviewed automatic retry queue drain behavior during carrier maintenance windows.",
+                "Verified idempotency of duplicate shipment status webhooks in staging replay runs.",
+                "Checked alerting thresholds for delayed tracking updates across regional corridors.",
+                "Logged maintenance task to archive resolved dead-letter test fixtures.",
+                "Reviewed structured logging fields used by on-call engineers during triage.",
+                "Confirmed synthetic corridor test datasets cover multi-stop route variations.",
+            ]),
+            ("Corridor Transit & Invoice Reconciliation", [
+                "Reviewed dry-van transit-time accuracy against realized delivery timestamps.",
+                "Observed high automatic match rates on linehaul billing export reconciliation.",
+                "Discussed manual detention adjustment review flow with the operations desk.",
+                "Reviewed cross-dock cut-off notice clarity across Northeast and Midwest hubs.",
+                "Tracked reduction in manual dispatcher corrections after input validation updates.",
+                "Noted quarterly schedule for refreshing seasonal corridor capacity tables.",
+            ]),
+        ],
+    },
+    "robotics": {
+        "openers": [
+            "Walking through the hardware-in-the-loop lab bench results from this week,",
+            "Looking at the developer portal analytics and quickstart completion funnel,",
+            "From the firmware release engineering standup earlier today,",
+            "Reviewing the integration test matrix across our supported edge compute images,",
+            "Sharing notes from the field applications engineering walkthrough yesterday,",
+            "Checking build artifact sizes and container pull times on the CI runners,",
+        ],
+        "bodies": [
+            "calibration routine repeatability stayed within sub-millimeter tolerances across twelve hours of continuous pick-and-place bench cycles in the test cell.",
+            "developer quickstart guides saw higher completion rates after we added copyable terminal snippets with explicit environment diagnostics and expected output.",
+            "CI wheel caching trimmed average pull-request build times from nine minutes down to under three minutes across Linux desktop and edge targets.",
+            "kinematics simulation fixtures caught a subtle joint-limit boundary warning during edge-case trajectory planning before firmware packaging began.",
+            "field engineers appreciated having a single offline diagnostic bundle command that collects sensor health counters without requiring external internet access.",
+            "versioned API changelog entries now link directly to migration examples so integrators upgrading across minor releases can verify breaking-change notes quickly.",
+            "thermal throttling stress tests on the compact enclosure showed stable frame rates once the passive heatsink mounting torque was standardized.",
+            "documentation search queries highlighted strong developer interest in error recovery callbacks and deterministic replay logs for vision pipelines.",
+            "automated linting on code examples ensures every snippet published in the developer guide parses cleanly against the latest client package version.",
+            "hardware lab scheduling for the upcoming trade-show demo crate is on track, with spare power supplies and Ethernet switches already inventoried.",
+        ],
+        "followups": [
+            "Cutting CI turnaround to under three minutes makes iterating on simulation tests way smoother.",
+            "Field teams love offline diagnostics—factory floors rarely allow outbound internet access.",
+            "Great catch by the kinematics simulator; catching boundary warnings in software is far cheaper than on the bench.",
+            "Let's make sure the snippet linter stays mandatory before every documentation deploy.",
+            "Having spare demo cables and switches inventoried early avoids last-minute scramble before shipping.",
+            "Appreciate the thorough lab report; let's fold the thermal notes into the hardware integration appendix.",
+        ],
+        "topics": [
+            ("Hardware-in-the-Loop Bench Stability", [
+                "Reviewed twelve-hour continuous pick-and-place repeatability logs from the test cell.",
+                "Observed stable thermal profiles under standardized passive heatsink mounting.",
+                "Verified kinematics simulation fixtures catch joint-limit boundary warnings early.",
+                "Reviewed offline diagnostic bundle fields collected by field applications engineers.",
+                "Checked spare cable, switch, and power supply inventory for demo crate packing.",
+                "Logged bench calibration baseline metrics for the upcoming minor release notes.",
+            ]),
+            ("Developer Portal & Example Verification", [
+                "Reviewed developer quickstart completion funnel after adding expected output blocks.",
+                "Verified automated syntax and import linting across published code snippets.",
+                "Reviewed developer search queries around error recovery callbacks and replay logs.",
+                "Checked versioned changelog links for minor-release upgrade guides.",
+                "Noted cleanup pass on outdated architecture diagrams in the reference appendix.",
+                "Confirmed all example scripts run strictly against local loopback simulators.",
+            ]),
+            ("CI Build Pipeline & Packaging", [
+                "Observed build time reduction from 9 minutes to under 3 minutes via wheel caching.",
+                "Reviewed build matrix stability across desktop Linux and edge container targets.",
+                "Checked artifact checksums and deterministic packaging steps in release dry runs.",
+                "Verified container layer sizes stayed within field deployment bandwidth budgets.",
+                "Reviewed issue triage labels separating firmware, simulator, and docs workstreams.",
+                "Noted quarterly runner image refresh window scheduled after the demo milestone.",
+            ]),
+        ],
+    },
+    "internal": {
+        "openers": [
+            "Looking across our internal engineering hygiene board for this sprint,",
+            "Reviewing the weekly workspace tooling metrics and local test runtimes,",
+            "From our team retrospective on deterministic builds and reproducible evals,",
+            "Walking through the shared fixture maintenance checklist with the core team,",
+            "Checking our documentation review cadence across active client playbooks,",
+            "Sharing a quick update on local developer environment setup times,",
+        ],
+        "bodies": [
+            "zero-dependency Python standard library scripts kept onboarding friction near zero—new contributors cloned the repo and ran the full test suite in under twenty seconds.",
+            "strictly local evaluation pipelines made it straightforward to iterate on ranking weights and card formatting without worrying about API rate limits or data leakage.",
+            "automated privacy scanning caught accidental real-looking placeholder phone strings during a dry run, reinforcing why deterministic synthetic generators matter.",
+            "splitting unit tests from end-to-end schema contract checks kept feedback loops snappy while still guarding every output artifact against regressions.",
+            "reviewing compact CLI output formatting confirmed that short tabular summaries cut context window overhead dramatically compared to raw JSON dumps.",
+            "fixture regeneration scripts produced byte-for-byte identical outputs across developer laptops after pinning random seeds and sorting all dictionary keys.",
+            "team notes highlighted the value of keeping raw exports immutable so experiments can be compared cleanly against a frozen baseline over time.",
+            "documentation reviews focused on keeping quickstart examples honest, copy-pasteable, and aligned with actual CLI flags and exit codes.",
+            "benchmark tables now report median and average latency alongside token counts so regressions in either speed or verbosity stand out immediately.",
+            "weekly backlog grooming trimmed two speculative helper scripts in favor of keeping the core CLI surface small, predictable, and easy to audit.",
+        ],
+        "followups": [
+            "Keeping the core surface zero-dependency continues to pay off every time we test on a fresh machine.",
+            "Byte-for-byte determinism makes code review diffs effortless to verify.",
+            "Agreed—keeping raw archives untouched gives us a trustworthy baseline for every format iteration.",
+            "Let's keep the privacy scanner in every pre-release checklist alongside the schema validator.",
+            "Simple, predictable CLI defaults beat clever flags every single time.",
+            "Good retrospective—let's keep next sprint focused on polish and realistic benchmark coverage.",
+        ],
+        "topics": [
+            ("Developer Onboarding & Zero-Dependency Core", [
+                "Observed sub-20-second clone-to-green-tests experience using Python stdlib only.",
+                "Reviewed CLI flag ergonomics and compact default output formatting.",
+                "Audited quickstart commands to verify exact alignment with current help text.",
+                "Trimmed speculative helper utilities to keep the core codebase small and auditable.",
+                "Reviewed exit code consistency across validation and lookup commands.",
+                "Documented reproducible local build steps for contributor reviews.",
+            ]),
+            ("Determinism & Fixture Hygiene", [
+                "Verified seeded synthetic generators reproduce byte-identical output trees across machines.",
+                "Reviewed sorting invariants across index tables, manifests, and SQLite inserts.",
+                "Checked privacy scanner coverage against synthetic fixtures and generated docs.",
+                "Reviewed separation of unit tests and output-contract schema validation tests.",
+                "Verified immutable raw corpus handling so baseline comparisons stay trustworthy.",
+                "Noted routine review of fixture word counts and timestamp spans.",
+            ]),
+            ("Benchmarking & Output Ergonomics", [
+                "Reviewed token-estimation methodology and latency reporting across call lengths.",
+                "Checked default card truncation limits to preserve decisions and quotes cleanly.",
+                "Reviewed next-step CLI hint lines for clarity and minimal token footprint.",
+                "Compared BM25 and local hybrid retrieval behavior on phrasing-variant queries.",
+                "Verified evaluation harness produces clean aggregate markdown and JSON tables.",
+                "Summarized next-sprint polish items for benchmark documentation.",
+            ]),
+        ],
+    },
+}
 
 
 def _hms(sec: int) -> str:
@@ -24,12 +333,152 @@ def _bullet(share_id: str, sec: int, text: str) -> str:
     return f"[{text}](https://fathom.video/share/{share_id}?tab=summary&timestamp={sec}.0)"
 
 
+def _end_time_for_duration(duration_min: int) -> str:
+    total_min = 17 * 60 + duration_min
+    h, m = divmod(total_min, 60)
+    return f"{h:02d}:{m:02d}:00Z"
+
+
+def _generate_realistic_turns_and_extra_topics(
+    spec: dict[str, Any],
+    duration_min: int,
+    theme: str,
+    email_map: dict[str, str],
+) -> tuple[list[dict[str, Any]], list[tuple[str, list[tuple[int, str]]]]]:
+    """Deterministically populate full 30/60/90-min transcript at ~140 wpm + matching summary topics."""
+    rid = spec["id"]
+    rng = random.Random(GENERATOR_SEED + rid)
+    pool = _THEME_PHRASES[theme]
+    speakers = [inv["name"] for inv in spec["invitees"]]
+    total_sec = duration_min * 60
+
+    # Protected intervals around anchor transcript blocks so anchor timestamps & text stay exact
+    anchor_turns: list[tuple[int, dict[str, Any]]] = []
+    protected: list[tuple[int, int]] = [(0, 18), (total_sec - 15, total_sec + 30)]
+    anchor_words = 0
+
+    for sec, speaker, sentences in spec["transcript_blocks"]:
+        cur = sec
+        for sent in sentences:
+            anchor_words += len(sent.split())
+            anchor_turns.append(
+                (
+                    cur,
+                    {
+                        "speaker": {
+                            "display_name": speaker,
+                            "matched_calendar_invitee_email": email_map.get(speaker),
+                        },
+                        "text": sent,
+                        "timestamp": _hms(cur),
+                    },
+                )
+            )
+            cur += 5
+        protected.append((sec - 10, cur + 8))
+
+    def _is_protected(ts: int) -> bool:
+        return any(lo <= ts <= hi for lo, hi in protected)
+
+    # Target ~140 wpm total spoken words (within 4-4.5k / 8-9k / 12-13.5k words)
+    target_words = int(duration_min * TARGET_WPM)
+    filler_words_needed = max(0, target_words - anchor_words - 35)
+
+    # Collect available timeline slots evenly distributed across the full call
+    usable_secs = [t for t in range(20, total_sec - 18) if not _is_protected(t)]
+    filler_turns: list[tuple[int, dict[str, Any]]] = []
+    words_added = 0
+    speaker_idx = 0
+    cycle = 0
+
+    # Build rich multi-sentence turns first, then assign strictly monotonic timestamps across usable_secs
+    pending_exchanges: list[tuple[str, list[str]]] = []
+    while words_added < filler_words_needed:
+        sp_main = speakers[speaker_idx % len(speakers)]
+        sp_resp = speakers[(speaker_idx + 1) % len(speakers)]
+        speaker_idx += 1
+
+        opener = pool["openers"][(cycle + rng.randrange(len(pool["openers"]))) % len(pool["openers"])]
+        body1 = pool["bodies"][(cycle * 3 + rng.randrange(len(pool["bodies"]))) % len(pool["bodies"])]
+        body2 = pool["bodies"][(cycle * 3 + 1 + rng.randrange(len(pool["bodies"]))) % len(pool["bodies"])]
+        followup = pool["followups"][(cycle + rng.randrange(len(pool["followups"]))) % len(pool["followups"])]
+        cycle += 1
+
+        u1 = f"{opener} {body1}"
+        u2 = f"On top of that, {body2}"
+        pending_exchanges.append((sp_main, [u1, u2]))
+        words_added += len(u1.split()) + len(u2.split())
+
+        if words_added < filler_words_needed:
+            pending_exchanges.append((sp_resp, [followup]))
+            words_added += len(followup.split())
+
+    total_utterances = sum(len(utts) for _, utts in pending_exchanges)
+    if total_utterances > 0 and usable_secs:
+        step = max(1, len(usable_secs) / total_utterances)
+        pos = 0.0
+        for sp, utts in pending_exchanges:
+            for utt in utts:
+                idx = min(len(usable_secs) - 1, int(pos))
+                ts = usable_secs[idx]
+                filler_turns.append(
+                    (
+                        ts,
+                        {
+                            "speaker": {
+                                "display_name": sp,
+                                "matched_calendar_invitee_email": email_map.get(sp),
+                            },
+                            "text": utt,
+                            "timestamp": _hms(ts),
+                        },
+                    )
+                )
+                pos += step
+
+    # Opening & wrap-up turns
+    s0 = speakers[0]
+    s1 = speakers[-1]
+    bookends: list[tuple[int, dict[str, Any]]] = [
+        (2, {"speaker": {"display_name": s0, "matched_calendar_invitee_email": email_map[s0]}, "text": "Hey everyone, thanks for hopping on.", "timestamp": "00:00:02"}),
+        (5, {"speaker": {"display_name": s0, "matched_calendar_invitee_email": email_map[s0]}, "text": "Can you hear me alright?", "timestamp": "00:00:05"}),
+        (8, {"speaker": {"display_name": s1, "matched_calendar_invitee_email": email_map[s1]}, "text": "Loud and clear.", "timestamp": "00:00:08"}),
+        (11, {"speaker": {"display_name": s1, "matched_calendar_invitee_email": email_map[s1]}, "text": "Let me pull up the agenda doc so we stay on track.", "timestamp": "00:00:11"}),
+        (total_sec - 12, {"speaker": {"display_name": s0, "matched_calendar_invitee_email": email_map[s0]}, "text": "Awesome, I think we have everything captured cleanly.", "timestamp": _hms(total_sec - 12)}),
+        (total_sec - 6, {"speaker": {"display_name": s1, "matched_calendar_invitee_email": email_map[s1]}, "text": "Great, talk next week.", "timestamp": _hms(total_sec - 6)}),
+    ]
+
+    all_turns = sorted(bookends + anchor_turns + filler_turns, key=lambda pair: pair[0])
+    ordered_turns = [t for _, t in all_turns]
+
+    # Build length-proportional extra summary topics (3 for 30m, 6 for 60m, 9 for 90m)
+    extra_topic_count = duration_min // 10  # 3, 6, or 9
+    bullets_per_topic = 4 if duration_min == 30 else (5 if duration_min == 60 else 6)
+    base_topics = pool["topics"]
+    extra_topics: list[tuple[str, list[tuple[int, str]]]] = []
+
+    for i in range(extra_topic_count):
+        base_name, base_bullets = base_topics[i % len(base_topics)]
+        pass_num = (i // len(base_topics)) + 1
+        t_name = base_name if pass_num == 1 else f"{base_name} (Part {pass_num})"
+        items: list[tuple[int, str]] = []
+        for b_idx in range(bullets_per_topic):
+            frac = (i * bullets_per_topic + b_idx + 1) / (extra_topic_count * bullets_per_topic + 2)
+            ts = max(30, min(total_sec - 30, int(frac * total_sec)))
+            text = base_bullets[(b_idx + i) % len(base_bullets)]
+            items.append((ts, text))
+        extra_topics.append((t_name, items))
+
+    return ordered_turns, extra_topics
+
+
 def _build_meeting_payload(spec: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     rid = spec["id"]
+    duration_min, theme = MEETING_CONDITIONS[rid]
     share_id = f"SYNTH_{rid}_TOKEN"
     date = spec["date"]
     start_t = spec.get("start_time", "17:00:00Z")
-    end_t = spec.get("end_time", "17:45:00Z")
+    end_t = _end_time_for_duration(duration_min)
     has_ext = any(i["is_external"] for i in spec["invitees"])
 
     meeting = {
@@ -62,6 +511,11 @@ def _build_meeting_payload(spec: dict[str, Any]) -> tuple[dict[str, Any], dict[s
         "crm_matches": None,
     }
 
+    email_map = {inv["name"]: inv["email"] for inv in spec["invitees"]}
+    raw_turns, extra_topics = _generate_realistic_turns_and_extra_topics(
+        spec, duration_min=duration_min, theme=theme, email_map=email_map
+    )
+
     md_lines = [
         "## Meeting Purpose",
         "",
@@ -73,7 +527,7 @@ def _build_meeting_payload(spec: dict[str, Any]) -> tuple[dict[str, Any], dict[s
     for sec, txt in spec["takeaways"]:
         md_lines.append(f"  - {_bullet(share_id, sec, txt)}")
     md_lines.extend(["", "## Topics", ""])
-    for topic_name, items in spec["topics"]:
+    for topic_name, items in list(spec["topics"]) + extra_topics:
         md_lines.append(f"### {topic_name}")
         md_lines.append("")
         for sec, txt in items:
@@ -92,39 +546,6 @@ def _build_meeting_payload(spec: dict[str, Any]) -> tuple[dict[str, Any], dict[s
             "markdown_formatted": "\n".join(md_lines) + "\n",
         }
     }
-
-    # Build realistic multi-utterance transcript (including short backchannels and split utterances)
-    email_map = {inv["name"]: inv["email"] for inv in spec["invitees"]}
-    raw_turns: list[dict[str, Any]] = []
-    # Opening greetings
-    s0 = spec["invitees"][0]["name"]
-    s1 = spec["invitees"][-1]["name"]
-    raw_turns.extend([
-        {"speaker": {"display_name": s0, "matched_calendar_invitee_email": email_map[s0]}, "text": "Hey everyone, thanks for hopping on.", "timestamp": "00:00:02"},
-        {"speaker": {"display_name": s0, "matched_calendar_invitee_email": email_map[s0]}, "text": "Can you hear me alright?", "timestamp": "00:00:05"},
-        {"speaker": {"display_name": s1, "matched_calendar_invitee_email": email_map[s1]}, "text": "Loud and clear.", "timestamp": "00:00:08"},
-        {"speaker": {"display_name": s1, "matched_calendar_invitee_email": email_map[s1]}, "text": "Let me pull up the agenda doc so we stay on track.", "timestamp": "00:00:11"},
-    ])
-    for sec, speaker, sentences in spec["transcript_blocks"]:
-        cur = sec
-        for sent in sentences:
-            raw_turns.append(
-                {
-                    "speaker": {
-                        "display_name": speaker,
-                        "matched_calendar_invitee_email": email_map.get(speaker),
-                    },
-                    "text": sent,
-                    "timestamp": _hms(cur),
-                }
-            )
-            cur += 5
-    # Add realistic wrap-up banter
-    end_sec = (spec["transcript_blocks"][-1][0] + 60) if spec["transcript_blocks"] else 1800
-    raw_turns.extend([
-        {"speaker": {"display_name": s0, "matched_calendar_invitee_email": email_map[s0]}, "text": "Awesome, I think we have everything captured cleanly.", "timestamp": _hms(end_sec)},
-        {"speaker": {"display_name": s1, "matched_calendar_invitee_email": email_map[s1]}, "text": "Great, talk next week.", "timestamp": _hms(end_sec + 4)},
-    ])
 
     transcript = {"transcript": raw_turns}
     return meeting, summary, transcript

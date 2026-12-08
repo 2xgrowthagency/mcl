@@ -21,7 +21,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from mcf.parser import format_ts_short, parse_hms
+from mcl.parser import format_ts_short, parse_hms
 
 STOPWORDS = frozenset({
     "a", "an", "and", "are", "as", "at", "be", "been", "being", "by", "did",
@@ -357,7 +357,7 @@ class CorpusIndex:
         self.db_path = db_path
         if not db_path.exists():
             raise FileNotFoundError(
-                f"Index not found at {db_path}. Run `qml build` first."
+                f"Index not found at {db_path}. Run `mcl build` first."
             )
         self.conn = sqlite3.connect(str(db_path))
         self.conn.row_factory = sqlite3.Row
