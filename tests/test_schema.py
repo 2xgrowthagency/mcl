@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 import hashlib
+import http.server
 import json
+import os
 import socket
 import sqlite3
 import sys
 import tempfile
+import threading
 import unittest
 import urllib.request
 from pathlib import Path
@@ -18,7 +21,12 @@ sys.path.insert(0, str(REPO_ROOT))
 
 from mcf.builder import build_corpus
 from mcf.schema import DEFAULT_SPEC_FILE, load_spec, validate_output_contract
-from mcf.search import CorpusIndex, LocalOnlyViolationError
+from mcf.search import (
+    CorpusIndex,
+    LocalOnlyViolationError,
+    assert_loopback_url,
+    compute_ollama_embedding,
+)
 
 
 def _tree_sha256(root: Path) -> dict[str, str]:
@@ -118,6 +126,139 @@ class TestQMLSchemaAndDeterminism(unittest.TestCase):
                     embed_url="https://api.example.com/v1",
                 )
             self.assertFalse(out_dir.exists())
+
+    def test_loopback_guard_refuses_off_loopback_dns_resolution(self) -> None:
+        # Non-localhost DNS name is refused outright
+        with self.assertRaises(LocalOnlyViolationError):
+            assert_loopback_url("http://ollama.remote.test:11434")
+
+        # Even `localhost` must be refused if DNS/hosts resolves off-loopback
+        fake_remote = [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", 11434))]
+        with mock.patch.object(socket, "getaddrinfo", return_value=fake_remote):
+            with self.assertRaises(LocalOnlyViolationError):
+                assert_loopback_url("http://localhost:11434")
+
+        # Mixed loopback + non-loopback resolution must also be refused
+        fake_mixed = [
+            (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("127.0.0.1", 11434)),
+            (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("198.51.100.10", 11434)),
+        ]
+        with mock.patch.object(socket, "getaddrinfo", return_value=fake_mixed):
+            with self.assertRaises(LocalOnlyViolationError):
+                assert_loopback_url("http://localhost:11434")
+
+    def test_ollama_redirects_validated_with_local_stub_server(self) -> None:
+        """Local stub server tests: external redirects refused, loopback redirects validated & allowed."""
+        received_payloads: list[dict] = []
+
+        class _StubOllamaHandler(http.server.BaseHTTPRequestHandler):
+            def log_message(self, format: str, *args) -> None:  # noqa: A002
+                pass
+
+            def do_POST(self) -> None:  # noqa: N802
+                length = int(self.headers.get("Content-Length", "0"))
+                raw = self.rfile.read(length) if length else b"{}"
+                port = self.server.server_address[1]
+
+                if self.path == "/ext-302/api/embeddings":
+                    self.send_response(302)
+                    self.send_header("Location", "https://api.example.com/v1/embeddings")
+                    self.end_headers()
+                    return
+                if self.path == "/ext-307/api/embeddings":
+                    self.send_response(307)
+                    self.send_header("Location", "http://198.51.100.10:11434/api/embeddings")
+                    self.end_headers()
+                    return
+                if self.path == "/ext-proto-rel/api/embeddings":
+                    self.send_response(307)
+                    self.send_header("Location", "//evil.example/api/embeddings")
+                    self.end_headers()
+                    return
+                if self.path == "/ext-scheme/api/embeddings":
+                    self.send_response(302)
+                    self.send_header("Location", "file:///etc/passwd")
+                    self.end_headers()
+                    return
+                if self.path == "/multihop-ext/api/embeddings":
+                    self.send_response(307)
+                    self.send_header("Location", "/ext-307/api/embeddings")
+                    self.end_headers()
+                    return
+                if self.path == "/loopback-307/api/embeddings":
+                    self.send_response(307)
+                    self.send_header("Location", f"http://127.0.0.1:{port}/target/api/embeddings")
+                    self.end_headers()
+                    return
+                if self.path == "/loopback-308-rel/api/embeddings":
+                    self.send_response(308)
+                    self.send_header("Location", "/target/api/embeddings")
+                    self.end_headers()
+                    return
+                if self.path == "/target/api/embeddings":
+                    received_payloads.append(json.loads(raw.decode("utf-8")))
+                    body = json.dumps({"embedding": [3.0, 4.0]}).encode("utf-8")
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return
+
+                self.send_response(404)
+                self.end_headers()
+
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _StubOllamaHandler)
+        port = server.server_address[1]
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+
+        real_create_connection = socket.create_connection
+        attempted_hosts: list[str] = []
+
+        def _guarded_create_connection(address, *args, **kwargs):
+            host = address[0]
+            attempted_hosts.append(host)
+            if host not in ("127.0.0.1", "::1", "localhost"):
+                raise AssertionError(f"Attempted non-loopback connection to {address!r}")
+            return real_create_connection(address, *args, **kwargs)
+
+        try:
+            with (
+                mock.patch.object(socket, "create_connection", side_effect=_guarded_create_connection),
+                mock.patch.dict(os.environ, {"HTTP_PROXY": "http://198.51.100.99:8080", "HTTPS_PROXY": "http://198.51.100.99:8080"}),
+            ):
+                # 1. Every external / non-loopback redirect hop MUST be refused with zero external socket attempts
+                for prefix in ("ext-302", "ext-307", "ext-proto-rel", "ext-scheme", "multihop-ext"):
+                    with self.assertRaises(LocalOnlyViolationError, msg=f"Expected refusal for /{prefix}"):
+                        compute_ollama_embedding(
+                            "private meeting text",
+                            base_url=f"http://127.0.0.1:{port}/{prefix}",
+                        )
+
+                # 2. Loopback redirect hops (absolute 307 and relative 308) MUST validate and succeed
+                vec_abs = compute_ollama_embedding(
+                    "synthetic meeting text",
+                    base_url=f"http://127.0.0.1:{port}/loopback-307",
+                )
+                self.assertAlmostEqual(vec_abs[0], 0.6, places=6)
+                self.assertAlmostEqual(vec_abs[1], 0.8, places=6)
+
+                vec_rel = compute_ollama_embedding(
+                    "synthetic meeting text 2",
+                    base_url=f"http://127.0.0.1:{port}/loopback-308-rel",
+                )
+                self.assertAlmostEqual(vec_rel[0], 0.6, places=6)
+                self.assertAlmostEqual(vec_rel[1], 0.8, places=6)
+
+                self.assertEqual(len(received_payloads), 2)
+                self.assertEqual(received_payloads[0]["prompt"], "synthetic meeting text")
+                self.assertEqual(received_payloads[1]["prompt"], "synthetic meeting text 2")
+                self.assertTrue(all(h == "127.0.0.1" for h in attempted_hosts))
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=5)
 
     def test_schema_validator_catches_manifest_violations(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

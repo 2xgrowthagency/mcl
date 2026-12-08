@@ -6,9 +6,11 @@ Strictly local: no hosted embedding or search APIs. Optional neural backends
 
 from __future__ import annotations
 
+import ipaddress
 import json
 import math
 import re
+import socket
 import sqlite3
 import time
 import urllib.parse
@@ -31,8 +33,6 @@ STOPWORDS = frozenset({
 
 WORD_RE = re.compile(r"[a-z0-9][a-z0-9_-]{1,}", re.IGNORECASE)
 ALLOWED_LOCAL_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
-
-
 ALLOWED_LOCAL_SCHEMES = frozenset({"http", "https"})
 
 
@@ -40,15 +40,120 @@ class LocalOnlyViolationError(ValueError):
     """Raised if a remote (non-loopback) endpoint is supplied for local embeddings."""
 
 
+def _is_loopback_ip(addr: str) -> bool:
+    try:
+        # Strip optional IPv6 scope zone (e.g. "fe80::1%en0") before parsing
+        return ipaddress.ip_address(addr.split("%", 1)[0]).is_loopback
+    except ValueError:
+        return False
+
+
 def assert_loopback_url(url: str) -> None:
+    """Validate that `url` is strictly an http/https loopback endpoint.
+
+    Allows only:
+      - explicit loopback IP literals (`127.0.0.0/8`, `::1`), or
+      - `localhost`, verified via DNS/hosts resolution to resolve strictly to loopback IPs.
+
+    Refuses non-http/https schemes, non-loopback IP literals, all DNS names other than
+    `localhost`, and any `localhost` entry that resolves off-loopback.
+    """
     parsed = urllib.parse.urlparse(url)
     scheme = (parsed.scheme or "").lower()
     host = (parsed.hostname or "").lower()
-    if scheme not in ALLOWED_LOCAL_SCHEMES or host not in ALLOWED_LOCAL_HOSTS:
+    if scheme not in ALLOWED_LOCAL_SCHEMES or not host:
         raise LocalOnlyViolationError(
             f"Refusing non-local embedding endpoint '{url}'. "
             "Only http/https loopback hosts (127.0.0.1, localhost, ::1) are allowed."
         )
+    try:
+        port = parsed.port or (443 if scheme == "https" else 80)
+    except ValueError as exc:
+        raise LocalOnlyViolationError(f"Refusing invalid embedding endpoint '{url}': {exc}") from exc
+
+    # 1. Explicit IP literal: allow iff strictly loopback (rejects 0.0.0.0, LAN, public, mapped IPs)
+    try:
+        ip = ipaddress.ip_address(host)
+    except ValueError:
+        ip = None
+
+    if ip is not None:
+        if not ip.is_loopback:
+            raise LocalOnlyViolationError(
+                f"Refusing non-loopback IP address '{host}' in embedding endpoint '{url}'."
+            )
+        return
+
+    # 2. DNS name: refuse any hostname other than `localhost`, and verify `localhost` resolves strictly on-loopback
+    if host != "localhost":
+        raise LocalOnlyViolationError(
+            f"Refusing non-localhost DNS host '{host}' in embedding endpoint '{url}'. "
+            "Only http/https loopback hosts (127.0.0.1, localhost, ::1) are allowed."
+        )
+
+    try:
+        infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+    except OSError as exc:
+        raise LocalOnlyViolationError(
+            f"Refusing embedding endpoint '{url}': failed to verify loopback resolution for '{host}': {exc}"
+        ) from exc
+
+    resolved_addrs = [info[4][0] for info in infos if info and info[4]]
+    if not resolved_addrs or not all(_is_loopback_ip(addr) for addr in resolved_addrs):
+        raise LocalOnlyViolationError(
+            f"Refusing embedding endpoint '{url}': host '{host}' resolved to non-loopback address(es) {resolved_addrs}."
+        )
+
+
+class _LoopbackOnlyRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Validate every redirect hop against loopback-only constraints before following."""
+
+    max_redirections = 5
+
+    def _validate_target(self, req: urllib.request.Request, fp: Any, raw_location: str) -> str:
+        target = urllib.parse.urljoin(req.full_url, raw_location.strip())
+        try:
+            assert_loopback_url(target)
+        except LocalOnlyViolationError:
+            if fp is not None:
+                try:
+                    fp.close()
+                except Exception:
+                    pass
+            raise
+        return target
+
+    def http_error_302(self, req: urllib.request.Request, fp: Any, code: int, msg: str, headers: Any) -> Any:
+        raw_loc = headers.get("location") or headers.get("uri")
+        if raw_loc:
+            self._validate_target(req, fp, raw_loc)
+        return super().http_error_302(req, fp, code, msg, headers)
+
+    http_error_301 = http_error_303 = http_error_307 = http_error_308 = http_error_302
+
+    def redirect_request(
+        self,
+        req: urllib.request.Request,
+        fp: Any,
+        code: int,
+        msg: str,
+        headers: Any,
+        newurl: str,
+    ) -> urllib.request.Request | None:
+        target = self._validate_target(req, fp, newurl)
+        if code in (307, 308) and req.get_method() == "POST":
+            preserved_headers = {
+                k: v for k, v in req.headers.items() if k.lower() not in ("host", "content-length")
+            }
+            return urllib.request.Request(
+                target,
+                data=req.data,
+                headers=preserved_headers,
+                method="POST",
+                origin_req_host=req.origin_req_host,
+                unverifiable=True,
+            )
+        return super().redirect_request(req, fp, code, msg, headers, target)
 
 
 def tokenize_words(text: str) -> list[str]:
@@ -77,9 +182,15 @@ def extract_subword_features(text: str, max_terms: int = 120) -> Counter[str]:
 def compute_ollama_embedding(text: str, model: str = "nomic-embed-text", base_url: str = "http://127.0.0.1:11434") -> list[float]:
     assert_loopback_url(base_url)
     endpoint = base_url.rstrip("/") + "/api/embeddings"
+    assert_loopback_url(endpoint)
     payload = json.dumps({"model": model, "prompt": text[:4000]}).encode("utf-8")
     req = urllib.request.Request(endpoint, data=payload, headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=15) as resp:
+    # Disable proxies and validate every redirect hop strictly against loopback constraints
+    opener = urllib.request.build_opener(
+        urllib.request.ProxyHandler({}),
+        _LoopbackOnlyRedirectHandler(),
+    )
+    with opener.open(req, timeout=15) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     vec = data.get("embedding") or []
     norm = math.sqrt(sum(v * v for v in vec)) or 1.0

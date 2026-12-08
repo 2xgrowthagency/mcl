@@ -45,11 +45,17 @@ class TestQML(unittest.TestCase):
         for bad in (
             "https://api.openai.com/v1/embeddings",
             "https://embed.example.com",
+            "http://ollama.internal.test:11434",
             "http://127.0.0.1.evil.test:11434",
+            "http://0.0.0.0:11434",
+            "http://169.254.169.254:11434",
+            "http://198.51.100.10:11434",
+            "http://[::]:11434",
+            "http://[::ffff:8.8.8.8]:11434",
             "ftp://localhost:11434",
             "file:///etc/passwd",
         ):
-            with self.assertRaises(LocalOnlyViolationError):
+            with self.assertRaises(LocalOnlyViolationError, msg=f"Expected refusal for {bad}"):
                 assert_loopback_url(bad)
 
     def test_search_show_cite_roundtrip(self) -> None:
