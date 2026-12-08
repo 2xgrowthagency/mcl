@@ -105,6 +105,7 @@ class TestQMLSchemaAndDeterminism(unittest.TestCase):
 
         with (
             mock.patch.object(socket, "create_connection", side_effect=_forbid_network),
+            mock.patch.object(socket.socket, "connect", side_effect=_forbid_network),
             mock.patch.object(urllib.request, "urlopen", side_effect=_forbid_network),
             tempfile.TemporaryDirectory() as tmp,
         ):
@@ -213,19 +214,20 @@ class TestQMLSchemaAndDeterminism(unittest.TestCase):
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
 
-        real_create_connection = socket.create_connection
+        real_socket_cls = socket.socket
         attempted_hosts: list[str] = []
 
-        def _guarded_create_connection(address, *args, **kwargs):
-            host = address[0]
-            attempted_hosts.append(host)
-            if host not in ("127.0.0.1", "::1", "localhost"):
-                raise AssertionError(f"Attempted non-loopback connection to {address!r}")
-            return real_create_connection(address, *args, **kwargs)
+        class _GuardedSocket(real_socket_cls):
+            def connect(self, address):
+                host = address[0]
+                attempted_hosts.append(host)
+                if host not in ("127.0.0.1", "::1"):
+                    raise AssertionError(f"Attempted non-loopback connection to {address!r}")
+                return super().connect(address)
 
         try:
             with (
-                mock.patch.object(socket, "create_connection", side_effect=_guarded_create_connection),
+                mock.patch.object(socket, "socket", _GuardedSocket),
                 mock.patch.dict(os.environ, {"HTTP_PROXY": "http://198.51.100.99:8080", "HTTPS_PROXY": "http://198.51.100.99:8080"}),
             ):
                 # 1. Every external / non-loopback redirect hop MUST be refused with zero external socket attempts
@@ -255,6 +257,113 @@ class TestQMLSchemaAndDeterminism(unittest.TestCase):
                 self.assertEqual(received_payloads[0]["prompt"], "synthetic meeting text")
                 self.assertEqual(received_payloads[1]["prompt"], "synthetic meeting text 2")
                 self.assertTrue(all(h == "127.0.0.1" for h in attempted_hosts))
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=5)
+
+    def test_ollama_localhost_toctou_pins_validated_ip_and_blocks_rebinding(self) -> None:
+        """Resolver returns loopback at check time and off-loopback at connect time; no off-loopback connect occurs."""
+        received_hosts: list[str] = []
+
+        class _StubToctouHandler(http.server.BaseHTTPRequestHandler):
+            def log_message(self, format: str, *args) -> None:  # noqa: A002
+                pass
+
+            def do_POST(self) -> None:  # noqa: N802
+                length = int(self.headers.get("Content-Length", "0"))
+                if length:
+                    self.rfile.read(length)
+                port = self.server.server_address[1]
+
+                if self.path == "/redir-localhost/api/embeddings":
+                    self.send_response(307)
+                    self.send_header("Location", f"http://localhost:{port}/target/api/embeddings")
+                    self.end_headers()
+                    return
+
+                if self.path in ("/api/embeddings", "/target/api/embeddings"):
+                    received_hosts.append(str(self.headers.get("Host") or ""))
+                    body = json.dumps({"embedding": [3.0, 4.0]}).encode("utf-8")
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return
+
+                self.send_response(404)
+                self.end_headers()
+
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _StubToctouHandler)
+        port = server.server_address[1]
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+
+        real_socket_cls = socket.socket
+        connect_targets: list[tuple] = []
+
+        class _GuardedSocket(real_socket_cls):
+            def connect(self, address):
+                connect_targets.append(address)
+                if address[0] != "127.0.0.1":
+                    raise AssertionError(f"Attempted off-loopback or unresolved connect: {address!r}")
+                return super().connect(address)
+
+        def _make_rebinding_resolver():
+            calls: list[tuple] = []
+
+            def _getaddrinfo(host, port_arg, *args, **kwargs):
+                calls.append((host, port_arg))
+                if len(calls) == 1:
+                    # Check time: returns loopback
+                    return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("127.0.0.1", int(port_arg)))]
+                # Any second lookup (e.g. at connect time): returns off-loopback IP
+                return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("198.51.100.42", int(port_arg)))]
+
+            return _getaddrinfo, calls
+
+        try:
+            # 1. Direct `localhost` request: must resolve once, connect strictly to 127.0.0.1, set Host: localhost:<port>
+            resolver1, calls1 = _make_rebinding_resolver()
+            with (
+                mock.patch.object(socket, "getaddrinfo", side_effect=resolver1),
+                mock.patch.object(socket, "socket", _GuardedSocket),
+            ):
+                vec = compute_ollama_embedding("toctou direct test", base_url=f"http://localhost:{port}")
+                self.assertAlmostEqual(vec[0], 0.6, places=6)
+                self.assertAlmostEqual(vec[1], 0.8, places=6)
+                self.assertEqual(len(calls1), 1, "Connector must not re-resolve localhost after check")
+
+            # 2. Redirect hop to `localhost`: same resolve-once + pin-IP rule on redirect hop
+            resolver2, calls2 = _make_rebinding_resolver()
+            with (
+                mock.patch.object(socket, "getaddrinfo", side_effect=resolver2),
+                mock.patch.object(socket, "socket", _GuardedSocket),
+            ):
+                vec_redir = compute_ollama_embedding(
+                    "toctou redirect test",
+                    base_url=f"http://127.0.0.1:{port}/redir-localhost",
+                )
+                self.assertAlmostEqual(vec_redir[0], 0.6, places=6)
+                self.assertAlmostEqual(vec_redir[1], 0.8, places=6)
+                self.assertEqual(len(calls2), 1, "Redirect hop must resolve localhost once and pin its IP")
+
+            # 3. Redirect hop where resolver has already flipped off-loopback before hop check -> refused
+            off_loopback = [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("198.51.100.42", port))]
+            with (
+                mock.patch.object(socket, "getaddrinfo", return_value=off_loopback),
+                mock.patch.object(socket, "socket", _GuardedSocket),
+            ):
+                with self.assertRaises(LocalOnlyViolationError):
+                    compute_ollama_embedding(
+                        "toctou flipped before hop",
+                        base_url=f"http://127.0.0.1:{port}/redir-localhost",
+                    )
+
+            self.assertEqual(received_hosts, [f"localhost:{port}", f"localhost:{port}"])
+            self.assertTrue(connect_targets)
+            self.assertTrue(all(addr[0] == "127.0.0.1" for addr in connect_targets))
         finally:
             server.shutdown()
             server.server_close()
