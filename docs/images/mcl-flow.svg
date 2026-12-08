@@ -84,7 +84,7 @@ text { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helve
 <text class="f" x="760" y="196">move the launch date?</text>
 <rect class="answer" x="750" y="214" width="162" height="44" rx="8"/>
 <text class="answer-t" x="760" y="232">Feb 4 call: now Feb 20</text>
-<text class="answer-t mono" x="760" y="248">cite 900004#c003</text>
+<text class="answer-t mono" x="760" y="248">cite 900004#c025</text>
 <text class="cap" x="750" y="276">cited, checkable answer</text>
 <line class="arrow" x1="231" y1="190.0" x2="255" y2="190.0"/>
 <path class="head" d="M261,190.0 l-8,-5 v10 z"/>
