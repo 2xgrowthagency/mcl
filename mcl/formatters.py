@@ -1,4 +1,4 @@
-"""Compact gh-axi-style TOON output formatters for mcf CLI."""
+"""Compact TOON output formatters for MCL (Meeting Corpus Lookup) CLI."""
 
 from __future__ import annotations
 
@@ -34,8 +34,8 @@ def format_index(rows: list[dict[str, Any]], total: int, quiet: bool = False) ->
         )
     if not quiet:
         lines.append("help[2]:")
-        lines.append("  mcf show <id>                  # inspect compact meeting card")
-        lines.append('  mcf search "<query>" --limit 8 # search across cards and speaker turns')
+        lines.append("  mcl show <id>                  # inspect compact meeting card")
+        lines.append('  mcl search "<query>" --limit 8 # search across cards and speaker turns')
     return "\n".join(lines)
 
 
@@ -48,8 +48,8 @@ def format_search(result: dict[str, Any], quiet: bool = False) -> str:
         lines.append("results[0]: (no matches)")
         if not quiet:
             lines.append("help[2]:")
-            lines.append("  mcf search \"<broader query>\" --hybrid   # retry with local vector hybrid")
-            lines.append("  mcf index --limit 30                    # browse meetings by date/client")
+            lines.append('  mcl search "<broader query>" --hybrid   # retry with local vector hybrid')
+            lines.append("  mcl index --limit 30                    # browse meetings by date/client")
         return "\n".join(lines)
 
     lines.append(f"results[{len(hits)}]{{cid,date,client,speaker,ts,score,snippet}}:")
@@ -72,8 +72,8 @@ def format_search(result: dict[str, Any], quiet: bool = False) -> str:
         first_mid = hits[0]["mid"]
         first_chunk = next((h["cid"] for h in hits if "#" in h["cid"]), f"{first_mid}#c001")
         lines.append("help[2]:")
-        lines.append(f"  mcf show {first_mid}                 # inspect compact card (decisions/actions/quotes)")
-        lines.append(f"  mcf cite {first_chunk} --context 2   # verify verbatim transcript turn")
+        lines.append(f"  mcl show {first_mid}                 # inspect compact card (decisions/actions/quotes)")
+        lines.append(f"  mcl cite {first_chunk} --context 2   # verify verbatim transcript turn")
     return "\n".join(lines)
 
 
@@ -124,8 +124,8 @@ def format_show(
     if not quiet:
         card_md += (
             "\nhelp[2]:\n"
-            f"  mcf cite {meeting['mid']}#c001 --context 2   # inspect verbatim transcript turns\n"
-            f"  mcf show {meeting['mid']} --section decisions --full"
+            f"  mcl cite {meeting['mid']}#c001 --context 2   # inspect verbatim transcript turns\n"
+            f"  mcl show {meeting['mid']} --section decisions --full"
         )
     return card_md
 
@@ -141,20 +141,37 @@ def format_cite(res: dict[str, Any], quiet: bool = False) -> str:
         lines.append(f"  {mark} [{t['cid']} @{t['ts']}] {role}: {t['text']}")
     if not quiet:
         lines.append("help[2]:")
-        lines.append(f"  mcf show {res['mid']}                      # view full meeting card")
-        lines.append(f"  mcf cite {res['citation']} --context 4     # expand surrounding turns")
+        lines.append(f"  mcl show {res['mid']}                      # view full meeting card")
+        lines.append(f"  mcl cite {res['citation']} --context 4     # expand surrounding turns")
     return "\n".join(lines)
 
 
-def format_stats(manifest: dict[str, Any]) -> str:
+def format_stats(manifest: dict[str, Any], elapsed_s: float | None = None) -> str:
     idx_kb = manifest.get("index_bytes", 0) / 1024.0
     db_mb = manifest.get("sqlite_bytes", 0) / (1024.0 * 1024.0)
     clients = manifest.get("clients") or []
+    timing = f" ({elapsed_s:.2f}s)" if elapsed_s is not None else ""
     lines = [
         f"schema: {manifest.get('schema_version')}",
-        f"build_hash: {manifest.get('build_hash')} ({manifest.get('build_seconds')}s)",
+        f"build_hash: {manifest.get('build_hash')}{timing}",
         f"meetings: {manifest.get('meetings')} | chunks: {manifest.get('chunks')} (from {manifest.get('raw_turns')} turns, {manifest.get('chunk_compression_ratio')}x merge)",
         f"clients: {len(clients)} | index: {idx_kb:.1f} KB ({manifest.get('index_lines')} lines) | sqlite: {db_mb:.2f} MB",
         f"embed_backend: {manifest.get('embed_backend')}",
     ]
+    return "\n".join(lines)
+
+
+def format_validation(result: dict[str, Any]) -> str:
+    status = "PASS" if result.get("valid") else "FAIL"
+    lines = [
+        f"status: {status} | schema: {result.get('schema_version')} | build_hash: {result.get('build_hash')}",
+        f"checked: {result.get('meetings_checked', 0)} meetings | {result.get('chunks_checked', 0)} chunks | sqlite: {'yes' if result.get('sqlite_checked') else 'no'}",
+    ]
+    errors = result.get("errors") or []
+    if errors:
+        lines.append(f"errors[{len(errors)}]:")
+        for err in errors[:20]:
+            lines.append(f"  - {err}")
+        if len(errors) > 20:
+            lines.append(f"  ... ({len(errors) - 20} more)")
     return "\n".join(lines)

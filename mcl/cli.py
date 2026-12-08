@@ -1,4 +1,4 @@
-"""CLI entry point for `mcf` — compact, token-cheap agent interface."""
+"""CLI entry point for `mcl` (Meeting Corpus Lookup) — compact, token-cheap agent interface."""
 
 from __future__ import annotations
 
@@ -6,24 +6,27 @@ import argparse
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
-from mcf import __version__
-from mcf.builder import build_corpus
-from mcf.formatters import (
+from mcl import SCHEMA_VERSION, __version__
+from mcl.builder import build_corpus
+from mcl.formatters import (
     format_cite,
     format_index,
     format_search,
     format_show,
     format_stats,
+    format_validation,
 )
-from mcf.search import CorpusIndex
+from mcl.schema import validate_output_contract
+from mcl.search import CorpusIndex
 
 
 def _resolve_root(explicit_root: str | None) -> Path:
     if explicit_root:
         return Path(explicit_root).expanduser().resolve()
-    env_root = os.environ.get("MCF_ROOT")
+    env_root = os.environ.get("MCL_ROOT")
     if env_root:
         return Path(env_root).expanduser().resolve()
     cwd = Path.cwd().resolve()
@@ -34,18 +37,26 @@ def _resolve_root(explicit_root: str | None) -> Path:
     return cwd
 
 
-def build_parser() -> argparse.ArgumentParser:
+def build_parser(prog: str = "mcl") -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="mcf",
-        description="Agent-first meeting corpus CLI (build, index, search, show, cite, stats)",
+        prog=prog,
+        description="MCL (Meeting Corpus Lookup) — deterministic local meeting index & search CLI",
     )
-    p.add_argument("-v", "--version", action="version", version=f"mcf {__version__}")
-    p.add_argument("--root", help="Corpus repository root (default: MCF_ROOT or cwd)")
+    p.add_argument(
+        "-v",
+        "--version",
+        action="version",
+        version=f"mcl {__version__} ({SCHEMA_VERSION})",
+    )
+    p.add_argument(
+        "--root",
+        help="Corpus repository root (default: MCL_ROOT or cwd)",
+    )
 
     sub = p.add_subparsers(dest="cmd")
 
     # build
-    pb = sub.add_parser("build", help="Rebuild agent/ layer deterministically from corpus/")
+    pb = sub.add_parser("build", help="Rebuild agent/ layer deterministically and locally from corpus/")
     pb.add_argument("--source", default="corpus", help="Raw exports directory (default: corpus)")
     pb.add_argument("--out", default="agent", help="Generated agent layer dir (default: agent)")
     pb.add_argument("--internal-domain", action="append", default=[], help="Internal email domain(s)")
@@ -58,6 +69,16 @@ def build_parser() -> argparse.ArgumentParser:
     pb.add_argument("--embed-model", default="nomic-embed-text", help="Local Ollama model name")
     pb.add_argument("--embed-url", default="http://127.0.0.1:11434", help="Loopback-only Ollama URL")
     pb.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON manifest")
+
+    # validate
+    pv = sub.add_parser("validate", help="Validate agent/ outputs against the versioned mcl-v1 contract")
+    pv.add_argument("--out", default="agent", help="Generated agent layer dir (default: agent)")
+    pv.add_argument(
+        "--no-sqlite",
+        action="store_true",
+        help="Do not require index.sqlite to exist (useful on git checkouts where index.sqlite is gitignored)",
+    )
+    pv.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON validation report")
 
     # index
     pi = sub.add_parser("index", help="List meetings in compact tabular format")
@@ -112,20 +133,23 @@ def build_parser() -> argparse.ArgumentParser:
     return p
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = build_parser()
+def main(argv: list[str] | None = None, prog: str | None = None) -> int:
+    resolved_prog = prog or "mcl"
+    parser = build_parser(prog=resolved_prog)
     args = parser.parse_args(argv)
     if not args.cmd:
         print(
-            "usage: mcf [--root DIR] <command> [args]\n"
-            "commands[6]:\n"
-            "  build, index, search, show, cite, stats\n"
+            f"MCL (Meeting Corpus Lookup) — {SCHEMA_VERSION}\n"
+            f"usage: {resolved_prog} [--root DIR] <command> [args]\n"
+            "commands[7]:\n"
+            "  build, validate, index, search, show, cite, stats\n"
             "examples:\n"
-            '  mcf build --source corpus --out agent\n'
-            '  mcf search "pricing migration" --limit 6\n'
-            '  mcf search "checkout switch" --hybrid --client northwind\n'
-            "  mcf show 900001 --section decisions\n"
-            "  mcf cite 900001#c007 --context 2"
+            f"  {resolved_prog} build --source corpus --out agent\n"
+            f"  {resolved_prog} validate --out agent\n"
+            f'  {resolved_prog} search "pricing migration" --limit 6\n'
+            f'  {resolved_prog} search "checkout switch" --hybrid --client northwind\n'
+            f"  {resolved_prog} show 900001 --section decisions\n"
+            f"  {resolved_prog} cite 900001#c007 --context 2"
         )
         return 0
 
@@ -138,6 +162,7 @@ def main(argv: list[str] | None = None) -> int:
         out = Path(args.out)
         if not out.is_absolute():
             out = root / out
+        t0 = time.perf_counter()
         manifest = build_corpus(
             source_dir=src,
             out_dir=out,
@@ -146,18 +171,30 @@ def main(argv: list[str] | None = None) -> int:
             embed_model=args.embed_model,
             embed_url=args.embed_url,
         )
+        elapsed_s = time.perf_counter() - t0
         if args.as_json:
             print(json.dumps(manifest, indent=2))
         else:
-            print(format_stats(manifest))
+            print(format_stats(manifest, elapsed_s=elapsed_s))
         return 0
+
+    if args.cmd == "validate":
+        out = Path(args.out)
+        if not out.is_absolute():
+            out = root / out
+        res = validate_output_contract(out, require_sqlite=not args.no_sqlite)
+        if args.as_json:
+            print(json.dumps(res, indent=2))
+        else:
+            print(format_validation(res))
+        return 0 if res["valid"] else 1
 
     db_path = root / "agent" / "index.sqlite"
 
     if args.cmd == "stats":
         manifest_path = root / "agent" / "manifest.json"
         if not manifest_path.exists():
-            print(f"error: manifest not found at {manifest_path}. Run `mcf build` first.", file=sys.stderr)
+            print(f"error: manifest not found at {manifest_path}. Run `mcl build` first.", file=sys.stderr)
             return 1
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         if args.as_json:

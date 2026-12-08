@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from mcf.parser import FREEMAIL_DOMAINS, domain_to_slug
+from mcl.parser import FREEMAIL_DOMAINS, domain_to_slug
 
 EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@([A-Za-z0-9.-]+\.[A-Za-z]{2,})\b")
 PHONE_RE = re.compile(r"(?<!\d)(?:\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}(?!\d)")

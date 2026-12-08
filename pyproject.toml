@@ -3,15 +3,15 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "meeting-corpus-format"
-version = "0.1.0"
-description = "Agent-first meeting corpus format, zero-dependency local CLI, and evaluation harness"
+name = "mcl"
+version = "0.2.0"
+description = "MCL (Meeting Corpus Lookup) — companion local index, zero-dependency CLI, and evaluation harness for meeting-corpus archives"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
 
 [project.scripts]
-mcf = "mcf.cli:main"
+mcl = "mcl.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["mcf*"]
+include = ["mcl*"]

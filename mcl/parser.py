@@ -672,7 +672,11 @@ def parse_meeting(
 
     quotes = extract_key_quotes(chunks, decisions, commitments, takeaways)
 
-    source_rel = str(meeting_dir.relative_to(corpus_root.parent)) if corpus_root.parent in meeting_dir.parents else str(meeting_dir)
+    source_rel = (
+        meeting_dir.relative_to(corpus_root.parent).as_posix()
+        if corpus_root.parent in meeting_dir.parents
+        else meeting_dir.as_posix()
+    )
     stem = f"{date_str}-{mid}"
     card_rel = f"agent/cards/{year}/{stem}.md"
     chunks_rel = f"agent/chunks/{year}/{stem}.jsonl"

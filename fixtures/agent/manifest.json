@@ -1,12 +1,15 @@
 {
-  "schema_version": "mcf-v1",
-  "built_at": "2026-12-07T06:54:22Z",
-  "build_hash": "8357935d5b33e542",
-  "build_seconds": 0.03,
+  "schema_version": "mcl-v1",
+  "spec": "specs/mcl-v1.schema.json",
+  "build_hash": "072f561cabce731c",
   "meetings": 12,
-  "raw_turns": 124,
-  "chunks": 89,
-  "chunk_compression_ratio": 1.39,
+  "raw_turns": 4450,
+  "chunks": 1537,
+  "chunk_compression_ratio": 2.9,
+  "date_span": {
+    "first": "2026-01-08",
+    "last": "2026-03-27"
+  },
   "clients": [
     "cedarline-health",
     "harborlight-logistics",
@@ -16,8 +19,15 @@
   "internal_domains": [
     "studio-alpha.test"
   ],
-  "index_bytes": 1475,
+  "index_bytes": 1484,
   "index_lines": 21,
-  "sqlite_bytes": 438272,
-  "embed_backend": "tfidf"
+  "sqlite_bytes": 2011136,
+  "embed_backend": "tfidf",
+  "artifacts": {
+    "index": "INDEX.md",
+    "cards_dir": "cards",
+    "chunks_dir": "chunks",
+    "sqlite": "index.sqlite",
+    "manifest": "manifest.json"
+  }
 }

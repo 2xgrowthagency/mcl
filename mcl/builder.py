@@ -6,14 +6,12 @@ import hashlib
 import json
 import math
 import sqlite3
-import time
 from collections import Counter
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from mcf import SCHEMA_VERSION
-from mcf.parser import (
+from mcl import SCHEMA_VERSION, SPEC_PATH
+from mcl.parser import (
     FREEMAIL_DOMAINS,
     AnnotatedItem,
     ParsedMeeting,
@@ -21,7 +19,7 @@ from mcf.parser import (
     load_raw_meeting_dir,
     parse_meeting,
 )
-from mcf.search import (
+from mcl.search import (
     assert_loopback_url,
     compute_ollama_embedding,
     extract_subword_features,
@@ -60,8 +58,9 @@ def infer_corpus_domains(
                 raw_external_domains.add(dom)
 
     if not internal_domains and recorded_domains:
-        # Take the dominant non-freemail recorder domain
-        internal_domains.add(recorded_domains.most_common(1)[0][0])
+        # Take the dominant non-freemail recorder domain (deterministic tie-break)
+        top_dom = sorted(recorded_domains.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+        internal_domains.add(top_dom)
 
     known_client_slugs: set[str] = set()
     for dom in raw_external_domains:
@@ -179,13 +178,16 @@ def render_index_markdown(meetings: list[ParsedMeeting], total_chunks: int) -> s
     ordered = sorted(meetings, key=lambda m: (m.date, m.mid))
     span = f"{ordered[0].date}..{ordered[-1].date}" if ordered else "empty"
     client_counts = Counter(m.client for m in ordered)
-    ext_clients = [(c, n) for c, n in client_counts.most_common() if c != "internal"]
+    ext_clients = sorted(
+        [(c, n) for c, n in client_counts.items() if c != "internal"],
+        key=lambda kv: (-kv[1], kv[0]),
+    )
 
     lines: list[str] = [
-        f"# Meeting Corpus Index ({SCHEMA_VERSION})",
+        f"# Meeting Corpus Lookup Index ({SCHEMA_VERSION})",
         f"meetings: {len(ordered)} | span: {span} | clients: {len(ext_clients)} | chunks: {total_chunks}",
         "layout: agent/cards/YYYY/<date>-<id>.md | agent/chunks/YYYY/<date>-<id>.jsonl",
-        'cli: mcf search "<query>" | mcf show <id> | mcf cite <cid>',
+        'cli: mcl search "<query>" | mcl show <id> | mcl cite <cid>',
         "",
         "## Clients",
     ]
@@ -210,7 +212,7 @@ def render_index_markdown(meetings: list[ParsedMeeting], total_chunks: int) -> s
 def _create_sqlite_schema(conn: sqlite3.Connection) -> None:
     conn.executescript(
         """
-        PRAGMA journal_mode = WAL;
+        PRAGMA journal_mode = DELETE;
         PRAGMA synchronous = NORMAL;
 
         CREATE TABLE meta (
@@ -339,18 +341,20 @@ def _build_local_vectors(
 
         conn.executemany(
             "INSERT INTO term_idf(term, idf) VALUES (?, ?)",
-            idf.items(),
+            sorted(idf.items()),
         )
         weight_rows: list[tuple[str, str, float]] = []
-        for mid, feats in doc_feats.items():
+        for mid in sorted(doc_feats.keys()):
+            feats = doc_feats[mid]
             raw_w = {
                 t: (1.0 + math.log(cnt)) * idf[t]
                 for t, cnt in feats.items()
                 if t in idf
             }
             norm = math.sqrt(sum(v * v for v in raw_w.values())) or 1.0
-            for t, w in raw_w.items():
-                weight_rows.append((t, mid, w / norm))
+            for t in sorted(raw_w.keys()):
+                weight_rows.append((t, mid, raw_w[t] / norm))
+        weight_rows.sort()
         conn.executemany(
             "INSERT INTO doc_term_weights(term, mid, weight) VALUES (?, ?, ?)",
             weight_rows,
@@ -360,13 +364,29 @@ def _build_local_vectors(
     if embed_backend == "ollama":
         assert_loopback_url(embed_url)
         rows = []
-        for m in meetings:
+        for m in sorted(meetings, key=lambda x: (x.date, x.mid)):
             vec = compute_ollama_embedding(card_docs[m.mid], model=embed_model, base_url=embed_url)
-            rows.append((m.mid, json.dumps(vec)))
+            rows.append((m.mid, json.dumps(vec, separators=(",", ":"))))
         conn.executemany("INSERT INTO dense_vectors(mid, vec_json) VALUES (?, ?)", rows)
         return
 
     raise ValueError(f"Unsupported embed backend: {embed_backend}. Use none, tfidf, or ollama.")
+
+
+def _prune_stale_files(root_dir: Path, suffix: str, expected_paths: set[Path]) -> None:
+    """Remove stale generated files in cards/ or chunks/ and prune empty subdirectories."""
+    if not root_dir.exists():
+        return
+    for existing in sorted(root_dir.rglob(f"*{suffix}")):
+        if existing.is_file() and existing.resolve() not in expected_paths:
+            existing.unlink()
+    # Prune now-empty subdirectories bottom-up
+    for sub in sorted(root_dir.rglob("*"), key=lambda p: len(p.parts), reverse=True):
+        if sub.is_dir():
+            try:
+                sub.rmdir()
+            except OSError:
+                pass
 
 
 def build_corpus(
@@ -378,10 +398,14 @@ def build_corpus(
     embed_model: str = "nomic-embed-text",
     embed_url: str = "http://127.0.0.1:11434",
 ) -> dict[str, Any]:
-    """Build the entire agent/ layer deterministically from raw corpus/."""
-    t0 = time.perf_counter()
+    """Build the entire agent/ layer deterministically and locally from raw corpus/."""
     source_dir = source_dir.resolve()
     out_dir = out_dir.resolve()
+
+    if embed_backend == "ollama":
+        assert_loopback_url(embed_url)
+    elif embed_backend not in ("none", "tfidf"):
+        raise ValueError(f"Unsupported embed backend: {embed_backend}. Use none, tfidf, or ollama.")
 
     meeting_dirs = discover_meeting_dirs(source_dir)
     if not meeting_dirs:
@@ -409,12 +433,15 @@ def build_corpus(
 
     parsed_meetings.sort(key=lambda m: (m.date, m.mid))
 
-    # Write cards and chunks
+    # Write cards and chunks deterministically (and clean any stale generated files)
     out_dir.mkdir(parents=True, exist_ok=True)
     total_chunks = 0
     total_raw_turns = 0
     card_md_by_mid: dict[str, str] = {}
+    chunks_jsonl_by_mid: dict[str, str] = {}
     card_text_by_mid: dict[str, str] = {}
+    expected_card_paths: set[Path] = set()
+    expected_chunk_paths: set[Path] = set()
 
     for m in parsed_meetings:
         total_chunks += len(m.chunks)
@@ -423,25 +450,40 @@ def build_corpus(
         card_path = out_dir / "cards" / m.year / f"{m.date}-{m.mid}.md"
         card_path.parent.mkdir(parents=True, exist_ok=True)
         card_md = render_card_markdown(m)
-        card_path.write_text(card_md, encoding="utf-8")
+        card_path.write_text(card_md, encoding="utf-8", newline="\n")
         card_md_by_mid[m.mid] = card_md
+        expected_card_paths.add(card_path.resolve())
 
         chunk_path = out_dir / "chunks" / m.year / f"{m.date}-{m.mid}.jsonl"
         chunk_path.parent.mkdir(parents=True, exist_ok=True)
-        with chunk_path.open("w", encoding="utf-8") as fh:
-            for ch in m.chunks:
-                fh.write(json.dumps(ch.to_dict(), ensure_ascii=False, separators=(",", ":")) + "\n")
+        chunks_jsonl = "".join(
+            json.dumps(ch.to_dict(), ensure_ascii=False, separators=(",", ":")) + "\n"
+            for ch in m.chunks
+        )
+        chunk_path.write_text(chunks_jsonl, encoding="utf-8", newline="\n")
+        chunks_jsonl_by_mid[m.mid] = chunks_jsonl
+        expected_chunk_paths.add(chunk_path.resolve())
+
+    _prune_stale_files(out_dir / "cards", ".md", expected_card_paths)
+    _prune_stale_files(out_dir / "chunks", ".jsonl", expected_chunk_paths)
 
     # Write top-level INDEX.md
     index_md = render_index_markdown(parsed_meetings, total_chunks)
     index_path = out_dir / "INDEX.md"
-    index_path.write_text(index_md, encoding="utf-8")
+    index_path.write_text(index_md, encoding="utf-8", newline="\n")
 
-    # Build SQLite index atomically via temp file
+    # Build SQLite index atomically via temp file (journal_mode=DELETE -> single deterministic file)
     db_path = out_dir / "index.sqlite"
     tmp_db = out_dir / "index.sqlite.tmp"
-    if tmp_db.exists():
-        tmp_db.unlink()
+    for stale in (
+        tmp_db,
+        out_dir / "index.sqlite.tmp-wal",
+        out_dir / "index.sqlite.tmp-shm",
+        out_dir / "index.sqlite-wal",
+        out_dir / "index.sqlite-shm",
+    ):
+        if stale.exists():
+            stale.unlink()
     conn = sqlite3.connect(str(tmp_db))
     _create_sqlite_schema(conn)
 
@@ -529,7 +571,7 @@ def build_corpus(
                 ch.ts_end,
                 ch.sec,
                 ch.sec_end,
-                json.dumps(ch.turns),
+                json.dumps(ch.turns, separators=(",", ":")),
                 ch.text,
             )
             for ch in m.chunks
@@ -540,7 +582,7 @@ def build_corpus(
             chunk_rows,
         )
 
-    # Populate external-content chunks_fts in one fast pass (avoids duplicating 45MB of transcript text)
+    # Populate external-content chunks_fts in one fast pass (avoids duplicating raw transcript text)
     conn.execute("INSERT INTO chunks_fts(chunks_fts) VALUES('rebuild')")
 
     _build_local_vectors(
@@ -552,10 +594,15 @@ def build_corpus(
         embed_url=embed_url,
     )
 
-    # Compute deterministic content hash over all generated cards + INDEX.md
-    digest = hashlib.sha256(index_md.encode("utf-8"))
+    # Compute deterministic content hash over INDEX.md, all cards, and all chunk JSONL files
+    digest = hashlib.sha256()
+    digest.update(b"INDEX.md\n")
+    digest.update(index_md.encode("utf-8"))
     for m in parsed_meetings:
+        digest.update(f"\nCARD:{m.card_rel}\n".encode("utf-8"))
         digest.update(card_md_by_mid[m.mid].encode("utf-8"))
+        digest.update(f"\nCHUNKS:{m.chunks_rel}\n".encode("utf-8"))
+        digest.update(chunks_jsonl_by_mid[m.mid].encode("utf-8"))
     build_hash = digest.hexdigest()[:16]
 
     meta_pairs = {
@@ -568,33 +615,42 @@ def build_corpus(
         "chunks": str(total_chunks),
         "raw_turns": str(total_raw_turns),
     }
-    conn.executemany("INSERT INTO meta(key, value) VALUES (?, ?)", meta_pairs.items())
+    conn.executemany("INSERT INTO meta(key, value) VALUES (?, ?)", sorted(meta_pairs.items()))
     conn.commit()
     conn.close()
     tmp_db.replace(db_path)
 
-    elapsed_s = round(time.perf_counter() - t0, 2)
     index_bytes = index_path.stat().st_size
     index_lines = len(index_md.splitlines())
     db_bytes = db_path.stat().st_size
 
     manifest = {
         "schema_version": SCHEMA_VERSION,
-        "built_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "spec": SPEC_PATH,
         "build_hash": build_hash,
-        "build_seconds": elapsed_s,
         "meetings": len(parsed_meetings),
         "raw_turns": total_raw_turns,
         "chunks": total_chunks,
         "chunk_compression_ratio": round(total_raw_turns / max(1, total_chunks), 2),
+        "date_span": {
+            "first": parsed_meetings[0].date if parsed_meetings else None,
+            "last": parsed_meetings[-1].date if parsed_meetings else None,
+        },
         "clients": sorted({m.client for m in parsed_meetings if m.client != "internal"}),
         "internal_domains": sorted(inferred_internal),
         "index_bytes": index_bytes,
         "index_lines": index_lines,
         "sqlite_bytes": db_bytes,
         "embed_backend": embed_backend,
+        "artifacts": {
+            "index": "INDEX.md",
+            "cards_dir": "cards",
+            "chunks_dir": "chunks",
+            "sqlite": "index.sqlite",
+            "manifest": "manifest.json",
+        },
     }
     (out_dir / "manifest.json").write_text(
-        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
     )
     return manifest

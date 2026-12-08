@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="616" viewBox="0 0 960 616" role="img" aria-labelledby="t d">
+<title id="t">How MCL turns a meeting archive into small, cited reads</title>
+<desc id="d">A meeting export (transcript, summary and action items as JSON) is stored unchanged in a meeting-corpus archive. mcl build derives an agent/ index beside it: INDEX.md, compact cards, speaker-turn chunks with citation IDs, and a SQLite BM25 search index. An agent answers a question with mcl search, mcl show and mcl cite. In the synthetic benchmark the agent reads about 1,177 tokens per question with MCL versus about 7,967 tokens grepping and reading raw JSON, 6.8 times fewer, with 24 of 24 answers correct either way.</desc>
+<style>
+svg { --bg:#ffffff; --border:#d0d7de; --panel:#f6f8fa; --text:#1f2328; --muted:#59636e;
+  --accent:#0969da; --accent-soft:#ddf4ff; --accent-text:#0550ae; --raw:#8c959f; --ghost:#d8dee4; --arrow:#8c959f; }
+@media (prefers-color-scheme: dark) {
+  svg { --bg:#0d1117; --border:#30363d; --panel:#161b22; --text:#e6edf3; --muted:#9198a1;
+    --accent:#4493f8; --accent-soft:#0c2d6b; --accent-text:#cae8ff; --raw:#6e7681; --ghost:#262c36; --arrow:#6e7681; }
+}
+text { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif; fill:var(--text); }
+.mono { font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace; }
+.bg { fill:var(--bg); stroke:var(--border); }
+.card { fill:var(--panel); stroke:var(--border); }
+.card-hi { fill:var(--panel); stroke:var(--accent); stroke-width:1.5; }
+.title { font-size:20px; font-weight:600; }
+.sub { font-size:13px; fill:var(--muted); }
+.h { font-size:14px; font-weight:600; }
+.h2 { font-size:15px; font-weight:600; }
+.cap { font-size:11.5px; fill:var(--muted); }
+.f { font-size:12px; }
+.badge { fill:var(--accent); } .badge-t { font-size:11px; font-weight:700; fill:var(--bg); }
+.arrow { stroke:var(--arrow); stroke-width:1.5; fill:none; } .head { fill:var(--arrow); }
+.doc { fill:var(--bg); stroke:var(--border); }
+.raw { fill:var(--raw); } .ghost { fill:var(--ghost); } .doc-ghost { fill:none; stroke:var(--raw); stroke-dasharray:4 3; } .hit { fill:var(--accent); }
+.bubble { fill:var(--bg); stroke:var(--border); } .answer { fill:var(--accent-soft); }
+.answer-t { font-size:12px; fill:var(--accent-text); }
+.big { font-size:24px; font-weight:600; font-variant-numeric:tabular-nums; }
+.big-hi { font-size:24px; font-weight:600; fill:var(--accent); font-variant-numeric:tabular-nums; }
+.pill { fill:var(--accent-soft); } .pill-t { font-size:12px; font-weight:600; fill:var(--accent-text); }
+.icon { fill:none; stroke:var(--muted); stroke-width:1.2; }
+</style>
+<rect class="bg" x="0.5" y="0.5" width="959" height="615" rx="12"/>
+<text class="title" x="32" y="44">From meeting export to a cited answer</text>
+<text class="sub" x="32" y="68">MCL builds a small, rebuildable index beside the raw archive, so an agent reads slices instead of whole files.</text>
+<rect class="card" x="32" y="92" width="194" height="196" rx="10"/>
+<circle class="badge" cx="58" cy="118" r="11"/>
+<text class="badge-t" x="58" y="122" text-anchor="middle">1</text>
+<text class="h" x="76" y="123">Meeting export</text>
+<text class="cap mono" x="48" y="148">per call, JSON</text>
+<path class="icon" d="M48,159 h7 l4,4 v10 h-11 z M55,159 v4 h4"/>
+<text class="f mono" x="68" y="170">transcript.json</text>
+<path class="icon" d="M48,183 h7 l4,4 v10 h-11 z M55,183 v4 h4"/>
+<text class="f mono" x="68" y="194">summary.json</text>
+<path class="icon" d="M48,207 h7 l4,4 v10 h-11 z M55,207 v4 h4"/>
+<text class="f mono" x="68" y="218">meeting.json</text>
+<text class="cap" x="48" y="256">speaker turns, summaries,</text>
+<text class="cap" x="48" y="272">action items; ~250 KB / hour</text>
+<rect class="card" x="266" y="92" width="194" height="196" rx="10"/>
+<circle class="badge" cx="292" cy="118" r="11"/>
+<text class="badge-t" x="292" y="122" text-anchor="middle">2</text>
+<text class="h" x="310" y="123">Corpus archive</text>
+<text class="cap mono" x="282" y="148">meeting-corpus</text>
+<path class="icon" d="M282,161 h5 l1.5,2 h6.5 v8 h-13 z"/>
+<text class="f mono" x="301" y="170">corpus/</text>
+<path class="icon" d="M298,180 h5 l1.5,2 h6.5 v8 h-13 z"/>
+<text class="f mono" x="317" y="189">2026/</text>
+<path class="icon" d="M314,199 h5 l1.5,2 h6.5 v8 h-13 z"/>
+<text class="f mono" x="333" y="208">900001/</text>
+<path class="icon" d="M314,218 h5 l1.5,2 h6.5 v8 h-13 z"/>
+<text class="f mono" x="333" y="227">900002/</text>
+<text class="f mono" x="318" y="246">…</text>
+<text class="cap" x="282" y="272">raw exports, never modified</text>
+<rect class="card-hi" x="500" y="92" width="194" height="196" rx="10"/>
+<circle class="badge" cx="526" cy="118" r="11"/>
+<text class="badge-t" x="526" y="122" text-anchor="middle">3</text>
+<text class="h" x="544" y="123">MCL index</text>
+<text class="cap mono" x="516" y="148">agent/  ·  mcl build</text>
+<text class="f mono" x="516" y="172">INDEX.md</text>
+<text class="cap" x="516" y="187">one-call overview</text>
+<text class="f mono" x="516" y="202">cards/</text>
+<text class="cap" x="516" y="217">decisions, actions, quotes</text>
+<text class="f mono" x="516" y="232">chunks/</text>
+<text class="cap" x="516" y="247">speaker turns + cite IDs</text>
+<text class="f mono" x="516" y="262">index.sqlite</text>
+<text class="cap" x="516" y="277">BM25 full-text search</text>
+<rect class="card" x="734" y="92" width="194" height="196" rx="10"/>
+<circle class="badge" cx="760" cy="118" r="11"/>
+<text class="badge-t" x="760" y="122" text-anchor="middle">4</text>
+<text class="h" x="778" y="123">Agent</text>
+<text class="cap mono" x="750" y="148">mcl search · show · cite</text>
+<rect class="bubble" x="750" y="162" width="162" height="44" rx="8"/>
+<text class="f" x="760" y="180">When did we agree to</text>
+<text class="f" x="760" y="196">move the launch date?</text>
+<rect class="answer" x="750" y="214" width="162" height="44" rx="8"/>
+<text class="answer-t" x="760" y="232">Feb 4 call: now Feb 20</text>
+<text class="answer-t mono" x="760" y="248">cite 900004#c025</text>
+<text class="cap" x="750" y="276">cited, checkable answer</text>
+<line class="arrow" x1="231" y1="190.0" x2="255" y2="190.0"/>
+<path class="head" d="M261,190.0 l-8,-5 v10 z"/>
+<line class="arrow" x1="465" y1="190.0" x2="489" y2="190.0"/>
+<path class="head" d="M495,190.0 l-8,-5 v10 z"/>
+<line class="arrow" x1="699" y1="190.0" x2="723" y2="190.0"/>
+<path class="head" d="M729,190.0 l-8,-5 v10 z"/>
+<text class="h2" x="32" y="330">What the agent reads to answer one question</text>
+<text class="sub" x="32" y="350">Averages from the synthetic benchmark (24 questions). Both paths answer 24/24 correctly; illustrative sizes.</text>
+<rect class="card" x="32" y="366" width="436" height="236" rx="10"/>
+<rect class="card" x="492" y="366" width="436" height="236" rx="10"/>
+<text class="h" x="48" y="392">Raw JSON: grep, then read matching files</text>
+<rect class="doc" x="48" y="512" width="64" height="44" rx="5"/>
+<rect class="raw" x="56" y="520" width="48" height="4" rx="2"/>
+<rect class="raw" x="56" y="529" width="48" height="4" rx="2"/>
+<rect class="raw" x="56" y="538" width="34" height="4" rx="2"/>
+<text class="cap mono" x="80.0" y="572" text-anchor="middle">grep</text>
+<rect class="doc" x="122" y="494" width="64" height="62" rx="5"/>
+<rect class="raw" x="130" y="502" width="48" height="4" rx="2"/>
+<rect class="raw" x="130" y="511" width="48" height="4" rx="2"/>
+<rect class="raw" x="130" y="520" width="34" height="4" rx="2"/>
+<rect class="raw" x="130" y="529" width="48" height="4" rx="2"/>
+<rect class="raw" x="130" y="538" width="40" height="4" rx="2"/>
+<text class="cap mono" x="154.0" y="572" text-anchor="middle">meeting</text>
+<rect class="doc" x="196" y="446" width="64" height="110" rx="5"/>
+<rect class="raw" x="204" y="454" width="48" height="4" rx="2"/>
+<rect class="raw" x="204" y="463" width="48" height="4" rx="2"/>
+<rect class="raw" x="204" y="472" width="34" height="4" rx="2"/>
+<rect class="raw" x="204" y="481" width="48" height="4" rx="2"/>
+<rect class="raw" x="204" y="490" width="40" height="4" rx="2"/>
+<rect class="raw" x="204" y="499" width="34" height="4" rx="2"/>
+<rect class="raw" x="204" y="508" width="48" height="4" rx="2"/>
+<rect class="raw" x="204" y="517" width="48" height="4" rx="2"/>
+<rect class="raw" x="204" y="526" width="34" height="4" rx="2"/>
+<rect class="raw" x="204" y="535" width="40" height="4" rx="2"/>
+<text class="cap mono" x="228.0" y="572" text-anchor="middle">summary</text>
+<rect class="doc" x="270" y="416" width="64" height="140" rx="5"/>
+<rect class="raw" x="278" y="424" width="48" height="4" rx="2"/>
+<rect class="raw" x="278" y="433" width="48" height="4" rx="2"/>
+<rect class="raw" x="278" y="442" width="34" height="4" rx="2"/>
+<rect class="raw" x="278" y="451" width="48" height="4" rx="2"/>
+<rect class="raw" x="278" y="460" width="40" height="4" rx="2"/>
+<rect class="raw" x="278" y="469" width="34" height="4" rx="2"/>
+<rect class="raw" x="278" y="478" width="48" height="4" rx="2"/>
+<rect class="raw" x="278" y="487" width="48" height="4" rx="2"/>
+<rect class="raw" x="278" y="496" width="34" height="4" rx="2"/>
+<rect class="raw" x="278" y="505" width="40" height="4" rx="2"/>
+<rect class="raw" x="278" y="514" width="48" height="4" rx="2"/>
+<rect class="raw" x="278" y="523" width="34" height="4" rx="2"/>
+<rect class="raw" x="278" y="532" width="48" height="4" rx="2"/>
+<rect class="raw" x="278" y="541" width="48" height="4" rx="2"/>
+<text class="cap mono" x="302.0" y="572" text-anchor="middle">transcript</text>
+<text class="cap" x="302.0" y="586" text-anchor="middle">to quote</text>
+<text class="big" x="356" y="482">≈ 7,967</text>
+<text class="cap" x="356" y="500">tokens, 6.8 calls</text>
+<text class="cap" x="356" y="528">baseline</text>
+<text class="h" x="508" y="392">MCL: search, then read only the hits</text>
+<rect class="doc" x="508" y="512" width="64" height="44" rx="5"/>
+<rect class="hit" x="516" y="520" width="48" height="4" rx="2"/>
+<rect class="hit" x="516" y="529" width="48" height="4" rx="2"/>
+<rect class="hit" x="516" y="538" width="34" height="4" rx="2"/>
+<text class="cap mono" x="540.0" y="572" text-anchor="middle">search</text>
+<text class="cap" x="540.0" y="586" text-anchor="middle">6 hits</text>
+<rect class="doc" x="582" y="494" width="64" height="62" rx="5"/>
+<rect class="hit" x="590" y="502" width="48" height="4" rx="2"/>
+<rect class="hit" x="590" y="511" width="48" height="4" rx="2"/>
+<rect class="hit" x="590" y="520" width="34" height="4" rx="2"/>
+<rect class="hit" x="590" y="529" width="48" height="4" rx="2"/>
+<rect class="hit" x="590" y="538" width="40" height="4" rx="2"/>
+<text class="cap mono" x="614.0" y="572" text-anchor="middle">show</text>
+<text class="cap" x="614.0" y="586" text-anchor="middle">1 card</text>
+<rect class="doc" x="656" y="530" width="64" height="26" rx="5"/>
+<rect class="hit" x="664" y="538" width="48" height="4" rx="2"/>
+<text class="cap mono" x="688.0" y="572" text-anchor="middle">cite</text>
+<text class="cap" x="688.0" y="586" text-anchor="middle">1 turn</text>
+<rect class="doc-ghost" x="730" y="416" width="64" height="140" rx="5"/>
+<text class="cap mono" x="762.0" y="482.0" text-anchor="middle">raw JSON</text>
+<text class="cap" x="762.0" y="498.0" text-anchor="middle">not opened</text>
+<text class="big-hi" x="816" y="482">≈ 1,177</text>
+<text class="cap" x="816" y="500">tokens, 2.7 calls</text>
+<rect class="pill" x="816" y="516" width="96" height="24" rx="12"/>
+<text class="pill-t" x="864" y="532.5" text-anchor="middle">6.8x fewer</text>
+</svg>

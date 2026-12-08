@@ -37,8 +37,592 @@
         "display_name": "Hannah Ortiz",
         "matched_calendar_invitee_email": "hannah@cedarline-health.test"
       },
+      "text": "From the compliance engineering review we ran on the staging environment, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:00:20"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, regional clinic managers asked for a simpler weekly utilization summary showing open morning slots versus afternoon demand by zip code.",
+      "timestamp": "00:00:29"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "That matches the feedback we heard from the clinic coordinators during Thursday's walkthrough.",
+      "timestamp": "00:00:38"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Walking through the quarterly uptime and alerting report for patient scheduling, log retention rotation scripts ran cleanly across staging containers, pruning debug artifacts automatically after seven days as required by internal policy.",
+      "timestamp": "00:00:48"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, appointment reminder SMS delivery rates remained above ninety-eight percent across all regional clinics, with carrier throttling alerts staying quiet all month.",
+      "timestamp": "00:00:57"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "That matches the feedback we heard from the clinic coordinators during Thursday's walkthrough.",
+      "timestamp": "00:01:06"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Reviewing the clinic operations summary from this week's regional check-in, regional clinic managers asked for a simpler weekly utilization summary showing open morning slots versus afternoon demand by zip code.",
+      "timestamp": "00:01:16"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, keyboard navigation and screen-reader labels passed our internal accessibility checklist across the location finder and hours directory pages.",
+      "timestamp": "00:01:25"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Thanks for walking through the regional slot utilization numbers; that helps us prioritize the next UX sprint.",
+      "timestamp": "00:01:34"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "From the compliance engineering review we ran on the staging environment, appointment reminder SMS delivery rates remained above ninety-eight percent across all regional clinics, with carrier throttling alerts staying quiet all month.",
+      "timestamp": "00:01:44"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, regional clinic managers asked for a simpler weekly utilization summary showing open morning slots versus afternoon demand by zip code.",
+      "timestamp": "00:01:53"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Thanks for walking through the regional slot utilization numbers; that helps us prioritize the next UX sprint.",
+      "timestamp": "00:02:03"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Sharing a quick status update from the front-desk workflow shadowing session, synthetic test fixtures for the scheduling calendar now cover multi-provider split shifts and holiday closures without touching any production records.",
+      "timestamp": "00:02:12"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:02:21"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "That matches the feedback we heard from the clinic coordinators during Thursday's walkthrough.",
+      "timestamp": "00:02:31"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On the intake portal accessibility audit we completed earlier this week, front-desk staff reported fewer manual callback handoffs after we clarified clinic parking and check-in instructions on the confirmation screen.",
+      "timestamp": "00:02:40"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, log retention rotation scripts ran cleanly across staging containers, pruning debug artifacts automatically after seven days as required by internal policy.",
+      "timestamp": "00:02:49"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Agreed\u2014having clean synthetic fixtures makes staging verification much faster for the whole team.",
+      "timestamp": "00:02:59"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Sharing a quick status update from the front-desk workflow shadowing session, synthetic test fixtures for the scheduling calendar now cover multi-provider split shifts and holiday closures without touching any production records.",
+      "timestamp": "00:03:08"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, front-desk staff reported fewer manual callback handoffs after we clarified clinic parking and check-in instructions on the confirmation screen.",
+      "timestamp": "00:03:17"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Great to see the backup drill and log rotation both staying completely routine.",
+      "timestamp": "00:03:27"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "From the compliance engineering review we ran on the staging environment, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:03:36"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:03:46"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Thanks for walking through the regional slot utilization numbers; that helps us prioritize the next UX sprint.",
+      "timestamp": "00:03:55"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Sharing a quick status update from the front-desk workflow shadowing session, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:04:04"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:04:14"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Let's keep the accessibility test cases part of every pull request check going forward.",
+      "timestamp": "00:04:23"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "From the compliance engineering review we ran on the staging environment, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:04:32"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
       "text": "Rather than flipping all fourteen dental clinics at once, let's onboard four pilot clinics in April and the remaining ten in May.",
       "timestamp": "00:04:45"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:05:06"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Agreed\u2014having clean synthetic fixtures makes staging verification much faster for the whole team.",
+      "timestamp": "00:05:15"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Sharing a quick status update from the front-desk workflow shadowing session, synthetic test fixtures for the scheduling calendar now cover multi-provider split shifts and holiday closures without touching any production records.",
+      "timestamp": "00:05:24"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, front-desk staff reported fewer manual callback handoffs after we clarified clinic parking and check-in instructions on the confirmation screen.",
+      "timestamp": "00:05:34"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Great to see the backup drill and log rotation both staying completely routine.",
+      "timestamp": "00:05:43"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Reviewing the clinic operations summary from this week's regional check-in, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:05:53"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, form validation feedback on mobile browsers reduced incomplete intake submissions noticeably, especially for returning patients updating insurance details.",
+      "timestamp": "00:06:02"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "That matches the feedback we heard from the clinic coordinators during Thursday's walkthrough.",
+      "timestamp": "00:06:11"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Reviewing the clinic operations summary from this week's regional check-in, log retention rotation scripts ran cleanly across staging containers, pruning debug artifacts automatically after seven days as required by internal policy.",
+      "timestamp": "00:06:21"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, front-desk staff reported fewer manual callback handoffs after we clarified clinic parking and check-in instructions on the confirmation screen.",
+      "timestamp": "00:06:30"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Great to see the backup drill and log rotation both staying completely routine.",
+      "timestamp": "00:06:39"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "From the compliance engineering review we ran on the staging environment, regional clinic managers asked for a simpler weekly utilization summary showing open morning slots versus afternoon demand by zip code.",
+      "timestamp": "00:06:49"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, form validation feedback on mobile browsers reduced incomplete intake submissions noticeably, especially for returning patients updating insurance details.",
+      "timestamp": "00:06:58"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Great to see the backup drill and log rotation both staying completely routine.",
+      "timestamp": "00:07:08"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Reviewing the clinic operations summary from this week's regional check-in, network egress policies on the staging cluster were reviewed to verify that third-party font and script hosts remain blocked by default.",
+      "timestamp": "00:07:17"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, regional clinic managers asked for a simpler weekly utilization summary showing open morning slots versus afternoon demand by zip code.",
+      "timestamp": "00:07:26"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "I will include those front-desk notes in the quarterly operational review packet.",
+      "timestamp": "00:07:36"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Looking at appointment scheduling throughput across the metro locations, appointment reminder SMS delivery rates remained above ninety-eight percent across all regional clinics, with carrier throttling alerts staying quiet all month.",
+      "timestamp": "00:07:45"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, keyboard navigation and screen-reader labels passed our internal accessibility checklist across the location finder and hours directory pages.",
+      "timestamp": "00:07:54"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "I will include those front-desk notes in the quarterly operational review packet.",
+      "timestamp": "00:08:04"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Sharing a quick status update from the front-desk workflow shadowing session, regional clinic managers asked for a simpler weekly utilization summary showing open morning slots versus afternoon demand by zip code.",
+      "timestamp": "00:08:13"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, front-desk staff reported fewer manual callback handoffs after we clarified clinic parking and check-in instructions on the confirmation screen.",
+      "timestamp": "00:08:22"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "I will include those front-desk notes in the quarterly operational review packet.",
+      "timestamp": "00:08:32"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Reviewing the clinic operations summary from this week's regional check-in, appointment reminder SMS delivery rates remained above ninety-eight percent across all regional clinics, with carrier throttling alerts staying quiet all month.",
+      "timestamp": "00:08:41"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, keyboard navigation and screen-reader labels passed our internal accessibility checklist across the location finder and hours directory pages.",
+      "timestamp": "00:08:51"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Great to see the backup drill and log rotation both staying completely routine.",
+      "timestamp": "00:09:00"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On the intake portal accessibility audit we completed earlier this week, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:09:09"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, synthetic test fixtures for the scheduling calendar now cover multi-provider split shifts and holiday closures without touching any production records.",
+      "timestamp": "00:09:19"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Great to see the backup drill and log rotation both staying completely routine.",
+      "timestamp": "00:09:28"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Walking through the quarterly uptime and alerting report for patient scheduling, form validation feedback on mobile browsers reduced incomplete intake submissions noticeably, especially for returning patients updating insurance details.",
+      "timestamp": "00:09:37"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, form validation feedback on mobile browsers reduced incomplete intake submissions noticeably, especially for returning patients updating insurance details.",
+      "timestamp": "00:09:47"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Agreed\u2014having clean synthetic fixtures makes staging verification much faster for the whole team.",
+      "timestamp": "00:09:56"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Sharing a quick status update from the front-desk workflow shadowing session, keyboard navigation and screen-reader labels passed our internal accessibility checklist across the location finder and hours directory pages.",
+      "timestamp": "00:10:05"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, front-desk staff reported fewer manual callback handoffs after we clarified clinic parking and check-in instructions on the confirmation screen.",
+      "timestamp": "00:10:15"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "I will include those front-desk notes in the quarterly operational review packet.",
+      "timestamp": "00:10:24"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Sharing a quick status update from the front-desk workflow shadowing session, network egress policies on the staging cluster were reviewed to verify that third-party font and script hosts remain blocked by default.",
+      "timestamp": "00:10:34"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:10:43"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Thanks for walking through the regional slot utilization numbers; that helps us prioritize the next UX sprint.",
+      "timestamp": "00:10:52"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Sharing a quick status update from the front-desk workflow shadowing session, regional clinic managers asked for a simpler weekly utilization summary showing open morning slots versus afternoon demand by zip code.",
+      "timestamp": "00:11:02"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, synthetic test fixtures for the scheduling calendar now cover multi-provider split shifts and holiday closures without touching any production records.",
+      "timestamp": "00:11:11"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Agreed\u2014having clean synthetic fixtures makes staging verification much faster for the whole team.",
+      "timestamp": "00:11:20"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Looking at appointment scheduling throughput across the metro locations, front-desk staff reported fewer manual callback handoffs after we clarified clinic parking and check-in instructions on the confirmation screen.",
+      "timestamp": "00:11:30"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, keyboard navigation and screen-reader labels passed our internal accessibility checklist across the location finder and hours directory pages.",
+      "timestamp": "00:11:39"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Agreed\u2014having clean synthetic fixtures makes staging verification much faster for the whole team.",
+      "timestamp": "00:11:49"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "From the compliance engineering review we ran on the staging environment, network egress policies on the staging cluster were reviewed to verify that third-party font and script hosts remain blocked by default.",
+      "timestamp": "00:11:58"
     },
     {
       "speaker": {
@@ -61,6 +645,350 @@
         "display_name": "Hannah Ortiz",
         "matched_calendar_invitee_email": "hannah@cedarline-health.test"
       },
+      "text": "On top of that, log retention rotation scripts ran cleanly across staging containers, pruning debug artifacts automatically after seven days as required by internal policy.",
+      "timestamp": "00:12:46"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "I will include those front-desk notes in the quarterly operational review packet.",
+      "timestamp": "00:12:56"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On the intake portal accessibility audit we completed earlier this week, keyboard navigation and screen-reader labels passed our internal accessibility checklist across the location finder and hours directory pages.",
+      "timestamp": "00:13:05"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, network egress policies on the staging cluster were reviewed to verify that third-party font and script hosts remain blocked by default.",
+      "timestamp": "00:13:14"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "I will include those front-desk notes in the quarterly operational review packet.",
+      "timestamp": "00:13:24"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Looking at appointment scheduling throughput across the metro locations, form validation feedback on mobile browsers reduced incomplete intake submissions noticeably, especially for returning patients updating insurance details.",
+      "timestamp": "00:13:33"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:13:42"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Great to see the backup drill and log rotation both staying completely routine.",
+      "timestamp": "00:13:52"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Sharing a quick status update from the front-desk workflow shadowing session, keyboard navigation and screen-reader labels passed our internal accessibility checklist across the location finder and hours directory pages.",
+      "timestamp": "00:14:01"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, form validation feedback on mobile browsers reduced incomplete intake submissions noticeably, especially for returning patients updating insurance details.",
+      "timestamp": "00:14:11"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Great to see the backup drill and log rotation both staying completely routine.",
+      "timestamp": "00:14:20"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On the intake portal accessibility audit we completed earlier this week, form validation feedback on mobile browsers reduced incomplete intake submissions noticeably, especially for returning patients updating insurance details.",
+      "timestamp": "00:14:29"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, keyboard navigation and screen-reader labels passed our internal accessibility checklist across the location finder and hours directory pages.",
+      "timestamp": "00:14:39"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Agreed\u2014having clean synthetic fixtures makes staging verification much faster for the whole team.",
+      "timestamp": "00:14:48"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Walking through the quarterly uptime and alerting report for patient scheduling, form validation feedback on mobile browsers reduced incomplete intake submissions noticeably, especially for returning patients updating insurance details.",
+      "timestamp": "00:14:57"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, log retention rotation scripts ran cleanly across staging containers, pruning debug artifacts automatically after seven days as required by internal policy.",
+      "timestamp": "00:15:07"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "I will include those front-desk notes in the quarterly operational review packet.",
+      "timestamp": "00:15:16"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Looking at appointment scheduling throughput across the metro locations, network egress policies on the staging cluster were reviewed to verify that third-party font and script hosts remain blocked by default.",
+      "timestamp": "00:15:25"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, form validation feedback on mobile browsers reduced incomplete intake submissions noticeably, especially for returning patients updating insurance details.",
+      "timestamp": "00:15:35"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Great to see the backup drill and log rotation both staying completely routine.",
+      "timestamp": "00:15:44"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Sharing a quick status update from the front-desk workflow shadowing session, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:15:54"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, keyboard navigation and screen-reader labels passed our internal accessibility checklist across the location finder and hours directory pages.",
+      "timestamp": "00:16:03"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Agreed\u2014having clean synthetic fixtures makes staging verification much faster for the whole team.",
+      "timestamp": "00:16:12"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Reviewing the clinic operations summary from this week's regional check-in, front-desk staff reported fewer manual callback handoffs after we clarified clinic parking and check-in instructions on the confirmation screen.",
+      "timestamp": "00:16:22"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, log retention rotation scripts ran cleanly across staging containers, pruning debug artifacts automatically after seven days as required by internal policy.",
+      "timestamp": "00:16:31"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Agreed\u2014having clean synthetic fixtures makes staging verification much faster for the whole team.",
+      "timestamp": "00:16:40"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Walking through the quarterly uptime and alerting report for patient scheduling, form validation feedback on mobile browsers reduced incomplete intake submissions noticeably, especially for returning patients updating insurance details.",
+      "timestamp": "00:16:50"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, keyboard navigation and screen-reader labels passed our internal accessibility checklist across the location finder and hours directory pages.",
+      "timestamp": "00:16:59"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Thanks for walking through the regional slot utilization numbers; that helps us prioritize the next UX sprint.",
+      "timestamp": "00:17:09"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Looking at appointment scheduling throughput across the metro locations, form validation feedback on mobile browsers reduced incomplete intake submissions noticeably, especially for returning patients updating insurance details.",
+      "timestamp": "00:17:18"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, regional clinic managers asked for a simpler weekly utilization summary showing open morning slots versus afternoon demand by zip code.",
+      "timestamp": "00:17:27"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Great to see the backup drill and log rotation both staying completely routine.",
+      "timestamp": "00:17:37"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On the intake portal accessibility audit we completed earlier this week, form validation feedback on mobile browsers reduced incomplete intake submissions noticeably, especially for returning patients updating insurance details.",
+      "timestamp": "00:17:46"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, appointment reminder SMS delivery rates remained above ninety-eight percent across all regional clinics, with carrier throttling alerts staying quiet all month.",
+      "timestamp": "00:17:55"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Agreed\u2014having clean synthetic fixtures makes staging verification much faster for the whole team.",
+      "timestamp": "00:18:05"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Sharing a quick status update from the front-desk workflow shadowing session, log retention rotation scripts ran cleanly across staging containers, pruning debug artifacts automatically after seven days as required by internal policy.",
+      "timestamp": "00:18:14"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, appointment reminder SMS delivery rates remained above ninety-eight percent across all regional clinics, with carrier throttling alerts staying quiet all month.",
+      "timestamp": "00:18:23"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Agreed\u2014having clean synthetic fixtures makes staging verification much faster for the whole team.",
+      "timestamp": "00:18:33"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Looking at appointment scheduling throughput across the metro locations, keyboard navigation and screen-reader labels passed our internal accessibility checklist across the location finder and hours directory pages.",
+      "timestamp": "00:18:42"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, front-desk staff reported fewer manual callback handoffs after we clarified clinic parking and check-in instructions on the confirmation screen.",
+      "timestamp": "00:18:52"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "That matches the feedback we heard from the clinic coordinators during Thursday's walkthrough.",
+      "timestamp": "00:19:01"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Looking at appointment scheduling throughput across the metro locations, form validation feedback on mobile browsers reduced incomplete intake submissions noticeably, especially for returning patients updating insurance details.",
+      "timestamp": "00:19:10"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, appointment reminder SMS delivery rates remained above ninety-eight percent across all regional clinics, with carrier throttling alerts staying quiet all month.",
+      "timestamp": "00:19:20"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
       "text": "I will provision staging EHR sandbox credentials for the four pilot clinics by March 30.",
       "timestamp": "00:19:35"
     },
@@ -69,8 +997,2048 @@
         "display_name": "Hannah Ortiz",
         "matched_calendar_invitee_email": "hannah@cedarline-health.test"
       },
+      "text": "Thanks for walking through the regional slot utilization numbers; that helps us prioritize the next UX sprint.",
+      "timestamp": "00:19:53"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "From the compliance engineering review we ran on the staging environment, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:20:02"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, form validation feedback on mobile browsers reduced incomplete intake submissions noticeably, especially for returning patients updating insurance details.",
+      "timestamp": "00:20:12"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "That matches the feedback we heard from the clinic coordinators during Thursday's walkthrough.",
+      "timestamp": "00:20:21"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Reviewing the clinic operations summary from this week's regional check-in, appointment reminder SMS delivery rates remained above ninety-eight percent across all regional clinics, with carrier throttling alerts staying quiet all month.",
+      "timestamp": "00:20:30"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, regional clinic managers asked for a simpler weekly utilization summary showing open morning slots versus afternoon demand by zip code.",
+      "timestamp": "00:20:40"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Let's keep the accessibility test cases part of every pull request check going forward.",
+      "timestamp": "00:20:49"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Sharing a quick status update from the front-desk workflow shadowing session, keyboard navigation and screen-reader labels passed our internal accessibility checklist across the location finder and hours directory pages.",
+      "timestamp": "00:20:59"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, form validation feedback on mobile browsers reduced incomplete intake submissions noticeably, especially for returning patients updating insurance details.",
+      "timestamp": "00:21:08"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "I will include those front-desk notes in the quarterly operational review packet.",
+      "timestamp": "00:21:17"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On the intake portal accessibility audit we completed earlier this week, network egress policies on the staging cluster were reviewed to verify that third-party font and script hosts remain blocked by default.",
+      "timestamp": "00:21:27"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:21:36"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "I will include those front-desk notes in the quarterly operational review packet.",
+      "timestamp": "00:21:45"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Sharing a quick status update from the front-desk workflow shadowing session, keyboard navigation and screen-reader labels passed our internal accessibility checklist across the location finder and hours directory pages.",
+      "timestamp": "00:21:55"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, appointment reminder SMS delivery rates remained above ninety-eight percent across all regional clinics, with carrier throttling alerts staying quiet all month.",
+      "timestamp": "00:22:04"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "I will include those front-desk notes in the quarterly operational review packet.",
+      "timestamp": "00:22:14"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Sharing a quick status update from the front-desk workflow shadowing session, form validation feedback on mobile browsers reduced incomplete intake submissions noticeably, especially for returning patients updating insurance details.",
+      "timestamp": "00:22:23"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, regional clinic managers asked for a simpler weekly utilization summary showing open morning slots versus afternoon demand by zip code.",
+      "timestamp": "00:22:32"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Great to see the backup drill and log rotation both staying completely routine.",
+      "timestamp": "00:22:42"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Looking at appointment scheduling throughput across the metro locations, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:22:51"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:23:00"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Agreed\u2014having clean synthetic fixtures makes staging verification much faster for the whole team.",
+      "timestamp": "00:23:10"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On the intake portal accessibility audit we completed earlier this week, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:23:19"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, front-desk staff reported fewer manual callback handoffs after we clarified clinic parking and check-in instructions on the confirmation screen.",
+      "timestamp": "00:23:28"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Agreed\u2014having clean synthetic fixtures makes staging verification much faster for the whole team.",
+      "timestamp": "00:23:38"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Looking at appointment scheduling throughput across the metro locations, front-desk staff reported fewer manual callback handoffs after we clarified clinic parking and check-in instructions on the confirmation screen.",
+      "timestamp": "00:23:47"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, regional clinic managers asked for a simpler weekly utilization summary showing open morning slots versus afternoon demand by zip code.",
+      "timestamp": "00:23:57"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "I will include those front-desk notes in the quarterly operational review packet.",
+      "timestamp": "00:24:06"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On the intake portal accessibility audit we completed earlier this week, synthetic test fixtures for the scheduling calendar now cover multi-provider split shifts and holiday closures without touching any production records.",
+      "timestamp": "00:24:15"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, appointment reminder SMS delivery rates remained above ninety-eight percent across all regional clinics, with carrier throttling alerts staying quiet all month.",
+      "timestamp": "00:24:25"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "I will include those front-desk notes in the quarterly operational review packet.",
+      "timestamp": "00:24:34"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On the intake portal accessibility audit we completed earlier this week, keyboard navigation and screen-reader labels passed our internal accessibility checklist across the location finder and hours directory pages.",
+      "timestamp": "00:24:43"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, front-desk staff reported fewer manual callback handoffs after we clarified clinic parking and check-in instructions on the confirmation screen.",
+      "timestamp": "00:24:53"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Agreed\u2014having clean synthetic fixtures makes staging verification much faster for the whole team.",
+      "timestamp": "00:25:02"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "From the compliance engineering review we ran on the staging environment, log retention rotation scripts ran cleanly across staging containers, pruning debug artifacts automatically after seven days as required by internal policy.",
+      "timestamp": "00:25:11"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, network egress policies on the staging cluster were reviewed to verify that third-party font and script hosts remain blocked by default.",
+      "timestamp": "00:25:21"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Thanks for walking through the regional slot utilization numbers; that helps us prioritize the next UX sprint.",
+      "timestamp": "00:25:30"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Walking through the quarterly uptime and alerting report for patient scheduling, front-desk staff reported fewer manual callback handoffs after we clarified clinic parking and check-in instructions on the confirmation screen.",
+      "timestamp": "00:25:40"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, synthetic test fixtures for the scheduling calendar now cover multi-provider split shifts and holiday closures without touching any production records.",
+      "timestamp": "00:25:49"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Thanks for walking through the regional slot utilization numbers; that helps us prioritize the next UX sprint.",
+      "timestamp": "00:25:58"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Reviewing the clinic operations summary from this week's regional check-in, synthetic test fixtures for the scheduling calendar now cover multi-provider split shifts and holiday closures without touching any production records.",
+      "timestamp": "00:26:08"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, log retention rotation scripts ran cleanly across staging containers, pruning debug artifacts automatically after seven days as required by internal policy.",
+      "timestamp": "00:26:17"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Agreed\u2014having clean synthetic fixtures makes staging verification much faster for the whole team.",
+      "timestamp": "00:26:26"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Reviewing the clinic operations summary from this week's regional check-in, log retention rotation scripts ran cleanly across staging containers, pruning debug artifacts automatically after seven days as required by internal policy.",
+      "timestamp": "00:26:36"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, synthetic test fixtures for the scheduling calendar now cover multi-provider split shifts and holiday closures without touching any production records.",
+      "timestamp": "00:26:45"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Agreed\u2014having clean synthetic fixtures makes staging verification much faster for the whole team.",
+      "timestamp": "00:26:55"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Sharing a quick status update from the front-desk workflow shadowing session, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:27:04"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, log retention rotation scripts ran cleanly across staging containers, pruning debug artifacts automatically after seven days as required by internal policy.",
+      "timestamp": "00:27:13"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Let's keep the accessibility test cases part of every pull request check going forward.",
+      "timestamp": "00:27:23"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Sharing a quick status update from the front-desk workflow shadowing session, synthetic test fixtures for the scheduling calendar now cover multi-provider split shifts and holiday closures without touching any production records.",
+      "timestamp": "00:27:32"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, appointment reminder SMS delivery rates remained above ninety-eight percent across all regional clinics, with carrier throttling alerts staying quiet all month.",
+      "timestamp": "00:27:41"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "I will include those front-desk notes in the quarterly operational review packet.",
+      "timestamp": "00:27:51"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Walking through the quarterly uptime and alerting report for patient scheduling, regional clinic managers asked for a simpler weekly utilization summary showing open morning slots versus afternoon demand by zip code.",
+      "timestamp": "00:28:00"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, log retention rotation scripts ran cleanly across staging containers, pruning debug artifacts automatically after seven days as required by internal policy.",
+      "timestamp": "00:28:09"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "I will include those front-desk notes in the quarterly operational review packet.",
+      "timestamp": "00:28:19"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Walking through the quarterly uptime and alerting report for patient scheduling, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:28:28"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:28:38"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Great to see the backup drill and log rotation both staying completely routine.",
+      "timestamp": "00:28:47"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Sharing a quick status update from the front-desk workflow shadowing session, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:28:56"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:29:06"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Thanks for walking through the regional slot utilization numbers; that helps us prioritize the next UX sprint.",
+      "timestamp": "00:29:15"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "From the compliance engineering review we ran on the staging environment, regional clinic managers asked for a simpler weekly utilization summary showing open morning slots versus afternoon demand by zip code.",
+      "timestamp": "00:29:24"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, regional clinic managers asked for a simpler weekly utilization summary showing open morning slots versus afternoon demand by zip code.",
+      "timestamp": "00:29:34"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Thanks for walking through the regional slot utilization numbers; that helps us prioritize the next UX sprint.",
+      "timestamp": "00:29:43"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On the intake portal accessibility audit we completed earlier this week, log retention rotation scripts ran cleanly across staging containers, pruning debug artifacts automatically after seven days as required by internal policy.",
+      "timestamp": "00:29:52"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, network egress policies on the staging cluster were reviewed to verify that third-party font and script hosts remain blocked by default.",
+      "timestamp": "00:30:02"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Agreed\u2014having clean synthetic fixtures makes staging verification much faster for the whole team.",
+      "timestamp": "00:30:11"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On the intake portal accessibility audit we completed earlier this week, synthetic test fixtures for the scheduling calendar now cover multi-provider split shifts and holiday closures without touching any production records.",
+      "timestamp": "00:30:21"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:30:30"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "I will include those front-desk notes in the quarterly operational review packet.",
+      "timestamp": "00:30:39"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On the intake portal accessibility audit we completed earlier this week, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:30:49"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, keyboard navigation and screen-reader labels passed our internal accessibility checklist across the location finder and hours directory pages.",
+      "timestamp": "00:30:58"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Let's keep the accessibility test cases part of every pull request check going forward.",
+      "timestamp": "00:31:07"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Sharing a quick status update from the front-desk workflow shadowing session, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:31:17"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, network egress policies on the staging cluster were reviewed to verify that third-party font and script hosts remain blocked by default.",
+      "timestamp": "00:31:26"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "I will include those front-desk notes in the quarterly operational review packet.",
+      "timestamp": "00:31:36"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "From the compliance engineering review we ran on the staging environment, regional clinic managers asked for a simpler weekly utilization summary showing open morning slots versus afternoon demand by zip code.",
+      "timestamp": "00:31:45"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:31:54"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "That matches the feedback we heard from the clinic coordinators during Thursday's walkthrough.",
+      "timestamp": "00:32:04"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Sharing a quick status update from the front-desk workflow shadowing session, log retention rotation scripts ran cleanly across staging containers, pruning debug artifacts automatically after seven days as required by internal policy.",
+      "timestamp": "00:32:13"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, keyboard navigation and screen-reader labels passed our internal accessibility checklist across the location finder and hours directory pages.",
+      "timestamp": "00:32:22"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Thanks for walking through the regional slot utilization numbers; that helps us prioritize the next UX sprint.",
+      "timestamp": "00:32:32"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Looking at appointment scheduling throughput across the metro locations, front-desk staff reported fewer manual callback handoffs after we clarified clinic parking and check-in instructions on the confirmation screen.",
+      "timestamp": "00:32:41"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:32:50"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Agreed\u2014having clean synthetic fixtures makes staging verification much faster for the whole team.",
+      "timestamp": "00:33:00"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Looking at appointment scheduling throughput across the metro locations, front-desk staff reported fewer manual callback handoffs after we clarified clinic parking and check-in instructions on the confirmation screen.",
+      "timestamp": "00:33:09"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, form validation feedback on mobile browsers reduced incomplete intake submissions noticeably, especially for returning patients updating insurance details.",
+      "timestamp": "00:33:19"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Thanks for walking through the regional slot utilization numbers; that helps us prioritize the next UX sprint.",
+      "timestamp": "00:33:28"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Reviewing the clinic operations summary from this week's regional check-in, form validation feedback on mobile browsers reduced incomplete intake submissions noticeably, especially for returning patients updating insurance details.",
+      "timestamp": "00:33:37"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:33:47"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Thanks for walking through the regional slot utilization numbers; that helps us prioritize the next UX sprint.",
+      "timestamp": "00:33:56"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "From the compliance engineering review we ran on the staging environment, regional clinic managers asked for a simpler weekly utilization summary showing open morning slots versus afternoon demand by zip code.",
+      "timestamp": "00:34:05"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, log retention rotation scripts ran cleanly across staging containers, pruning debug artifacts automatically after seven days as required by internal policy.",
+      "timestamp": "00:34:15"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Thanks for walking through the regional slot utilization numbers; that helps us prioritize the next UX sprint.",
+      "timestamp": "00:34:24"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On the intake portal accessibility audit we completed earlier this week, synthetic test fixtures for the scheduling calendar now cover multi-provider split shifts and holiday closures without touching any production records.",
+      "timestamp": "00:34:33"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, synthetic test fixtures for the scheduling calendar now cover multi-provider split shifts and holiday closures without touching any production records.",
+      "timestamp": "00:34:43"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Let's keep the accessibility test cases part of every pull request check going forward.",
+      "timestamp": "00:34:52"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Reviewing the clinic operations summary from this week's regional check-in, network egress policies on the staging cluster were reviewed to verify that third-party font and script hosts remain blocked by default.",
+      "timestamp": "00:35:02"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:35:11"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Thanks for walking through the regional slot utilization numbers; that helps us prioritize the next UX sprint.",
+      "timestamp": "00:35:20"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Sharing a quick status update from the front-desk workflow shadowing session, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:35:30"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, keyboard navigation and screen-reader labels passed our internal accessibility checklist across the location finder and hours directory pages.",
+      "timestamp": "00:35:39"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "I will include those front-desk notes in the quarterly operational review packet.",
+      "timestamp": "00:35:48"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On the intake portal accessibility audit we completed earlier this week, regional clinic managers asked for a simpler weekly utilization summary showing open morning slots versus afternoon demand by zip code.",
+      "timestamp": "00:35:58"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, front-desk staff reported fewer manual callback handoffs after we clarified clinic parking and check-in instructions on the confirmation screen.",
+      "timestamp": "00:36:07"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Let's keep the accessibility test cases part of every pull request check going forward.",
+      "timestamp": "00:36:17"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Walking through the quarterly uptime and alerting report for patient scheduling, form validation feedback on mobile browsers reduced incomplete intake submissions noticeably, especially for returning patients updating insurance details.",
+      "timestamp": "00:36:26"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, synthetic test fixtures for the scheduling calendar now cover multi-provider split shifts and holiday closures without touching any production records.",
+      "timestamp": "00:36:35"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Agreed\u2014having clean synthetic fixtures makes staging verification much faster for the whole team.",
+      "timestamp": "00:36:45"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Reviewing the clinic operations summary from this week's regional check-in, form validation feedback on mobile browsers reduced incomplete intake submissions noticeably, especially for returning patients updating insurance details.",
+      "timestamp": "00:36:54"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:37:03"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Thanks for walking through the regional slot utilization numbers; that helps us prioritize the next UX sprint.",
+      "timestamp": "00:37:13"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "From the compliance engineering review we ran on the staging environment, front-desk staff reported fewer manual callback handoffs after we clarified clinic parking and check-in instructions on the confirmation screen.",
+      "timestamp": "00:37:22"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:37:31"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Agreed\u2014having clean synthetic fixtures makes staging verification much faster for the whole team.",
+      "timestamp": "00:37:41"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Reviewing the clinic operations summary from this week's regional check-in, network egress policies on the staging cluster were reviewed to verify that third-party font and script hosts remain blocked by default.",
+      "timestamp": "00:37:50"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:38:00"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Great to see the backup drill and log rotation both staying completely routine.",
+      "timestamp": "00:38:09"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Looking at appointment scheduling throughput across the metro locations, network egress policies on the staging cluster were reviewed to verify that third-party font and script hosts remain blocked by default.",
+      "timestamp": "00:38:18"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, front-desk staff reported fewer manual callback handoffs after we clarified clinic parking and check-in instructions on the confirmation screen.",
+      "timestamp": "00:38:28"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Let's keep the accessibility test cases part of every pull request check going forward.",
+      "timestamp": "00:38:37"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Sharing a quick status update from the front-desk workflow shadowing session, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:38:46"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, appointment reminder SMS delivery rates remained above ninety-eight percent across all regional clinics, with carrier throttling alerts staying quiet all month.",
+      "timestamp": "00:38:56"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "I will include those front-desk notes in the quarterly operational review packet.",
+      "timestamp": "00:39:05"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Looking at appointment scheduling throughput across the metro locations, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:39:14"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, form validation feedback on mobile browsers reduced incomplete intake submissions noticeably, especially for returning patients updating insurance details.",
+      "timestamp": "00:39:24"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "That matches the feedback we heard from the clinic coordinators during Thursday's walkthrough.",
+      "timestamp": "00:39:33"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Reviewing the clinic operations summary from this week's regional check-in, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:39:43"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:39:52"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Let's keep the accessibility test cases part of every pull request check going forward.",
+      "timestamp": "00:40:01"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "From the compliance engineering review we ran on the staging environment, front-desk staff reported fewer manual callback handoffs after we clarified clinic parking and check-in instructions on the confirmation screen.",
+      "timestamp": "00:40:11"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:40:20"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "That matches the feedback we heard from the clinic coordinators during Thursday's walkthrough.",
+      "timestamp": "00:40:29"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Reviewing the clinic operations summary from this week's regional check-in, regional clinic managers asked for a simpler weekly utilization summary showing open morning slots versus afternoon demand by zip code.",
+      "timestamp": "00:40:39"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, log retention rotation scripts ran cleanly across staging containers, pruning debug artifacts automatically after seven days as required by internal policy.",
+      "timestamp": "00:40:48"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "That matches the feedback we heard from the clinic coordinators during Thursday's walkthrough.",
+      "timestamp": "00:40:58"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Reviewing the clinic operations summary from this week's regional check-in, keyboard navigation and screen-reader labels passed our internal accessibility checklist across the location finder and hours directory pages.",
+      "timestamp": "00:41:07"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, log retention rotation scripts ran cleanly across staging containers, pruning debug artifacts automatically after seven days as required by internal policy.",
+      "timestamp": "00:41:16"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "That matches the feedback we heard from the clinic coordinators during Thursday's walkthrough.",
+      "timestamp": "00:41:26"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Walking through the quarterly uptime and alerting report for patient scheduling, keyboard navigation and screen-reader labels passed our internal accessibility checklist across the location finder and hours directory pages.",
+      "timestamp": "00:41:35"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, form validation feedback on mobile browsers reduced incomplete intake submissions noticeably, especially for returning patients updating insurance details.",
+      "timestamp": "00:41:44"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Great to see the backup drill and log rotation both staying completely routine.",
+      "timestamp": "00:41:54"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Reviewing the clinic operations summary from this week's regional check-in, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:42:03"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, form validation feedback on mobile browsers reduced incomplete intake submissions noticeably, especially for returning patients updating insurance details.",
+      "timestamp": "00:42:12"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "That matches the feedback we heard from the clinic coordinators during Thursday's walkthrough.",
+      "timestamp": "00:42:22"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On the intake portal accessibility audit we completed earlier this week, log retention rotation scripts ran cleanly across staging containers, pruning debug artifacts automatically after seven days as required by internal policy.",
+      "timestamp": "00:42:31"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, synthetic test fixtures for the scheduling calendar now cover multi-provider split shifts and holiday closures without touching any production records.",
+      "timestamp": "00:42:41"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Agreed\u2014having clean synthetic fixtures makes staging verification much faster for the whole team.",
+      "timestamp": "00:42:50"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Walking through the quarterly uptime and alerting report for patient scheduling, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:42:59"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, front-desk staff reported fewer manual callback handoffs after we clarified clinic parking and check-in instructions on the confirmation screen.",
+      "timestamp": "00:43:09"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "That matches the feedback we heard from the clinic coordinators during Thursday's walkthrough.",
+      "timestamp": "00:43:18"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "From the compliance engineering review we ran on the staging environment, regional clinic managers asked for a simpler weekly utilization summary showing open morning slots versus afternoon demand by zip code.",
+      "timestamp": "00:43:27"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:43:37"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "I will include those front-desk notes in the quarterly operational review packet.",
+      "timestamp": "00:43:46"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Looking at appointment scheduling throughput across the metro locations, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:43:55"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, front-desk staff reported fewer manual callback handoffs after we clarified clinic parking and check-in instructions on the confirmation screen.",
+      "timestamp": "00:44:05"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Let's keep the accessibility test cases part of every pull request check going forward.",
+      "timestamp": "00:44:14"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On the intake portal accessibility audit we completed earlier this week, log retention rotation scripts ran cleanly across staging containers, pruning debug artifacts automatically after seven days as required by internal policy.",
+      "timestamp": "00:44:24"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, keyboard navigation and screen-reader labels passed our internal accessibility checklist across the location finder and hours directory pages.",
+      "timestamp": "00:44:33"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Agreed\u2014having clean synthetic fixtures makes staging verification much faster for the whole team.",
+      "timestamp": "00:44:42"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "From the compliance engineering review we ran on the staging environment, front-desk staff reported fewer manual callback handoffs after we clarified clinic parking and check-in instructions on the confirmation screen.",
+      "timestamp": "00:44:52"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, front-desk staff reported fewer manual callback handoffs after we clarified clinic parking and check-in instructions on the confirmation screen.",
+      "timestamp": "00:45:01"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Agreed\u2014having clean synthetic fixtures makes staging verification much faster for the whole team.",
+      "timestamp": "00:45:10"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "From the compliance engineering review we ran on the staging environment, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:45:20"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, network egress policies on the staging cluster were reviewed to verify that third-party font and script hosts remain blocked by default.",
+      "timestamp": "00:45:29"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Thanks for walking through the regional slot utilization numbers; that helps us prioritize the next UX sprint.",
+      "timestamp": "00:45:39"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Looking at appointment scheduling throughput across the metro locations, synthetic test fixtures for the scheduling calendar now cover multi-provider split shifts and holiday closures without touching any production records.",
+      "timestamp": "00:45:48"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, form validation feedback on mobile browsers reduced incomplete intake submissions noticeably, especially for returning patients updating insurance details.",
+      "timestamp": "00:45:57"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Agreed\u2014having clean synthetic fixtures makes staging verification much faster for the whole team.",
+      "timestamp": "00:46:07"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Looking at appointment scheduling throughput across the metro locations, appointment reminder SMS delivery rates remained above ninety-eight percent across all regional clinics, with carrier throttling alerts staying quiet all month.",
+      "timestamp": "00:46:16"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, network egress policies on the staging cluster were reviewed to verify that third-party font and script hosts remain blocked by default.",
+      "timestamp": "00:46:25"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Thanks for walking through the regional slot utilization numbers; that helps us prioritize the next UX sprint.",
+      "timestamp": "00:46:35"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Sharing a quick status update from the front-desk workflow shadowing session, front-desk staff reported fewer manual callback handoffs after we clarified clinic parking and check-in instructions on the confirmation screen.",
+      "timestamp": "00:46:44"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, regional clinic managers asked for a simpler weekly utilization summary showing open morning slots versus afternoon demand by zip code.",
+      "timestamp": "00:46:53"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Agreed\u2014having clean synthetic fixtures makes staging verification much faster for the whole team.",
+      "timestamp": "00:47:03"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Looking at appointment scheduling throughput across the metro locations, keyboard navigation and screen-reader labels passed our internal accessibility checklist across the location finder and hours directory pages.",
+      "timestamp": "00:47:12"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, log retention rotation scripts ran cleanly across staging containers, pruning debug artifacts automatically after seven days as required by internal policy.",
+      "timestamp": "00:47:22"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Great to see the backup drill and log rotation both staying completely routine.",
+      "timestamp": "00:47:31"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Walking through the quarterly uptime and alerting report for patient scheduling, front-desk staff reported fewer manual callback handoffs after we clarified clinic parking and check-in instructions on the confirmation screen.",
+      "timestamp": "00:47:40"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:47:50"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "That matches the feedback we heard from the clinic coordinators during Thursday's walkthrough.",
+      "timestamp": "00:47:59"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Sharing a quick status update from the front-desk workflow shadowing session, log retention rotation scripts ran cleanly across staging containers, pruning debug artifacts automatically after seven days as required by internal policy.",
+      "timestamp": "00:48:08"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, keyboard navigation and screen-reader labels passed our internal accessibility checklist across the location finder and hours directory pages.",
+      "timestamp": "00:48:18"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Thanks for walking through the regional slot utilization numbers; that helps us prioritize the next UX sprint.",
+      "timestamp": "00:48:27"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "From the compliance engineering review we ran on the staging environment, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:48:36"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:48:46"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Agreed\u2014having clean synthetic fixtures makes staging verification much faster for the whole team.",
+      "timestamp": "00:48:55"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Sharing a quick status update from the front-desk workflow shadowing session, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:49:05"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, synthetic test fixtures for the scheduling calendar now cover multi-provider split shifts and holiday closures without touching any production records.",
+      "timestamp": "00:49:14"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "That matches the feedback we heard from the clinic coordinators during Thursday's walkthrough.",
+      "timestamp": "00:49:23"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Walking through the quarterly uptime and alerting report for patient scheduling, log retention rotation scripts ran cleanly across staging containers, pruning debug artifacts automatically after seven days as required by internal policy.",
+      "timestamp": "00:49:33"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, appointment reminder SMS delivery rates remained above ninety-eight percent across all regional clinics, with carrier throttling alerts staying quiet all month.",
+      "timestamp": "00:49:42"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Let's keep the accessibility test cases part of every pull request check going forward.",
+      "timestamp": "00:49:51"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Sharing a quick status update from the front-desk workflow shadowing session, regional clinic managers asked for a simpler weekly utilization summary showing open morning slots versus afternoon demand by zip code.",
+      "timestamp": "00:50:01"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:50:10"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Agreed\u2014having clean synthetic fixtures makes staging verification much faster for the whole team.",
+      "timestamp": "00:50:20"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Looking at appointment scheduling throughput across the metro locations, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:50:29"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:50:38"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "I will include those front-desk notes in the quarterly operational review packet.",
+      "timestamp": "00:50:48"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Walking through the quarterly uptime and alerting report for patient scheduling, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:50:57"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, form validation feedback on mobile browsers reduced incomplete intake submissions noticeably, especially for returning patients updating insurance details.",
+      "timestamp": "00:51:06"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Let's keep the accessibility test cases part of every pull request check going forward.",
+      "timestamp": "00:51:16"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Looking at appointment scheduling throughput across the metro locations, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:51:25"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, synthetic test fixtures for the scheduling calendar now cover multi-provider split shifts and holiday closures without touching any production records.",
+      "timestamp": "00:51:34"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "That matches the feedback we heard from the clinic coordinators during Thursday's walkthrough.",
+      "timestamp": "00:51:44"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On the intake portal accessibility audit we completed earlier this week, network egress policies on the staging cluster were reviewed to verify that third-party font and script hosts remain blocked by default.",
+      "timestamp": "00:51:53"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, network egress policies on the staging cluster were reviewed to verify that third-party font and script hosts remain blocked by default.",
+      "timestamp": "00:52:03"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "I will include those front-desk notes in the quarterly operational review packet.",
+      "timestamp": "00:52:12"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Reviewing the clinic operations summary from this week's regional check-in, network egress policies on the staging cluster were reviewed to verify that third-party font and script hosts remain blocked by default.",
+      "timestamp": "00:52:21"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, front-desk staff reported fewer manual callback handoffs after we clarified clinic parking and check-in instructions on the confirmation screen.",
+      "timestamp": "00:52:31"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "That matches the feedback we heard from the clinic coordinators during Thursday's walkthrough.",
+      "timestamp": "00:52:40"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Looking at appointment scheduling throughput across the metro locations, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:52:49"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, synthetic test fixtures for the scheduling calendar now cover multi-provider split shifts and holiday closures without touching any production records.",
+      "timestamp": "00:52:59"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "That matches the feedback we heard from the clinic coordinators during Thursday's walkthrough.",
+      "timestamp": "00:53:08"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Looking at appointment scheduling throughput across the metro locations, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:53:17"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, form validation feedback on mobile browsers reduced incomplete intake submissions noticeably, especially for returning patients updating insurance details.",
+      "timestamp": "00:53:27"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Great to see the backup drill and log rotation both staying completely routine.",
+      "timestamp": "00:53:36"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Looking at appointment scheduling throughput across the metro locations, appointment reminder SMS delivery rates remained above ninety-eight percent across all regional clinics, with carrier throttling alerts staying quiet all month.",
+      "timestamp": "00:53:46"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, synthetic test fixtures for the scheduling calendar now cover multi-provider split shifts and holiday closures without touching any production records.",
+      "timestamp": "00:53:55"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Thanks for walking through the regional slot utilization numbers; that helps us prioritize the next UX sprint.",
+      "timestamp": "00:54:04"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On the intake portal accessibility audit we completed earlier this week, regional clinic managers asked for a simpler weekly utilization summary showing open morning slots versus afternoon demand by zip code.",
+      "timestamp": "00:54:14"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:54:23"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Agreed\u2014having clean synthetic fixtures makes staging verification much faster for the whole team.",
+      "timestamp": "00:54:32"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Reviewing the clinic operations summary from this week's regional check-in, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:54:42"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:54:51"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Great to see the backup drill and log rotation both staying completely routine.",
+      "timestamp": "00:55:01"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Reviewing the clinic operations summary from this week's regional check-in, regional clinic managers asked for a simpler weekly utilization summary showing open morning slots versus afternoon demand by zip code.",
+      "timestamp": "00:55:10"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:55:19"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Agreed\u2014having clean synthetic fixtures makes staging verification much faster for the whole team.",
+      "timestamp": "00:55:29"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Reviewing the clinic operations summary from this week's regional check-in, keyboard navigation and screen-reader labels passed our internal accessibility checklist across the location finder and hours directory pages.",
+      "timestamp": "00:55:38"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:55:47"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Let's keep the accessibility test cases part of every pull request check going forward.",
+      "timestamp": "00:55:57"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On the intake portal accessibility audit we completed earlier this week, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:56:06"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:56:15"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Great to see the backup drill and log rotation both staying completely routine.",
+      "timestamp": "00:56:25"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Looking at appointment scheduling throughput across the metro locations, keyboard navigation and screen-reader labels passed our internal accessibility checklist across the location finder and hours directory pages.",
+      "timestamp": "00:56:34"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, appointment reminder SMS delivery rates remained above ninety-eight percent across all regional clinics, with carrier throttling alerts staying quiet all month.",
+      "timestamp": "00:56:44"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Let's keep the accessibility test cases part of every pull request check going forward.",
+      "timestamp": "00:56:53"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Reviewing the clinic operations summary from this week's regional check-in, front-desk staff reported fewer manual callback handoffs after we clarified clinic parking and check-in instructions on the confirmation screen.",
+      "timestamp": "00:57:02"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, network egress policies on the staging cluster were reviewed to verify that third-party font and script hosts remain blocked by default.",
+      "timestamp": "00:57:12"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Thanks for walking through the regional slot utilization numbers; that helps us prioritize the next UX sprint.",
+      "timestamp": "00:57:21"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Walking through the quarterly uptime and alerting report for patient scheduling, regional clinic managers asked for a simpler weekly utilization summary showing open morning slots versus afternoon demand by zip code.",
+      "timestamp": "00:57:30"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:57:40"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "I will include those front-desk notes in the quarterly operational review packet.",
+      "timestamp": "00:57:49"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Walking through the quarterly uptime and alerting report for patient scheduling, log retention rotation scripts ran cleanly across staging containers, pruning debug artifacts automatically after seven days as required by internal policy.",
+      "timestamp": "00:57:58"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:58:08"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Agreed\u2014having clean synthetic fixtures makes staging verification much faster for the whole team.",
+      "timestamp": "00:58:17"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "Walking through the quarterly uptime and alerting report for patient scheduling, synthetic test fixtures for the scheduling calendar now cover multi-provider split shifts and holiday closures without touching any production records.",
+      "timestamp": "00:58:27"
+    },
+    {
+      "speaker": {
+        "display_name": "Devon Brooks",
+        "matched_calendar_invitee_email": "devon@studio-alpha.test"
+      },
+      "text": "On top of that, network egress policies on the staging cluster were reviewed to verify that third-party font and script hosts remain blocked by default.",
+      "timestamp": "00:58:36"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "That matches the feedback we heard from the clinic coordinators during Thursday's walkthrough.",
+      "timestamp": "00:58:45"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "Reviewing the clinic operations summary from this week's regional check-in, form validation feedback on mobile browsers reduced incomplete intake submissions noticeably, especially for returning patients updating insurance details.",
+      "timestamp": "00:58:55"
+    },
+    {
+      "speaker": {
+        "display_name": "Caleb Wu",
+        "matched_calendar_invitee_email": "caleb@studio-alpha.test"
+      },
+      "text": "On top of that, role-based access logs in the staging portal were audited line by line, confirming that support staff views only surface non-sensitive operational status fields.",
+      "timestamp": "00:59:04"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Great to see the backup drill and log rotation both staying completely routine.",
+      "timestamp": "00:59:13"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "Sharing a quick status update from the front-desk workflow shadowing session, database backup restoration drills completed within our recovery time target during the scheduled weekend maintenance window.",
+      "timestamp": "00:59:23"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
+      "text": "On top of that, keyboard navigation and screen-reader labels passed our internal accessibility checklist across the location finder and hours directory pages.",
+      "timestamp": "00:59:32"
+    },
+    {
+      "speaker": {
+        "display_name": "Hannah Ortiz",
+        "matched_calendar_invitee_email": "hannah@cedarline-health.test"
+      },
       "text": "Awesome, I think we have everything captured cleanly.",
-      "timestamp": "00:20:35"
+      "timestamp": "00:59:48"
     },
     {
       "speaker": {
@@ -78,7 +3046,7 @@
         "matched_calendar_invitee_email": "caleb@studio-alpha.test"
       },
       "text": "Great, talk next week.",
-      "timestamp": "00:20:39"
+      "timestamp": "00:59:54"
     }
   ]
 }
