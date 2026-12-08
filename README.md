@@ -2,6 +2,8 @@
 
 An open-sourceable, local-first, deterministic format, CLI (`mcl`), and evaluation harness — the companion lookup tool for a `meeting-corpus` archive.
 
+![Flow: a meeting export is archived unchanged, MCL indexes it into cards, chunks and BM25 search, and an agent reads only the small cited slices it needs instead of the raw JSON](docs/images/mcl-flow.svg)
+
 ## Why
 
 Raw meeting exports are designed for backup, not agent consumption:
@@ -86,6 +88,8 @@ The built-in seeded generator ([`fixtures/generate_fixtures.py`](fixtures/genera
 
 The 24-question evaluation (`8` questions per length condition) compares `raw-json` (grepping and reading raw exports), `md-cards` (grepping compact cards without the CLI), `mcl-bm25`, and `mcl-hybrid`. Tokens are measured deterministically as `ceil(chars / 4)` across all tool outputs; latency is wall-clock retrieval time on local disk.
 
+![Bar chart: average tokens read per question. mcl-bm25 reads 7.0x, 5.7x and 7.8x fewer tokens than raw JSON on 30-, 60- and 90-minute calls (6.8x overall), with 24/24 answers correct](docs/images/benchmark-tokens.svg)
+
 ### Overall (12 meetings, 24 questions)
 
 | Format | Accuracy | Avg Tokens Read | Token Reduction | Avg Tool Calls | Avg Latency | Speedup |
@@ -114,6 +118,7 @@ python3 evals/run_eval.py \
   --root fixtures \
   --questions evals/synthetic_questions.json \
   --title "MCL Synthetic Benchmark (12 meetings: 4x30m, 4x60m, 4x90m; 24 questions)"
+python3 scripts/make_charts.py   # redraw docs/images/benchmark-tokens.svg from evals/results_synthetic.md
 ```
 
 See [`evals/results_synthetic.md`](evals/results_synthetic.md) for the full breakdown across all four formats, [`specs/mcl-v1.md`](specs/mcl-v1.md) and [`specs/mcl-v1.schema.json`](specs/mcl-v1.schema.json) for the versioned output contract, [`SPEC.md`](SPEC.md) for the spec index, and [`STRATEGY.md`](STRATEGY.md) for the vision and roadmap.
