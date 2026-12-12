@@ -86,6 +86,55 @@ class TestMCL(unittest.TestCase):
                 self.assertIsNotNone(ts_cite)
                 self.assertEqual(ts_cite["mid"], "900008")
 
+    def test_card_citations_resolve_to_the_selected_chunk(self) -> None:
+        # The first three turns merge. At 08:10 the next speaker's start is closer.
+        turns = [
+            ("A", "07:26"), ("A", "07:48"), ("A", "08:10"),
+            ("B", "08:27"), ("C", "08:47"), ("D", "01:00:10"),
+        ]
+        # Summary time in seconds, selected chunk, displayed lookup time.
+        cases = [
+            ("Merged end", 490, "c001", "07:26"),
+            ("Five-second grace", 495, "c001", "07:26"),
+            ("Gap", 496, "c002", "08:27"),
+            ("Exact start", 507, "c002", "08:27"),
+            ("Midpoint tie", 517, "c002", "08:27"),
+            ("After an hour", 3610, "c004", "01:00:10"),
+        ]
+        markdown = "## Key Takeaways\n" + "\n".join(
+            f"- [{label}](https://example.invalid/?timestamp={sec})" for label, sec, _, _ in cases
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "corpus"
+            meeting = source / "2026" / "12345"
+            meeting.mkdir(parents=True)
+            files = {
+                "meeting.json": {"recording_id": 12345},
+                "summary.json": {"summary": {"markdown_formatted": markdown}},
+                "transcript.json": {"transcript": [
+                    {"speaker": speaker, "timestamp": ts, "text": f"Turn at {ts}."}
+                    for speaker, ts in turns
+                ]},
+            }
+            for name, data in files.items():
+                (meeting / name).write_text(json.dumps(data), encoding="utf-8")
+            before = {p: p.read_bytes() for p in meeting.iterdir()}
+            out = Path(tmp) / "agent"
+            build_corpus(source, out, embed_backend="none")
+            self.assertEqual(before, {p: p.read_bytes() for p in meeting.iterdir()})
+
+            card = next((out / "cards").rglob("*.md")).read_text(encoding="utf-8")
+            with CorpusIndex(out / "index.sqlite") as idx:
+                self.assertEqual(card, idx.get_meeting("12345")["card_md"])
+                self.assertEqual(idx.resolve_citation("12345@08:10")["citation"], "12345#c002")
+                for label, _, chunk, ts in cases:
+                    with self.subTest(label=label):
+                        cid = f"12345#{chunk}"
+                        self.assertIn(f"- {label} [{cid} @{ts}]", card)
+                        by_id = idx.resolve_citation(cid, context=0)
+                        self.assertEqual(by_id["citation"], cid)
+                        self.assertEqual(idx.resolve_citation(f"12345@{ts}", context=0), by_id)
+
     def test_bin_mcl_module_and_env_root_end_to_end(self) -> None:
         proc = subprocess.run(
             [str(REPO_ROOT / "bin" / "mcl"), "--root", str(self.fixtures_dir), "search", "Snowplow BAA", "--json"],
