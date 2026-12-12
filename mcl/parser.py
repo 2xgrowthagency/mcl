@@ -362,7 +362,8 @@ def parse_summary_markdown(
             return None
         ch = resolve_chunk_for_sec(chunks, sec)
         cid = ch.cid if ch else None
-        ts = format_ts_short(sec if sec is not None else (ch.sec if ch else None)) if (sec is not None or ch) else None
+        # Keep the summary offset in sec, but pair the ID with its chunk start for nearest-start lookup.
+        ts = format_ts_short(ch.sec if ch else sec) if sec is not None else None
         is_ext = False
         if owner:
             own_low = owner.strip().lower()
