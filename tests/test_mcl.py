@@ -8,13 +8,17 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stderr
+from io import StringIO
 from pathlib import Path
+from unittest import mock
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
 from mcl import SCHEMA_VERSION
 from mcl.builder import build_corpus
+from mcl.cli import main
 from mcl.eval_harness import run_eval_suite
 from mcl.privacy import scan_repo_for_leaks
 from mcl.search import CorpusIndex, LocalOnlyViolationError, assert_loopback_url
@@ -24,6 +28,42 @@ class TestMCL(unittest.TestCase):
     def setUp(self) -> None:
         self.fixtures_dir = REPO_ROOT / "fixtures"
         self.source_dir = self.fixtures_dir / "corpus"
+
+    def test_build_rejects_overlapping_roots_before_writing(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            alias = Path(tmp) / "alias"
+            alias.symlink_to(self.source_dir, target_is_directory=True)
+            for source, output in (
+                (self.source_dir, self.source_dir),
+                (self.source_dir, self.source_dir / "agent"),
+                (self.source_dir, self.fixtures_dir),
+                (self.source_dir, alias / "agent"),
+                (alias, self.fixtures_dir),
+            ):
+                with (
+                    self.subTest(source=source, output=output),
+                    mock.patch.object(Path, "mkdir", side_effect=AssertionError("unexpected mkdir")),
+                    mock.patch.object(Path, "write_text", side_effect=AssertionError("unexpected write")),
+                    self.assertRaisesRegex(ValueError, "must not overlap"),
+                ):
+                    build_corpus(source, output)
+
+    def test_cli_reports_overlapping_build_roots(self) -> None:
+        stderr = StringIO()
+        with redirect_stderr(stderr), mock.patch.object(Path, "mkdir", side_effect=AssertionError):
+            result = main(["--root", str(self.fixtures_dir), "build", "--out", "agent/../corpus"])
+        self.assertEqual(result, 1)
+        self.assertIn("--source and --out must not overlap", stderr.getvalue())
+
+    def test_build_accepts_sibling_roots(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            meeting = root / "corpus" / "2026" / "1"
+            meeting.mkdir(parents=True)
+            (meeting / "meeting.json").write_text('{"recording_id": "1"}', encoding="utf-8")
+            manifest = build_corpus(root / "corpus", root / "agent", embed_backend="none")
+            self.assertEqual(manifest["meetings"], 1)
+            self.assertTrue((root / "agent" / "index.sqlite").is_file())
 
     def test_deterministic_build_and_immutability(self) -> None:
         with tempfile.TemporaryDirectory() as tmp1, tempfile.TemporaryDirectory() as tmp2:

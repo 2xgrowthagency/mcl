@@ -10,7 +10,7 @@ import time
 from pathlib import Path
 
 from mcl import SCHEMA_VERSION, __version__
-from mcl.builder import build_corpus
+from mcl.builder import OverlappingRootsError, build_corpus
 from mcl.formatters import (
     format_cite,
     format_index,
@@ -163,14 +163,18 @@ def main(argv: list[str] | None = None, prog: str | None = None) -> int:
         if not out.is_absolute():
             out = root / out
         t0 = time.perf_counter()
-        manifest = build_corpus(
-            source_dir=src,
-            out_dir=out,
-            internal_domains=set(args.internal_domain or []),
-            embed_backend=args.embed,
-            embed_model=args.embed_model,
-            embed_url=args.embed_url,
-        )
+        try:
+            manifest = build_corpus(
+                source_dir=src,
+                out_dir=out,
+                internal_domains=set(args.internal_domain or []),
+                embed_backend=args.embed,
+                embed_model=args.embed_model,
+                embed_url=args.embed_url,
+            )
+        except OverlappingRootsError:
+            print("error: --source and --out must not overlap. Use separate directories.", file=sys.stderr)
+            return 1
         elapsed_s = time.perf_counter() - t0
         if args.as_json:
             print(json.dumps(manifest, indent=2))

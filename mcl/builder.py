@@ -26,6 +26,10 @@ from mcl.search import (
 )
 
 
+class OverlappingRootsError(ValueError):
+    """The output directory would overlap the raw corpus."""
+
+
 def discover_meeting_dirs(source_dir: Path) -> list[Path]:
     dirs: list[Path] = []
     if not source_dir.exists():
@@ -401,6 +405,8 @@ def build_corpus(
     """Build the entire agent/ layer deterministically and locally from raw corpus/."""
     source_dir = source_dir.resolve()
     out_dir = out_dir.resolve()
+    if out_dir.is_relative_to(source_dir) or source_dir.is_relative_to(out_dir):
+        raise OverlappingRootsError("Source and output directories must not overlap.")
 
     if embed_backend == "ollama":
         assert_loopback_url(embed_url)
