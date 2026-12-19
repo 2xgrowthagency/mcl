@@ -48,6 +48,25 @@ class TestMCL(unittest.TestCase):
                 ):
                     build_corpus(source, output)
 
+    def test_build_rejects_case_variant_roots_on_case_insensitive_filesystem(self) -> None:
+        # From the PR #2 QA finding: on default macOS APFS, --out CORPUS/agent
+        # wrote the agent layer inside a raw corpus/ folder.
+        if not (self.fixtures_dir / "CORPUS").exists():
+            self.skipTest("fixtures live on a case-sensitive filesystem")
+        for output in (
+            self.fixtures_dir / "CORPUS",
+            self.fixtures_dir / "CORPUS" / "agent",
+            self.fixtures_dir / "Corpus" / "new" / "deep",
+            REPO_ROOT / "FIXTURES",
+        ):
+            with (
+                self.subTest(output=output),
+                mock.patch.object(Path, "mkdir", side_effect=AssertionError("unexpected mkdir")),
+                mock.patch.object(Path, "write_text", side_effect=AssertionError("unexpected write")),
+                self.assertRaisesRegex(ValueError, "must not overlap"),
+            ):
+                build_corpus(self.source_dir, output)
+
     def test_cli_reports_overlapping_build_roots(self) -> None:
         stderr = StringIO()
         with redirect_stderr(stderr), mock.patch.object(Path, "mkdir", side_effect=AssertionError):
