@@ -30,6 +30,29 @@ class OverlappingRootsError(ValueError):
     """The output directory would overlap the raw corpus."""
 
 
+def _is_within(inner: Path, outer: Path) -> bool:
+    """Whether resolved path ``inner`` is ``outer`` or lies beneath it."""
+    if inner.is_relative_to(outer):
+        return True
+    # resolve() keeps the letter case as typed, so on a case-insensitive
+    # filesystem (default macOS APFS) "CORPUS" and "corpus" compare unequal as
+    # strings while naming the same directory. Compare directory identity of
+    # every existing ancestor too; a path that does not exist yet can only
+    # overlap through one of them.
+    try:
+        outer_stat = outer.stat()
+    except OSError:
+        return False
+    for candidate in (inner, *inner.parents):
+        try:
+            candidate_stat = candidate.stat()
+        except OSError:
+            continue
+        if (candidate_stat.st_dev, candidate_stat.st_ino) == (outer_stat.st_dev, outer_stat.st_ino):
+            return True
+    return False
+
+
 def discover_meeting_dirs(source_dir: Path) -> list[Path]:
     dirs: list[Path] = []
     if not source_dir.exists():
@@ -405,7 +428,7 @@ def build_corpus(
     """Build the entire agent/ layer deterministically and locally from raw corpus/."""
     source_dir = source_dir.resolve()
     out_dir = out_dir.resolve()
-    if out_dir.is_relative_to(source_dir) or source_dir.is_relative_to(out_dir):
+    if _is_within(out_dir, source_dir) or _is_within(source_dir, out_dir):
         raise OverlappingRootsError("Source and output directories must not overlap.")
 
     if embed_backend == "ollama":
