@@ -1,4 +1,4 @@
-# Blaze Baseline Evaluation Specification (v1)
+# Neocontext Baseline Evaluation Specification (v1)
 
 **Status:** Draft for review  
 **Scope:** Baseline measurement specification for agent lookup across three corpus archetypes (meeting archives, expert-distillation skills, and curated Markdown knowledge bases).  
@@ -8,7 +8,7 @@
 
 ## 1. Purpose
 
-Blaze (formerly MCL, Meeting Corpus Lookup) aims to reduce the tokens agents read when looking up information without degrading answer quality. Before changing retrieval methods, every target corpus must have a reproducible baseline covering:
+Neocontext (formerly MCL, Meeting Corpus Lookup) aims to reduce the tokens agents read when looking up information without degrading answer quality. Before changing retrieval methods, every target corpus must have a reproducible baseline covering:
 
 1. **Stage B1 (Retrieval only):** Deterministic measurement of all tool outputs read, the exact replay payload prepared for answering, tool calls, local latency, pre-B2 prompt token counts, and evidence hit rate with no answering LLM.
 2. **Stage B2 (Answer & grade):** A fixed LLM answering strictly from B1's replay payload (under any pinned trusted corpus response rules), followed by blind grading on a four-class rubric that checks both reference accuracy and replay-context grounding.
@@ -210,7 +210,7 @@ One JSON object per run:
 
 ```json
 {
-  "spec_version": "blaze-eval-v1",
+  "spec_version": "neocontext-eval-v1",
   "run_id": "2026-12-22T00-00-00Z-synthetic-meetings-mcl-bm25-nl-b2",
   "stage": "B2",
   "b1_run_id": "2026-12-22T00-00-00Z-synthetic-meetings-mcl-bm25-nl-b1",
