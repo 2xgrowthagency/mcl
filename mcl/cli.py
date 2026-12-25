@@ -31,7 +31,8 @@ def _resolve_root(explicit_root: str | None) -> Path:
         return Path(env_root).expanduser().resolve()
     cwd = Path.cwd().resolve()
     # Walk up briefly if inside a subdirectory of a corpus repo
-    for cand in [cwd, *cwd.parents[:3]]:
+    # (Path.parents cannot be sliced before Python 3.10)
+    for cand in [cwd, *cwd.parents][:4]:
         if (cand / "agent" / "index.sqlite").exists() or (cand / "corpus").exists():
             return cand
     return cwd
