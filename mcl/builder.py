@@ -463,6 +463,7 @@ def build_corpus(
     parsed_meetings.sort(key=lambda m: (m.date, m.mid))
 
     # Write cards and chunks deterministically (and clean any stale generated files)
+    # as bytes: LF on every platform, and Path.write_text(newline=) needs Python 3.10
     out_dir.mkdir(parents=True, exist_ok=True)
     total_chunks = 0
     total_raw_turns = 0
@@ -479,7 +480,7 @@ def build_corpus(
         card_path = out_dir / "cards" / m.year / f"{m.date}-{m.mid}.md"
         card_path.parent.mkdir(parents=True, exist_ok=True)
         card_md = render_card_markdown(m)
-        card_path.write_text(card_md, encoding="utf-8", newline="\n")
+        card_path.write_bytes(card_md.encode("utf-8"))
         card_md_by_mid[m.mid] = card_md
         expected_card_paths.add(card_path.resolve())
 
@@ -489,7 +490,7 @@ def build_corpus(
             json.dumps(ch.to_dict(), ensure_ascii=False, separators=(",", ":")) + "\n"
             for ch in m.chunks
         )
-        chunk_path.write_text(chunks_jsonl, encoding="utf-8", newline="\n")
+        chunk_path.write_bytes(chunks_jsonl.encode("utf-8"))
         chunks_jsonl_by_mid[m.mid] = chunks_jsonl
         expected_chunk_paths.add(chunk_path.resolve())
 
@@ -499,7 +500,7 @@ def build_corpus(
     # Write top-level INDEX.md
     index_md = render_index_markdown(parsed_meetings, total_chunks)
     index_path = out_dir / "INDEX.md"
-    index_path.write_text(index_md, encoding="utf-8", newline="\n")
+    index_path.write_bytes(index_md.encode("utf-8"))
 
     # Build SQLite index atomically via temp file (journal_mode=DELETE -> single deterministic file)
     db_path = out_dir / "index.sqlite"
@@ -679,7 +680,7 @@ def build_corpus(
             "manifest": "manifest.json",
         },
     }
-    (out_dir / "manifest.json").write_text(
-        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
+    (out_dir / "manifest.json").write_bytes(
+        (json.dumps(manifest, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
     )
     return manifest

@@ -642,8 +642,9 @@ def parse_meeting(
     if client == "internal":
         # Check if meeting title references a discovered external client slug
         title_low = title.lower()
-        # Sort longest slug first to prefer specific matches
-        for slug in sorted(known_client_slugs, key=len, reverse=True):
+        # Longest slug first to prefer specific matches, then by name: set order
+        # changes with each process's hash seed, so length alone leaves ties random.
+        for slug in sorted(known_client_slugs, key=lambda s: (-len(s), s)):
             if len(slug) < 4:
                 continue
             pattern = r"\b" + re.escape(slug.replace("-", " ")) + r"\b|\b" + re.escape(slug) + r"\b"

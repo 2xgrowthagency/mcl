@@ -43,7 +43,7 @@ class TestMCL(unittest.TestCase):
                 with (
                     self.subTest(source=source, output=output),
                     mock.patch.object(Path, "mkdir", side_effect=AssertionError("unexpected mkdir")),
-                    mock.patch.object(Path, "write_text", side_effect=AssertionError("unexpected write")),
+                    mock.patch.object(Path, "write_bytes", side_effect=AssertionError("unexpected write")),
                     self.assertRaisesRegex(ValueError, "must not overlap"),
                 ):
                     build_corpus(source, output)
@@ -62,7 +62,7 @@ class TestMCL(unittest.TestCase):
             with (
                 self.subTest(output=output),
                 mock.patch.object(Path, "mkdir", side_effect=AssertionError("unexpected mkdir")),
-                mock.patch.object(Path, "write_text", side_effect=AssertionError("unexpected write")),
+                mock.patch.object(Path, "write_bytes", side_effect=AssertionError("unexpected write")),
                 self.assertRaisesRegex(ValueError, "must not overlap"),
             ):
                 build_corpus(self.source_dir, output)
@@ -96,6 +96,82 @@ class TestMCL(unittest.TestCase):
             idx1 = (Path(tmp1) / "INDEX.md").read_text(encoding="utf-8")
             idx2 = (Path(tmp2) / "INDEX.md").read_text(encoding="utf-8")
             self.assertEqual(idx1, idx2)
+
+    def test_equal_length_client_names_get_the_same_label_in_every_build(self) -> None:
+        # From a measured bug: identical builds of one archive labelled a meeting
+        # with either of two equally long client names, changing build_hash.
+        def meeting(mid: int, title: str, client_domain: str | None) -> dict:
+            invitees = [{"name": "Devon Brooks", "email_domain": "studio-alpha.test", "is_external": False}]
+            if client_domain:
+                invitees.append({"name": "Hannah Ortiz", "email_domain": client_domain, "is_external": True})
+            return {
+                "recording_id": mid,
+                "title": title,
+                "created_at": "2026-02-23T18:30:00Z",
+                "recorded_by": {"email_domain": "studio-alpha.test"},
+                "calendar_invitees": invitees,
+            }
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for data in (
+                meeting(1, "Kickoff", "northwind.test"),
+                meeting(2, "Kickoff", "cedarline.test"),
+                meeting(3, "Northwind and Cedarline planning", None),
+            ):
+                meeting_dir = root / "corpus" / "2026" / str(data["recording_id"])
+                meeting_dir.mkdir(parents=True)
+                (meeting_dir / "meeting.json").write_text(json.dumps(data), encoding="utf-8")
+
+            # Set order follows the hash seed, which is fixed per process, so each
+            # build needs its own; one seed alone could match by luck.
+            build_hashes = set()
+            for seed in range(8):
+                subprocess.run(
+                    [sys.executable, "-m", "mcl", "--root", str(root), "build", "--embed", "none"],
+                    cwd=str(REPO_ROOT),
+                    env={**os.environ, "PYTHONHASHSEED": str(seed)},
+                    capture_output=True,
+                    check=True,
+                )
+                manifest = json.loads((root / "agent" / "manifest.json").read_text(encoding="utf-8"))
+                build_hashes.add(manifest["build_hash"])
+                card = next((root / "agent" / "cards").rglob("*-3.md")).read_text(encoding="utf-8")
+                with self.subTest(seed=seed):
+                    self.assertIn('client: "cedarline"\n', card)
+            self.assertEqual(len(build_hashes), 1)
+
+    def test_build_runs_without_the_python_310_write_text_newline_argument(self) -> None:
+        # From a reproduced bug: macOS's built-in Python 3.9 stopped the build with a
+        # TypeError. This signature is 3.9's, so newer Pythons catch a regression too.
+        def write_text_39(path: Path, data: str, encoding: str | None = None, errors: str | None = None) -> int:
+            with path.open("w", encoding=encoding, errors=errors) as f:
+                return f.write(data)
+
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(Path, "write_text", write_text_39):
+            out = Path(tmp)
+            self.assertEqual(build_corpus(self.source_dir, out, embed_backend="none")["meetings"], 12)
+            for pattern in ("INDEX.md", "manifest.json", "cards/*/*.md", "chunks/*/*.jsonl"):
+                self.assertTrue(list(out.glob(pattern)), pattern)
+
+    def test_build_without_root_finds_the_archive_from_a_subfolder(self) -> None:
+        # From a reproduced bug: on Python 3.9 every command run without --root or
+        # MCL_ROOT stopped with a TypeError. Only a 3.9 run can catch that one.
+        env = {k: v for k, v in os.environ.items() if k != "MCL_ROOT"}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            meeting_dir = root / "corpus" / "2026" / "1"
+            meeting_dir.mkdir(parents=True)
+            (meeting_dir / "meeting.json").write_text('{"recording_id": "1"}', encoding="utf-8")
+            proc = subprocess.run(
+                [sys.executable, str(REPO_ROOT / "bin" / "mcl"), "build", "--embed", "none"],
+                cwd=str(meeting_dir),
+                env=env,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertTrue((root / "agent" / "manifest.json").is_file())
 
     def test_local_only_embedding_guardrail(self) -> None:
         assert_loopback_url("http://127.0.0.1:11434")
