@@ -175,6 +175,66 @@ class CorpusIndex:
         ).fetchall()
         return [dict(r) for r in rows], int(total)
 
+    def _fts_rows(
+        self,
+        fts: str,
+        ranked: str,
+        details: str,
+        joins: str,
+        day_start: str,
+        where: list[str],
+        params: list[Any],
+        limit: int,
+        sort: str,
+    ) -> list[sqlite3.Row]:
+        """Top rows of one FTS query; equal scores stay in rowid order.
+
+        where[0] must be the MATCH; only the filters after it need the joins.
+        Filters go before the ranking: FTS5's own ORDER BY rank reads every match
+        out of order when a filter keeps few rows, which is slower.
+        """
+
+        def best(where: list[str], params: list[Any]) -> list[sqlite3.Row]:
+            return self.conn.execute(
+                f"""
+                SELECT {fts}.*, {details}
+                FROM (
+                    SELECT {fts}.rowid AS rowid, {ranked}
+                    FROM {fts} {joins if len(where) > 1 else ""}
+                    WHERE {" AND ".join(where)}
+                    ORDER BY rank_score, {fts}.rowid
+                    LIMIT ?
+                ) AS {fts} {joins}
+                ORDER BY rank_score, {fts}.rowid
+                """,
+                params + [limit],
+            ).fetchall()
+
+        if sort != "date":
+            return best(where, params)
+
+        # The builder assigns rowids in (date, mid) order, so the newest matches have the
+        # highest rowids. The cut can fall inside a day, whose other matches may score better.
+        rows = self.conn.execute(
+            f"""
+            SELECT {fts}.rowid AS rowid, {ranked}, {details}
+            FROM {fts} {joins}
+            WHERE {" AND ".join(where)}
+            ORDER BY {fts}.rowid DESC
+            LIMIT ?
+            """,
+            params + [limit],
+        ).fetchall()
+        if len(rows) == limit:
+            last = rows[-1]
+            rows += best(
+                where + [f"{fts}.rowid >= ({day_start})", f"{fts}.rowid < ?"],
+                params + [last["date"], last["rowid"]],
+            )
+        rows.sort(key=lambda r: (r["rank_score"], r["rowid"]))
+        rows.sort(key=lambda r: r["date"], reverse=True)
+        return rows[:limit]
+
     def _bm25_cards(
         self,
         query: str,
@@ -186,7 +246,6 @@ class CorpusIndex:
         sort: str = "relevance",
     ) -> list[SearchHit]:
         hits: list[SearchHit] = []
-        order_clause = "m.date DESC, rank_score ASC" if sort == "date" else "rank_score ASC"
         for mode in ("and", "or"):
             fts_q = build_fts_query(query, mode=mode)
             if not fts_q:
@@ -205,21 +264,25 @@ class CorpusIndex:
             if until:
                 where.append("m.date <= ?")
                 params.append(until)
-            clause = " AND ".join(where)
             # Column weights: mid(0), title(5), client(4), attendees(2), purpose(3), decisions(6),
             # actions(5), commitments(6), takeaways(4), topics(2), quotes(3)
-            sql = f"""
-                SELECT m.mid, m.date, m.client, m.title,
-                       bm25(cards_fts, 0.0, 5.0, 4.0, 2.0, 3.0, 6.0, 5.0, 6.0, 4.0, 2.0, 3.0) AS rank_score,
-                       snippet(cards_fts, -1, '', '', '...', 24) AS snip
-                FROM cards_fts
-                JOIN meetings m ON m.mid = cards_fts.mid
-                WHERE {clause}
-                ORDER BY {order_clause}
-                LIMIT ?
+            ranked = """
+                cards_fts.mid AS mid,
+                bm25(cards_fts, 0.0, 5.0, 4.0, 2.0, 3.0, 6.0, 5.0, 6.0, 4.0, 2.0, 3.0) AS rank_score,
+                snippet(cards_fts, -1, '', '', '...', 24) AS snip
             """
             try:
-                rows = self.conn.execute(sql, params + [limit]).fetchall()
+                rows = self._fts_rows(
+                    "cards_fts",
+                    ranked=ranked,
+                    details="m.date, m.client, m.title",
+                    joins="CROSS JOIN meetings m ON m.mid = cards_fts.mid",
+                    day_start="SELECT MIN(rowid) FROM meetings WHERE date = ?",
+                    where=where,
+                    params=params,
+                    limit=limit,
+                    sort=sort,
+                )
             except sqlite3.OperationalError:
                 rows = []
             if rows:
@@ -254,7 +317,6 @@ class CorpusIndex:
         sort: str = "relevance",
     ) -> list[SearchHit]:
         hits: list[SearchHit] = []
-        order_clause = "m.date DESC, rank_score ASC" if sort == "date" else "rank_score ASC"
         for mode in ("and", "or"):
             fts_q = build_fts_query(query, mode=mode)
             if not fts_q:
@@ -276,20 +338,22 @@ class CorpusIndex:
             if until:
                 where.append("m.date <= ?")
                 params.append(until)
-            clause = " AND ".join(where)
-            sql = f"""
-                SELECT c.cid, c.mid, c.speaker, c.sec, m.date, m.client, m.title,
-                       bm25(chunks_fts, 2.0, 5.0) AS rank_score,
-                       snippet(chunks_fts, 1, '', '', '...', 24) AS snip
-                FROM chunks_fts
-                JOIN chunks c ON c.id = chunks_fts.rowid
-                JOIN meetings m ON m.mid = c.mid
-                WHERE {clause}
-                ORDER BY {order_clause}
-                LIMIT ?
+            ranked = """
+                bm25(chunks_fts, 2.0, 5.0) AS rank_score,
+                snippet(chunks_fts, 1, '', '', '...', 24) AS snip
             """
             try:
-                rows = self.conn.execute(sql, params + [limit]).fetchall()
+                rows = self._fts_rows(
+                    "chunks_fts",
+                    ranked=ranked,
+                    details="c.cid, c.mid, c.speaker, c.sec, m.date, m.client, m.title",
+                    joins="CROSS JOIN chunks c ON c.id = chunks_fts.rowid CROSS JOIN meetings m ON m.mid = c.mid",
+                    day_start="SELECT MIN(id) FROM meetings CROSS JOIN chunks USING (mid) WHERE date = ?",
+                    where=where,
+                    params=params,
+                    limit=limit,
+                    sort=sort,
+                )
             except sqlite3.OperationalError:
                 rows = []
             if rows:
