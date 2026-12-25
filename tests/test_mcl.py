@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import itertools
 import json
 import os
 import subprocess
@@ -233,6 +234,97 @@ class TestMCL(unittest.TestCase):
                 ts_cite = idx.resolve_citation("900008@04:45", context=1)
                 self.assertIsNotNone(ts_cite)
                 self.assertEqual(ts_cite["mid"], "900008")
+
+    def test_search_rows_match_the_plain_query_through_ties_and_date_cuts(self) -> None:
+        # The plain form joins and sorts every match, so it is the reference for order and ties.
+        filters_sql = """
+            AND m.date >= :since AND m.date <= :until AND :client IN ('', m.client)
+            AND m.attendees_text LIKE '%' || :attendee || '%'
+        """
+        plain = {
+            "chunk": f"""
+                SELECT c.cid, bm25(chunks_fts, 2.0, 5.0) AS score,
+                       snippet(chunks_fts, 1, '', '', '...', 24) AS snip, m.date
+                FROM chunks_fts JOIN chunks c ON c.id = chunks_fts.rowid JOIN meetings m ON m.mid = c.mid
+                WHERE chunks_fts MATCH :match {filters_sql} AND c.speaker LIKE '%' || :speaker || '%'
+            """,
+            "card": f"""
+                SELECT m.mid, bm25(cards_fts, 0.0, 5.0, 4.0, 2.0, 3.0, 6.0, 5.0, 6.0, 4.0, 2.0, 3.0) AS score,
+                       snippet(cards_fts, -1, '', '', '...', 24) AS snip, m.date
+                FROM cards_fts JOIN meetings m ON m.mid = cards_fts.mid
+                WHERE cards_fts MATCH :match {filters_sql}
+            """,
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            # Dates fall as ids rise, so rows follow dates only because the builder sorts them.
+            # Each day's first meeting scores best, where a cut at the newest rows would miss it.
+            for mid in range(100, 130):
+                topic = "Budget" if mid < 109 else "Roadmap"
+                opening = f"{topic} {topic}" if mid % 3 == 1 else topic
+                meeting = root / "corpus" / "2026" / str(mid)
+                meeting.mkdir(parents=True)
+                (meeting / "meeting.json").write_text(json.dumps({
+                    "recording_id": mid,
+                    "title": f"{opening} review",
+                    "created_at": f"2026-03-{20 - (mid - 100) // 3}T10:00:00Z",
+                    "recorded_by": {"email_domain": "studio-alpha.test"},
+                    "calendar_invitees": [
+                        {"name": "Devon", "email_domain": "studio-alpha.test", "is_external": False},
+                        {
+                            "name": "Hannah" if mid % 2 else "Marcus",
+                            "email_domain": "northwind.test" if mid % 2 else "cedarline.test",
+                            "is_external": True,
+                        },
+                    ],
+                }), encoding="utf-8")
+                (meeting / "transcript.json").write_text(json.dumps({"transcript": [
+                    {"speaker": speaker, "timestamp": ts, "text": f"{text} looks fine."}
+                    for speaker, ts, text in (
+                        ("Devon", "00:01:00", opening), ("Hannah", "00:02:00", topic), ("Devon", "00:03:00", topic),
+                    )
+                ]}), encoding="utf-8")
+            build_corpus(root / "corpus", root / "agent", embed_backend="none")
+
+            everything = {"since": "", "until": "9999", "client": "", "attendee": "", "speaker": ""}
+            ties, cut_days = set(), set()
+            with CorpusIndex(root / "agent" / "index.sqlite") as idx:
+                for kind, sort, (query, mode, match), filters in itertools.product(
+                    ("chunk", "card"),
+                    ("relevance", "date"),
+                    (("budget", "and", "budget*"), ("budget zebra", "or", "budget* OR zebra*")),
+                    (
+                        {}, {"client": "northwind"}, {"attendee": "hannah"}, {"speaker": "devon"},
+                        {"since": "2026-03-19"}, {"until": "2026-03-19"}, {"client": "nobody"},
+                    ),
+                ):
+                    if kind == "card" and "speaker" in filters:
+                        continue
+                    order = "m.date DESC, score" if sort == "date" else "score"
+                    rows = idx.conn.execute(
+                        f"{plain[kind]} ORDER BY {order}, {kind}s_fts.rowid",
+                        {**everything, **filters, "match": match},
+                    ).fetchall()
+                    expected = [(r[0], -r["score"], r["snip"], r["date"], f"bm25-{mode}") for r in rows]
+                    args = dict.fromkeys(("client", "attendee", "since", "until"))
+                    if kind == "chunk":
+                        args["speaker"] = None
+                    find = idx._bm25_chunks if kind == "chunk" else idx._bm25_cards
+                    for limit in range(1, len(rows) + 2):
+                        with self.subTest(kind=kind, sort=sort, query=query, filters=filters, limit=limit):
+                            hits = find(query, limit=limit, sort=sort, **{**args, **filters})
+                            self.assertEqual(
+                                [(h.cid, h.score, h.snippet, h.date, h.matched_by) for h in hits], expected[:limit]
+                            )
+                        if limit < len(rows):
+                            last, following = rows[limit - 1], rows[limit]
+                            if last["score"] == following["score"]:
+                                ties.add((kind, sort))
+                            elif sort == "date" and last["date"] == following["date"]:
+                                cut_days.add(kind)
+            # Without these the comparison above would not reach the hard cases.
+            self.assertEqual(len(ties), 4)
+            self.assertEqual(cut_days, {"chunk", "card"})
 
     def test_card_citations_resolve_to_the_selected_chunk(self) -> None:
         # The first three turns merge. At 08:10 the next speaker's start is closer.
