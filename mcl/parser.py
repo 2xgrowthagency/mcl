@@ -573,6 +573,20 @@ def load_raw_meeting_dir(meeting_dir: Path) -> tuple[dict[str, Any], dict[str, A
     return meeting, summary, transcript
 
 
+def client_from_title(title: str, known_client_slugs: set[str], client_aliases: dict[str, str] | None = None) -> str:
+    """The client whose discovered slug a meeting title names, or "internal"."""
+    title_low = title.lower()
+    # Longest slug first to prefer specific matches, then by name: set order
+    # changes with each process's hash seed, so length alone leaves ties random.
+    for slug in sorted(known_client_slugs, key=lambda s: (-len(s), s)):
+        if len(slug) < 4:
+            continue
+        pattern = r"\b" + re.escape(slug.replace("-", " ")) + r"\b|\b" + re.escape(slug) + r"\b"
+        if re.search(pattern, title_low):
+            return (client_aliases or {}).get(slug, slug)
+    return "internal"
+
+
 def parse_meeting(
     meeting_dir: Path,
     corpus_root: Path,
@@ -640,17 +654,7 @@ def parse_meeting(
             break
 
     if client == "internal":
-        # Check if meeting title references a discovered external client slug
-        title_low = title.lower()
-        # Longest slug first to prefer specific matches, then by name: set order
-        # changes with each process's hash seed, so length alone leaves ties random.
-        for slug in sorted(known_client_slugs, key=lambda s: (-len(s), s)):
-            if len(slug) < 4:
-                continue
-            pattern = r"\b" + re.escape(slug.replace("-", " ")) + r"\b|\b" + re.escape(slug) + r"\b"
-            if re.search(pattern, title_low):
-                client = (client_aliases or {}).get(slug, slug)
-                break
+        client = client_from_title(title, known_client_slugs, client_aliases)
 
     raw_turns = transcript.get("transcript") or []
     chunks = build_speaker_chunks(mid, raw_turns, external_emails, external_names)
