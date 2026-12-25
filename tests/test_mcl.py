@@ -98,8 +98,6 @@ class TestMCL(unittest.TestCase):
             self.assertEqual(idx1, idx2)
 
     def test_equal_length_client_names_get_the_same_label_in_every_build(self) -> None:
-        # From a measured bug: identical builds of one archive labelled a meeting
-        # with either of two equally long client names, changing build_hash.
         def meeting(mid: int, title: str, client_domain: str | None) -> dict:
             invitees = [{"name": "Devon Brooks", "email_domain": "studio-alpha.test", "is_external": False}]
             if client_domain:
@@ -142,8 +140,7 @@ class TestMCL(unittest.TestCase):
             self.assertEqual(len(build_hashes), 1)
 
     def test_build_runs_without_the_python_310_write_text_newline_argument(self) -> None:
-        # From a reproduced bug: macOS's built-in Python 3.9 stopped the build with a
-        # TypeError. This signature is 3.9's, so newer Pythons catch a regression too.
+        # This signature is Python 3.9's, so newer Pythons catch a regression too.
         def write_text_39(path: Path, data: str, encoding: str | None = None, errors: str | None = None) -> int:
             with path.open("w", encoding=encoding, errors=errors) as f:
                 return f.write(data)
@@ -155,8 +152,8 @@ class TestMCL(unittest.TestCase):
                 self.assertTrue(list(out.glob(pattern)), pattern)
 
     def test_build_without_root_finds_the_archive_from_a_subfolder(self) -> None:
-        # From a reproduced bug: on Python 3.9 every command run without --root or
-        # MCL_ROOT stopped with a TypeError. Only a 3.9 run can catch that one.
+        # Path.parents cannot be sliced before Python 3.10, so only a run on 3.9
+        # catches a slice here.
         env = {k: v for k, v in os.environ.items() if k != "MCL_ROOT"}
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
