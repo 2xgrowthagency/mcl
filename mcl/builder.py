@@ -19,11 +19,7 @@ from mcl.parser import (
     load_raw_meeting_dir,
     parse_meeting,
 )
-from mcl.search import (
-    assert_loopback_url,
-    compute_ollama_embedding,
-    extract_subword_features,
-)
+from mcl.search import extract_subword_features
 
 
 class OverlappingRootsError(ValueError):
@@ -389,6 +385,8 @@ def _build_local_vectors(
         return
 
     if embed_backend == "ollama":
+        from mcl.loopback import assert_loopback_url, compute_ollama_embedding
+
         assert_loopback_url(embed_url)
         rows = []
         for m in sorted(meetings, key=lambda x: (x.date, x.mid)):
@@ -432,6 +430,8 @@ def build_corpus(
         raise OverlappingRootsError("Source and output directories must not overlap.")
 
     if embed_backend == "ollama":
+        from mcl.loopback import assert_loopback_url
+
         assert_loopback_url(embed_url)
     elif embed_backend not in ("none", "tfidf"):
         raise ValueError(f"Unsupported embed backend: {embed_backend}. Use none, tfidf, or ollama.")

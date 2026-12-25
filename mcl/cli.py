@@ -10,7 +10,6 @@ import time
 from pathlib import Path
 
 from mcl import SCHEMA_VERSION, __version__
-from mcl.builder import OverlappingRootsError, build_corpus
 from mcl.formatters import (
     format_cite,
     format_index,
@@ -19,7 +18,6 @@ from mcl.formatters import (
     format_stats,
     format_validation,
 )
-from mcl.schema import validate_output_contract
 from mcl.search import CorpusIndex
 
 
@@ -157,6 +155,8 @@ def main(argv: list[str] | None = None, prog: str | None = None) -> int:
     root = _resolve_root(args.root)
 
     if args.cmd == "build":
+        from mcl.builder import OverlappingRootsError, build_corpus
+
         src = Path(args.source)
         if not src.is_absolute():
             src = root / src
@@ -184,6 +184,8 @@ def main(argv: list[str] | None = None, prog: str | None = None) -> int:
         return 0
 
     if args.cmd == "validate":
+        from mcl.schema import validate_output_contract
+
         out = Path(args.out)
         if not out.is_absolute():
             out = root / out

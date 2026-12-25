@@ -20,8 +20,9 @@ from mcl import SCHEMA_VERSION
 from mcl.builder import build_corpus
 from mcl.cli import main
 from mcl.eval_harness import run_eval_suite
+from mcl.loopback import LocalOnlyViolationError, assert_loopback_url
 from mcl.privacy import scan_repo_for_leaks
-from mcl.search import CorpusIndex, LocalOnlyViolationError, assert_loopback_url
+from mcl.search import CorpusIndex
 
 
 class TestMCL(unittest.TestCase):
@@ -189,6 +190,21 @@ class TestMCL(unittest.TestCase):
         ):
             with self.assertRaises(LocalOnlyViolationError, msg=f"Expected refusal for {bad}"):
                 assert_loopback_url(bad)
+
+    def test_search_loads_no_network_modules(self) -> None:
+        # Not listed: urllib.parse, which pathlib itself imports before Python 3.13
+        network = ["http.client", "socket", "ssl", "urllib.error", "urllib.request", "mcl.loopback"]
+        code = (
+            "import sys; from mcl.cli import main; "
+            "main(['--root', 'fixtures', 'search', 'Stripe Checkout', '--hybrid']); "
+            f"print([m for m in {network} if m in sys.modules], file=sys.stderr)"
+        )
+        proc = subprocess.run(
+            [sys.executable, "-c", code], cwd=str(REPO_ROOT), capture_output=True, text=True
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertIn("900001", proc.stdout)
+        self.assertEqual(proc.stderr.strip(), "[]")
 
     def test_search_show_cite_roundtrip(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
