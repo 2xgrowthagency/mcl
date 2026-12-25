@@ -67,10 +67,10 @@ Set `MCL_ROOT` to avoid passing `--root` on every command.
 ./bin/mcl --root fixtures build --update
 ```
 
-`--update` redoes only the meetings that were added, changed or removed, and ends with the same files and the same searchable content as a full build. Only the internal layout and size of `index.sqlite` can differ. It prints what it did, such as `update: 1 added, 0 changed, 0 removed`.
+`--update` redoes only the meetings that were added, changed or removed, and ends with the same files and the same searchable content as a full build. Only the internal layout of `index.sqlite` and its size, which `manifest.json` records, can differ. Without `--json`, it prints what it did, such as `update: 1 added, 0 changed, 0 removed`.
 
 - The first `--update` is a full build that also saves what later updates need, inside `index.sqlite`. A plain `mcl build` saves nothing, so use `--update` every time.
-- It falls back to a full build, and says so, when the settings, the MCL version or the Python version changed, or when the detected internal domain did. With `--embed ollama` it always does a full build.
+- It falls back to a full build when the settings, the MCL version or the Python version changed, or when the detected internal domain did. With `--embed ollama` it always does a full build.
 - The old index keeps answering searches until the new one is complete. If a run stops halfway, run `--update` again.
 - Do not run two builds of the same archive at once.
 

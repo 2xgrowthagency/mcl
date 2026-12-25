@@ -79,6 +79,14 @@ def _read_raw(meeting_dir: Path, started_ns: int) -> dict[str, Any]:
     return {"signature": signature, "raw": raw, "recorder": recorder, "external_domains": sorted(external)}
 
 
+def _still_same(raw: dict[str, Any], meeting_dir: Path) -> dict[str, Any]:
+    """`raw`, or a version no later run accepts when the files changed since it was read.
+
+    Without this, undoing an edit made between hashing and parsing would leave its output in the index.
+    """
+    return raw if _raw_hash(meeting_dir) == raw["raw"] else {**raw, "signature": None, "raw": ""}
+
+
 def _record(raw: dict[str, Any], m: ParsedMeeting, card: bytes, chunks: bytes, aliases: dict[str, str]) -> dict[str, Any]:
     slug = next((s for s in map(domain_to_slug, m.external_domains) if s), "")
     return {
@@ -116,7 +124,7 @@ def _load_state(db_path: Path, key: str) -> dict[str, dict[str, Any]] | None:
 def _save_state(conn: sqlite3.Connection, key: str, records: dict[str, Any]) -> None:
     conn.executemany(
         "INSERT OR REPLACE INTO update_state(name, value) VALUES (?, ?)",
-        [("key", key), ("meetings", json.dumps(records, ensure_ascii=False, separators=(",", ":")))],
+        [("key", key), ("meetings", json.dumps(records, separators=(",", ":")))],
     )
 
 
@@ -134,13 +142,15 @@ def _full_build(source_dir: Path, out_dir: Path, internal_domains: set[str], cli
            for d in builder.discover_meeting_dirs(source_dir)}
 
     def add_state(conn: sqlite3.Connection, meetings: list[ParsedMeeting]) -> None:
+        if builder.load_aliases(out_dir, client_aliases) != aliases:
+            return  # clients.json changed during the build, so the key does not describe it
         records = {}
         for m in meetings:
-            rel = m.source_rel[len(source_dir.name) + 1 :]
+            rel = m.source_rel[len(source_dir.name) + 1 :] or "."
             if rel not in raw:
                 return  # appeared after the scan: leave no state, so the next update is a full build
             card = builder.render_card_markdown(m).encode("utf-8")
-            records[rel] = _record(raw[rel], m, card, builder.render_chunks_jsonl(m).encode("utf-8"), aliases)
+            records[rel] = _record(_still_same(raw[rel], source_dir / rel), m, card, builder.render_chunks_jsonl(m).encode("utf-8"), aliases)
         conn.execute("CREATE TABLE update_state (name TEXT PRIMARY KEY, value TEXT NOT NULL)")
         conn.execute("CREATE TABLE update_terms (mid TEXT PRIMARY KEY, terms TEXT NOT NULL)")
         _save_state(conn, key, records)
@@ -307,12 +317,15 @@ def update_corpus(
             card_md = builder.render_card_markdown(m)
             card, chunks = card_md.encode("utf-8"), builder.render_chunks_jsonl(m).encode("utf-8")
             raw = {k: records[rel][k] for k in ("signature", "raw", "recorder", "external_domains")}
-            records[rel] = _record(raw, m, card, chunks, aliases)
+            records[rel] = _record(_still_same(raw, dirs[rel]), m, card, chunks, aliases)
             parsed[m.mid] = (m, builder.meeting_row(m, card_md))
             files[m.card_rel], files[m.chunks_rel] = card, chunks
         ordered = _ordered(records)
         if len({r["mid"] for r in ordered}) != len(ordered):
             return full("two folders hold the same meeting id")
+        if len({r["card_rel"].lower() for r in ordered}) != len(ordered):
+            # They share one file where the filesystem ignores case, so neither can be checked alone
+            return full("two meeting ids differ only by letter case")
         total_chunks = sum(r["chunk_count"] for r in ordered)
         meetings = [SimpleNamespace(**r) for r in ordered]
         index_md = builder.render_index_markdown(meetings, total_chunks)
@@ -338,9 +351,10 @@ def update_corpus(
     manifest = builder.compose_manifest(meetings, internal, index_md, digest.hexdigest()[:16], total_chunks,
                                         raw_turns, embed_backend)
     new_db = None
+    temp_db = builder.clear_temp_db(out_dir)
     if parsed or removed:
         # Finished before any other file is touched, so a full disk or a lost folder changes nothing
-        new_db = builder.clear_temp_db(out_dir)
+        new_db = temp_db
         shutil.copyfile(db_path, new_db)
         conn = sqlite3.connect(str(new_db), isolation_level=None)
         conn.execute("PRAGMA journal_mode = OFF")

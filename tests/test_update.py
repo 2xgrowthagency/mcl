@@ -17,6 +17,7 @@ from unittest import mock
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
+from mcl import update
 from mcl.builder import build_corpus
 from mcl.cli import main
 from mcl.schema import validate_output_contract
@@ -193,6 +194,47 @@ class TestUpdate(unittest.TestCase):
                 self.assert_same_as_full_build()
             n += 1
         self.assertGreater(n, 12)  # five changed meetings, the database, the index page and the manifest
+
+    def test_an_edit_made_during_a_run_and_then_undone_leaves_no_trace(self) -> None:
+        # Found in review: the undone file matched the hash taken before the edit
+        path = self.year / "900003" / "meeting.json"
+        real_parse, edited = update.parse_meeting, []
+
+        def edit_first(*args, **kwargs):
+            if not edited:
+                edited.append(True)
+                self.edit("900003", title="Temporary title")
+            return real_parse(*args, **kwargs)
+
+        for target, prepare in (
+            ("mcl.builder.parse_meeting", lambda: None),
+            ("mcl.update.parse_meeting", lambda: self.edit("900003", duration="99")),
+        ):
+            with self.subTest(target=target):
+                prepare()
+                before = path.read_bytes()
+                edited.clear()
+                with mock.patch(target, edit_first):
+                    update_corpus(self.corpus, self.out)
+                self.assertIn("Temporary title", (self.out / "INDEX.md").read_text(encoding="utf-8"))
+                path.write_bytes(before)
+                update_corpus(self.corpus, self.out)
+                self.assert_same_as_full_build()
+
+    def test_ids_that_differ_only_by_case_stay_equal_to_a_full_build(self) -> None:
+        for folder, mid in (("900003", "abc"), ("900004", "ABC")):
+            self.edit(folder, recording_id=mid, recording_start_time="2026-02-15T10:00:00Z")
+        for _ in range(3):
+            update_corpus(self.corpus, self.out)
+            # File comparison only: the shared file cannot satisfy the output contract on such a disk
+            build_corpus(self.corpus, self.root / "fresh")
+            self.assertEqual(_files(self.out), _files(self.root / "fresh"))
+
+    def test_leftover_temp_database_is_removed_when_nothing_changed(self) -> None:
+        update_corpus(self.corpus, self.out)
+        (self.out / "index.sqlite.tmp").write_bytes(b"stopped copy")
+        update_corpus(self.corpus, self.out)
+        self.assert_same_as_full_build()
 
     def test_leftover_temp_journal_is_not_replayed_into_the_new_database(self) -> None:
         update_corpus(self.corpus, self.out)
