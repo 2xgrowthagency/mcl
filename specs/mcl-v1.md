@@ -34,7 +34,7 @@ MCL (Meeting Corpus Lookup) is the companion CLI and format for a `meeting-corpu
 ### Mandatory Invariants
 
 1. **Immutability of `corpus/`**: `mcl build` only reads from `corpus/`. Raw files are never created, modified, moved, or deleted.
-2. **Byte-for-byte determinism**: Running `mcl build` repeatedly on the same `corpus/` with the same flags MUST produce byte-for-byte identical `INDEX.md`, `cards/**/*.md`, `chunks/**/*.jsonl`, `index.sqlite`, and `manifest.json`. Stale generated files in `cards/` and `chunks/` from removed meetings MUST be cleaned on rebuild while preserving non-generated files (e.g. `agent/README.md`, `agent/clients.json`).
+2. **Byte-for-byte determinism**: Running `mcl build` repeatedly on the same `corpus/` with the same flags MUST produce byte-for-byte identical `INDEX.md`, `cards/**/*.md`, `chunks/**/*.jsonl`, `index.sqlite`, and `manifest.json`. Stale generated files in `cards/` and `chunks/` from removed meetings MUST be cleaned on rebuild while preserving non-generated files (e.g. `agent/README.md`, `agent/clients.json`). `mcl build --update` MUST end with the same `INDEX.md`, cards, chunks and `build_hash`, and with the same rows, row ids and full-text entries in every table a full build writes; the file layout of `index.sqlite`, and so `sqlite_bytes`, may differ.
 3. **Strictly local execution**: No raw or derived meeting content may be sent to any hosted API or remote endpoint. Core build and search (`--embed none` and `--embed tfidf`) make zero network calls. Optional local Ollama embeddings (`--embed ollama`) MUST enforce `http`/`https` loopback URLs (`127.0.0.1`, `localhost`, `::1`), disable HTTP proxies, resolve `localhost` once and connect directly to the validated loopback IP literal (preventing DNS-rebinding TOCTOU while setting the `Host` header), refuse any other DNS hostname or non-loopback IP, and apply the same validate-and-pin rule to every HTTP redirect hop.
 4. **Stable citation IDs**: Every transcript chunk receives a deterministic ID `<meeting_id>#c<NNN>` (zero-padded to at least 3 digits, 1-indexed) derived strictly from speaker-turn merging rules over `transcript.json`.
 
@@ -160,6 +160,10 @@ Required tables:
 - `term_idf(term, idf)` and `doc_term_weights(term, mid, weight)` — local zero-dependency TF-IDF + subword sparse vector tables (populated when `--embed tfidf`).
 - `dense_vectors(mid, vec_json)` — optional loopback Ollama dense vectors (populated when `--embed ollama`).
 
+Optional tables, written only by `mcl build --update` and private to it (readers MUST ignore them):
+- `update_state(name, value)` — the settings the index was built with, and per meeting the size, times and hash of its raw files and the hashes of its generated files.
+- `update_terms(mid, terms)` — per-meeting term counts, from which `term_idf` and `doc_term_weights` are recomputed (`--embed tfidf` only).
+
 Required secondary indexes:
 - `idx_meetings_date`, `idx_meetings_client`, `idx_chunks_mid_seq`, `idx_chunks_speaker`, `idx_dtw_term`.
 
@@ -220,7 +224,7 @@ Strictly deterministic JSON object (no volatile wall-clock timestamps or runtime
 - Root resolution order: `--root`, `MCL_ROOT`, or cwd/ancestors containing `agent/index.sqlite` or `corpus/`.
 
 ### Commands
-- `mcl build [--source corpus] [--out agent] [--internal-domain DOM] [--embed none|tfidf|ollama]`
+- `mcl build [--source corpus] [--out agent] [--internal-domain DOM] [--embed none|tfidf|ollama] [--update]`
 - `mcl validate [--out agent] [--json]`
 - `mcl index [--client SLUG] [--since YYYY-MM-DD] [--until YYYY-MM-DD] [--external] [--limit N] [--json]`
 - `mcl search <query> [--client SLUG] [--speaker NAME] [--attendee NAME] [--since YYYY-MM-DD] [--until YYYY-MM-DD] [--kind all|card|chunk] [--hybrid] [--sort relevance|date] [--limit N] [--json]`

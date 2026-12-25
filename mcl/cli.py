@@ -67,6 +67,11 @@ def build_parser(prog: str = "mcl") -> argparse.ArgumentParser:
     )
     pb.add_argument("--embed-model", default="nomic-embed-text", help="Local Ollama model name")
     pb.add_argument("--embed-url", default="http://127.0.0.1:11434", help="Loopback-only Ollama URL")
+    pb.add_argument(
+        "--update",
+        action="store_true",
+        help="Redo only new, changed and removed meetings; the first run is a full build",
+    )
     pb.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON manifest")
 
     # validate
@@ -163,16 +168,23 @@ def main(argv: list[str] | None = None, prog: str | None = None) -> int:
         out = Path(args.out)
         if not out.is_absolute():
             out = root / out
+        options = {
+            "source_dir": src,
+            "out_dir": out,
+            "internal_domains": set(args.internal_domain or []),
+            "embed_backend": args.embed,
+            "embed_model": args.embed_model,
+            "embed_url": args.embed_url,
+        }
         t0 = time.perf_counter()
+        done = None
         try:
-            manifest = build_corpus(
-                source_dir=src,
-                out_dir=out,
-                internal_domains=set(args.internal_domain or []),
-                embed_backend=args.embed,
-                embed_model=args.embed_model,
-                embed_url=args.embed_url,
-            )
+            if args.update:
+                from mcl.update import update_corpus
+
+                manifest, done = update_corpus(**options)
+            else:
+                manifest = build_corpus(**options)
         except OverlappingRootsError:
             print("error: --source and --out must not overlap. Use separate directories.", file=sys.stderr)
             return 1
@@ -181,6 +193,8 @@ def main(argv: list[str] | None = None, prog: str | None = None) -> int:
             print(json.dumps(manifest, indent=2))
         else:
             print(format_stats(manifest, elapsed_s=elapsed_s))
+            if done:
+                print(f"update: {done}")
         return 0
 
     if args.cmd == "validate":
