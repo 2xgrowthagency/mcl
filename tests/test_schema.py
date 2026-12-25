@@ -20,13 +20,9 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
 from mcl.builder import build_corpus
+from mcl.loopback import LocalOnlyViolationError, assert_loopback_url, compute_ollama_embedding
 from mcl.schema import DEFAULT_SPEC_FILE, load_spec, validate_output_contract
-from mcl.search import (
-    CorpusIndex,
-    LocalOnlyViolationError,
-    assert_loopback_url,
-    compute_ollama_embedding,
-)
+from mcl.search import CorpusIndex
 
 
 def _tree_sha256(root: Path) -> dict[str, str]:
