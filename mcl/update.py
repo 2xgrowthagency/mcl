@@ -42,19 +42,22 @@ def _build_key(source_dir: Path, internal_domains: set[str], aliases: dict[str, 
     return h.hexdigest()
 
 
-def _signature(meeting_dir: Path, started_ns: int) -> list[Any] | None:
-    """Size and times of the raw files, or None when they are too fresh to rely on."""
-    signature: list[Any] = []
+def _stats(meeting_dir: Path) -> list[Any]:
+    """Size and times of each raw file, None for a missing one."""
+    stats: list[Any] = []
     for name in RAW_FILES:
         try:
             st = os.stat(f"{meeting_dir}/{name}")
         except FileNotFoundError:
-            signature.append(None)
+            stats.append(None)
             continue
-        if max(st.st_mtime_ns, st.st_ctime_ns) > started_ns - RACY_NS:
-            return None
-        signature.append([st.st_size, st.st_mtime_ns, st.st_ctime_ns])
-    return signature
+        stats.append([st.st_size, st.st_mtime_ns, st.st_ctime_ns])
+    return stats
+
+
+def _signature(stats: list[Any], started_ns: int) -> list[Any] | None:
+    """`stats`, or None when a file is too fresh for its times to be relied on."""
+    return None if any(s and max(s[1:]) > started_ns - RACY_NS for s in stats) else stats
 
 
 def _raw_hash(meeting_dir: Path) -> str:
@@ -71,20 +74,20 @@ def _sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def _read_raw(meeting_dir: Path, started_ns: int) -> dict[str, Any]:
+def _read_raw(meeting_dir: Path, stats: list[Any], started_ns: int) -> dict[str, Any]:
     """The raw half of a record. Taken before parsing, so a later edit always shows as a change."""
-    signature = _signature(meeting_dir, started_ns)
     raw = _raw_hash(meeting_dir)
     recorder, external = builder.meeting_domains(meeting_dir)
-    return {"signature": signature, "raw": raw, "recorder": recorder, "external_domains": sorted(external)}
+    return {"signature": _signature(stats, started_ns), "raw": raw, "recorder": recorder, "external_domains": sorted(external)}
 
 
-def _still_same(raw: dict[str, Any], meeting_dir: Path) -> dict[str, Any]:
-    """`raw`, or a version no later run accepts when the files changed since it was read.
+def _untouched(meeting_dir: Path, stats: list[Any], raw: str) -> bool:
+    """Whether parsing saw the files that `stats` and `raw` describe.
 
-    Without this, undoing an edit made between hashing and parsing would leave its output in the index.
+    An edit undone later, or even before this check, would otherwise leave its output in the index:
+    the times show the second case, the hash covers filesystems with coarse times.
     """
-    return raw if _raw_hash(meeting_dir) == raw["raw"] else {**raw, "signature": None, "raw": ""}
+    return _stats(meeting_dir) == stats and _raw_hash(meeting_dir) == raw
 
 
 def _record(raw: dict[str, Any], m: ParsedMeeting, card: bytes, chunks: bytes, aliases: dict[str, str]) -> dict[str, Any]:
@@ -138,19 +141,23 @@ def _save_terms(conn: sqlite3.Connection, rows: Iterable[tuple[Any, ...]]) -> No
 
 def _full_build(source_dir: Path, out_dir: Path, internal_domains: set[str], client_aliases: dict[str, str] | None,
                 embed_backend: str, aliases: dict[str, str], key: str, started_ns: int) -> dict[str, Any]:
-    raw = {d.relative_to(source_dir).as_posix(): _read_raw(d, started_ns)
-           for d in builder.discover_meeting_dirs(source_dir)}
+    dirs = {d.relative_to(source_dir).as_posix(): d for d in builder.discover_meeting_dirs(source_dir)}
+    stats = {rel: _stats(d) for rel, d in dirs.items()}
+    raw = {rel: _read_raw(d, stats[rel], started_ns) for rel, d in dirs.items()}
 
     def add_state(conn: sqlite3.Connection, meetings: list[ParsedMeeting]) -> None:
         if builder.load_aliases(out_dir, client_aliases) != aliases:
             return  # clients.json changed during the build, so the key does not describe it
+        # One changed meeting can relabel others, so any change leaves no state and the next update is a full build
+        if not all(_untouched(d, stats[rel], raw[rel]["raw"]) for rel, d in dirs.items()):
+            return
         records = {}
         for m in meetings:
             rel = m.source_rel[len(source_dir.name) + 1 :] or "."
             if rel not in raw:
                 return  # appeared after the scan: leave no state, so the next update is a full build
             card = builder.render_card_markdown(m).encode("utf-8")
-            records[rel] = _record(_still_same(raw[rel], source_dir / rel), m, card, builder.render_chunks_jsonl(m).encode("utf-8"), aliases)
+            records[rel] = _record(raw[rel], m, card, builder.render_chunks_jsonl(m).encode("utf-8"), aliases)
         conn.execute("CREATE TABLE update_state (name TEXT PRIMARY KEY, value TEXT NOT NULL)")
         conn.execute("CREATE TABLE update_terms (mid TEXT PRIMARY KEY, terms TEXT NOT NULL)")
         _save_state(conn, key, records)
@@ -282,14 +289,15 @@ def update_corpus(
 
     records: dict[str, dict[str, Any]] = {}
     dirty: set[str] = set()
+    stats = {rel: _stats(d) for rel, d in dirs.items()}
     for rel, d in dirs.items():
         known = old.get(rel)
-        if known and known["signature"] and known["signature"] == _signature(d, started_ns):
+        if known and known["signature"] and known["signature"] == _signature(stats[rel], started_ns):
             records[rel] = known
             continue
-        raw = _read_raw(d, started_ns)
+        raw = _read_raw(d, stats[rel], started_ns)
         if known and known["raw"] == raw["raw"]:
-            records[rel] = {**known, **raw}
+            records[rel] = {**known, "signature": raw["signature"]}
         else:
             records[rel] = raw
             dirty.add(rel)
@@ -317,7 +325,9 @@ def update_corpus(
             card_md = builder.render_card_markdown(m)
             card, chunks = card_md.encode("utf-8"), builder.render_chunks_jsonl(m).encode("utf-8")
             raw = {k: records[rel][k] for k in ("signature", "raw", "recorder", "external_domains")}
-            records[rel] = _record(_still_same(raw, dirs[rel]), m, card, chunks, aliases)
+            if not _untouched(dirs[rel], stats[rel], raw["raw"]):
+                raw.update(signature=None, raw="")  # matches nothing, so the next update redoes it
+            records[rel] = _record(raw, m, card, chunks, aliases)
             parsed[m.mid] = (m, builder.meeting_row(m, card_md))
             files[m.card_rel], files[m.chunks_rel] = card, chunks
         ordered = _ordered(records)

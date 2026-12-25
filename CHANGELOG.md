@@ -4,8 +4,5 @@ Major improvements to MCL, in plain language.
 
 ## Unreleased
 
-<<<<<<< HEAD
 - **Faster search, above all by date.** `mcl search` now picks the best matches first and looks up the meeting details and excerpt only for those, instead of for every match. With `--sort date` it starts at the newest meetings and stops once it has enough. This matters most for large archives and for archives on slow or network drives. A relevance search narrowed by client, speaker, attendee or date takes about as long as before. Results, order and scores are unchanged. Action needed: none.
-=======
 - **Update the index instead of rebuilding it.** `mcl build --update` redoes only the meetings that were added, changed or removed. Before, adding one meeting meant reading and indexing the whole archive again. The result matches a full build, and searches keep using the old index until the new one is complete. Action needed: replace `mcl build` with `mcl build --update` wherever you run it regularly. The first run still takes as long as a full build.
->>>>>>> f94886d (feat: update the index instead of rebuilding it)

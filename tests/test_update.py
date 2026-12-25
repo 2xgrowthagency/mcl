@@ -221,6 +221,48 @@ class TestUpdate(unittest.TestCase):
                 update_corpus(self.corpus, self.out)
                 self.assert_same_as_full_build()
 
+    def test_an_edit_undone_within_the_same_run_leaves_no_trace(self) -> None:
+        # Found in review: by the end of the run the content was the original again
+        path = self.year / "900003" / "meeting.json"
+        real_parse, edited = update.parse_meeting, []
+
+        def edit_and_undo(meeting_dir, *args, **kwargs):
+            if edited or meeting_dir.name != "900003":
+                return real_parse(meeting_dir, *args, **kwargs)
+            edited.append(True)
+            before = path.read_bytes()
+            self.edit("900003", title="Temporary title")
+            try:
+                return real_parse(meeting_dir, *args, **kwargs)
+            finally:
+                path.write_bytes(before)
+
+        for target in ("mcl.builder.parse_meeting", "mcl.update.parse_meeting"):
+            with self.subTest(target=target):
+                edited.clear()
+                self.edit("900003", duration=target)
+                with mock.patch(target, edit_and_undo):
+                    update_corpus(self.corpus, self.out)
+                self.assertIn("Temporary title", (self.out / "INDEX.md").read_text(encoding="utf-8"))
+                update_corpus(self.corpus, self.out)
+                self.assert_same_as_full_build()
+
+    def test_an_undone_edit_during_a_full_build_does_not_leave_other_meetings_relabeled(self) -> None:
+        # Found in review: the short-lived client was gone from the edited meeting but kept by another one
+        self.edit("900006", title="Bluefjord hand-over notes")
+        path = self.year / "900012" / "meeting.json"
+        before, real_build = path.read_bytes(), build_corpus
+
+        def edit_first(*args, **kwargs):
+            self.edit("900012", calendar_invitees=[{"name": "Ines Roy", "email_domain": "bluefjord.test", "is_external": True}])
+            return real_build(*args, **kwargs)
+
+        with mock.patch("mcl.builder.build_corpus", edit_first):
+            update_corpus(self.corpus, self.out)
+        path.write_bytes(before)
+        update_corpus(self.corpus, self.out)
+        self.assert_same_as_full_build()
+
     def test_ids_that_differ_only_by_case_stay_equal_to_a_full_build(self) -> None:
         for folder, mid in (("900003", "abc"), ("900004", "ABC")):
             self.edit(folder, recording_id=mid, recording_start_time="2026-02-15T10:00:00Z")
