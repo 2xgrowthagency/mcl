@@ -4,6 +4,7 @@ Major improvements to MCL, in plain language.
 
 ## Unreleased
 
+- **One place that says what belongs in the project.** The Vision in [`STRATEGY.md`](STRATEGY.md) is rewritten under the project's new name, Neocontext. It says what the tool is for, where it is today, where it is headed and what stays out, and it ends with a test for accepting or resisting a change. It replaces the separate design principles, adoption path and non-goals. The command is still `mcl`, and nothing in the tool changed. Action needed: none to keep using `mcl`. If you propose a change, check it against that test first.
 - **Look up meetings from another computer without copying the index.** Optional `serve` and `lookup` commands exchange bounded matches, one card section or exact citations directly between paired computers of the same owner. The archive computer must be awake and reachable. Pairing grants access across clients. No action needed for local use; networking stays off. [Private setup and recovery](docs/private-lookup.md).
 
 - **Faster search, above all by date.** `mcl search` now picks the best matches first and looks up the meeting details and excerpt only for those, instead of for every match. With `--sort date` it starts at the newest meetings and stops once it has enough. This matters most for large archives and for archives on slow or network drives. A relevance search narrowed by client, speaker, attendee or date takes about as long as before. Results, order and scores are unchanged. Action needed: none.
