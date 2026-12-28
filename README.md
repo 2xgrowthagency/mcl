@@ -146,3 +146,4 @@ The private lookup tests also require an `openssl` command supporting `req -adde
 ```bash
 python3 -m unittest discover -s tests -v
 ```
+On pull requests to `agent-format`, the **Neocontext tests** check runs the full suite, or just the private-data scan when changes are limited to `README.md`, `CHANGELOG.md`, `STRATEGY.md`, `SPEC.md` and `docs/`.

@@ -1,0 +1,48 @@
+name: Tests
+
+on:
+  pull_request:
+    branches:
+      - agent-format
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Neocontext tests
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the pull request
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The merge commit and both parents, enough to compare it with its base.
+          fetch-depth: 2
+
+      - name: See whether only documents changed
+        id: changes
+        run: |
+          # Every doubt runs all tests: no merge commit, a failed comparison or an empty list.
+          # Cards under fixtures/ are Markdown too, but tests read them, so documents are listed by name.
+          documents_only=false
+          list="$RUNNER_TEMP/changed-files"
+          if git rev-parse --quiet --verify 'HEAD^2' > /dev/null &&
+            git diff --no-ext-diff --no-renames --name-only -z 'HEAD^1' HEAD > "$list"; then
+            while IFS= read -r -d '' file; do
+              case $file in
+                README.md | CHANGELOG.md | STRATEGY.md | SPEC.md | docs/*) documents_only=true ;;
+                *) documents_only=false; break ;;
+              esac
+            done < "$list"
+          fi
+          echo "documents_only=$documents_only" | tee -a "$GITHUB_OUTPUT"
+
+      - name: Scan for private data
+        if: steps.changes.outputs.documents_only == 'true'
+        run: python3 -m unittest tests.test_mcl.TestMCL.test_privacy_scanner_passes_on_synthetic_repo
+
+      - name: Run all tests
+        if: steps.changes.outputs.documents_only != 'true'
+        run: python3 -m unittest discover -s tests
