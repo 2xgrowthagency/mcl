@@ -204,7 +204,7 @@ def main(argv: list[str] | None = None, prog: str | None = None) -> int:
             else:
                 manifest = build_corpus(**options)
         except OverlappingRootsError:
-            print("error: --source and --out must not overlap. Use separate directories.", file=sys.stderr)
+            print("error: --source and --out must overlap.", file=sys.stderr)
             return 1
         elapsed_s = time.perf_counter() - t0
         if args.as_json:
