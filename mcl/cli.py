@@ -134,6 +134,19 @@ def build_parser(prog: str = "mcl") -> argparse.ArgumentParser:
     pst = sub.add_parser("stats", help="Show corpus build and index statistics")
     pst.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON")
 
+    for name, description in (
+        ("serve", "Serve a fixed local index to paired computers (requires --root)"),
+        ("lookup", "Send bounded JSON lines on stdin to a named paired host"),
+    ):
+        private = sub.add_parser(name, help=description, allow_abbrev=False)
+        private.add_argument("--identity", required=True, type=Path, help="Private identity directory")
+        private.add_argument("--port", type=int, default=8743)
+        if name == "serve":
+            private.add_argument("--bind", required=True, help="Local private IPv4 address")
+        else:
+            private.add_argument("--host", required=True, help="Paired host private IPv4 address")
+            private.add_argument("--peer", required=True, help="Trusted host certificate name")
+
     return p
 
 
@@ -145,8 +158,8 @@ def main(argv: list[str] | None = None, prog: str | None = None) -> int:
         print(
             f"MCL (Meeting Corpus Lookup) — {SCHEMA_VERSION}\n"
             f"usage: {resolved_prog} [--root DIR] <command> [args]\n"
-            "commands[7]:\n"
-            "  build, validate, index, search, show, cite, stats\n"
+            "commands[9]:\n"
+            "  build, validate, index, search, show, cite, stats, serve, lookup\n"
             "examples:\n"
             f"  {resolved_prog} build --source corpus --out agent\n"
             f"  {resolved_prog} validate --out agent\n"
@@ -156,6 +169,11 @@ def main(argv: list[str] | None = None, prog: str | None = None) -> int:
             f"  {resolved_prog} cite 900001#c007 --context 2"
         )
         return 0
+
+    if args.cmd in ("serve", "lookup"):
+        from mcl.private import run
+
+        return run(args)
 
     root = _resolve_root(args.root)
 
