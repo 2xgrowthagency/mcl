@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import json
 import shutil
+import socket
 import sqlite3
 import subprocess
 import sys
 import tempfile
 import threading
 import unittest
+from contextlib import ExitStack
 from pathlib import Path
 
 from mcl.lookup import REPLY_BYTES, REQUEST_BYTES, answer, encode
@@ -73,6 +75,16 @@ class LookupTests(unittest.TestCase):
         reply = json.loads(answer(DB, encode({**CITE, "citation": "900001@05:15", "context": 0})))
         self.assertEqual(len(reply["turns"]), 1)
         self.assertEqual(reply["turns"][0]["ts"], "05:15")
+
+    def test_truncated_topics_keep_only_complete_lines(self):
+        with CorpusIndex(DB) as index:
+            for mid in ("900002", "900005", "900007", "900011"):
+                card = index.get_meeting(mid)["card_md"]
+                topics = card.split("\n## Topics\n")[1].strip()
+                reply = json.loads(answer(DB, encode({**SHOW, "mid": mid, "section": "topics"})))
+                self.assertTrue(reply["truncated"])
+                self.assertTrue(reply["text"])
+                self.assertTrue(topics.startswith(reply["text"] + "\n"), mid)
 
     def test_reject_invalid_or_excessive_requests(self):
         for bad in [
@@ -182,6 +194,70 @@ class SessionTests(unittest.TestCase):
                 self.assertEqual(self.ask(sock, SHOW)["section"], "decisions")
         with self.client() as sock:
             self.assertEqual(self.ask(sock, CITE), {"error": "rate_limited"})
+
+    def test_concurrent_agents_share_neither_limits_nor_revocation(self):
+        other = identity(self.root, "second")
+        trust(other, self.host)
+        trust(self.host, other)
+        with ExitStack() as sessions:
+            readers = [sessions.enter_context(self.client(peer)) for peer in (self.peer, other) * 4]
+            for number, sock in enumerate(readers):
+                send(sock, encode({**SHOW, "mid": str(900001 + number)}))
+            for number, sock in enumerate(readers):
+                reply = json.loads(receive(sock, REPLY_BYTES))
+                self.assertEqual(reply["mid"], str(900001 + number))
+                self.assertEqual(reply["build_hash"], BUILD)
+            host, port = self.server.server_address
+            ninth = subprocess.run([sys.executable, "-m", "mcl", "lookup", "--identity", other,
+                                    "--host", host, "--port", str(port), "--peer", "archive"],
+                                   input=encode(SEARCH), capture_output=True, timeout=10)
+            self.assertNotEqual(ninth.returncode, 0)
+            self.assertEqual(ninth.stdout, b"")
+            self.assertEqual(json.loads(ninth.stderr), {"error": "unavailable"})
+            for _ in range(RATE - 4):
+                self.assertEqual(self.ask(readers[0], SHOW)["section"], "decisions")
+            self.assertEqual(self.ask(readers[2], SEARCH), {"error": "rate_limited"})
+            self.assertEqual(self.ask(readers[1], SHOW)["section"], "decisions")
+            self.pin.unlink()
+            with self.assertRaises((EOFError, OSError)):
+                self.ask(readers[4], SEARCH)
+            self.assertEqual(self.ask(readers[3], CITE)["citation"], CITE["citation"])
+
+    def test_restart_after_host_closes_session(self):
+        host, port = self.server.server_address
+        with self.client() as sock:
+            self.assertEqual(self.ask(sock, SHOW)["section"], "decisions")
+            self.pin.unlink()
+            with self.assertRaises((EOFError, OSError)):
+                self.ask(sock, CITE)
+        self.server.shutdown()
+        self.server.server_close()
+        trust(self.host, self.peer)
+        with Host(host, port, self.host, self.root) as restarted:
+            self.assertEqual(restarted.server_address, (host, port))
+            # A reset rather than a FIN can mask the missing restart option on macOS.
+            self.assertTrue(restarted.socket.getsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR))
+
+    def test_local_setup_errors_identify_the_failed_check_without_paths(self):
+        host, port = self.server.server_address
+        serve = ["--root", self.root, "serve", "--bind", host, "--identity", self.host, "--port", str(port)]
+        lookup = ["lookup", "--host", host, "--identity", self.peer, "--peer", "archive"]
+
+        def check(args, hint):
+            result = subprocess.run([sys.executable, "-m", "mcl", *args], capture_output=True, timeout=5)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(result.stdout, b"")
+            self.assertIn(hint, result.stderr.decode())
+            self.assertNotIn(str(self.root), result.stderr.decode())
+
+        check(serve, "port")
+        check(["--root", self.root, *lookup], "--root")
+        check([*lookup, "--host", "0.0.0.0"], "private IPv4")
+        check([*lookup, "--peer", "missing"], "trusted")
+        self.peer.chmod(0o755)
+        check(lookup, "permissions")
+        self.db.unlink()
+        check(serve, "index")
 
     def test_cli_uses_only_named_peer_and_no_local_fallback(self):
         host, port = self.server.server_address

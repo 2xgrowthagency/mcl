@@ -14,10 +14,7 @@ import time
 from collections import deque
 from pathlib import Path
 
-from mcl.lookup import (
-    HASH, HIT, REPLY_BYTES, REQUEST_BYTES, SECTION_CHARS, TURN,
-    answer, decode, encode, request, require,
-)
+from mcl.lookup import HASH, REPLY_BYTES, REQUEST_BYTES, answer, decode, encode, request, require
 
 NETWORKS = tuple(map(ipaddress.IPv4Network, ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.1/32")))
 PEER = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}")
@@ -26,15 +23,23 @@ IDLE_SECONDS = 30
 RATE = 120
 
 
+class SetupError(ValueError):
+    """A fixed, local diagnostic; never include arguments or exception details."""
+
+
 def address(value: str) -> str:
-    ip = ipaddress.IPv4Address(value)
-    require(any(ip in net for net in NETWORKS))
+    try:
+        ip = ipaddress.IPv4Address(value)
+        require(any(ip in net for net in NETWORKS))
+    except ValueError:
+        raise SetupError("use a private IPv4 address or 127.0.0.1") from None
     return str(ip)
 
 
 def _private(path: Path) -> None:
     stat = path.stat()
-    require(not path.is_symlink() and stat.st_uid == os.getuid() and not stat.st_mode & 0o077)
+    if path.is_symlink() or stat.st_uid != os.getuid() or stat.st_mode & 0o077:
+        raise PermissionError
 
 
 def _pins(identity: Path, peer: str | None) -> set[bytes]:
@@ -64,11 +69,21 @@ def _context(identity: Path, peer: str | None) -> ssl.SSLContext:
         # The name selects one exact certificate, not a DNS name or system trust root.
         context.check_hostname = False
     context.verify_mode = ssl.CERT_REQUIRED
-    for cert in _pins(identity, peer):
-        context.load_verify_locations(cadata=cert)
+    try:
+        for cert in _pins(identity, peer):
+            context.load_verify_locations(cadata=cert)
+    except PermissionError:
+        raise SetupError("check identity and trusted directory ownership and permissions (700)") from None
+    except (ValueError, OSError):
+        raise SetupError("check the identity, peer name and trusted certificates") from None
     key = identity / "key.pem"
-    _private(key)
-    context.load_cert_chain(identity / "cert.pem", key, password=b"")
+    try:
+        _private(key)
+        context.load_cert_chain(identity / "cert.pem", key, password=b"")
+    except PermissionError:
+        raise SetupError("check key.pem ownership and permissions (600)") from None
+    except (ValueError, OSError):
+        raise SetupError("check cert.pem and its matching key.pem") from None
     return context
 
 
@@ -129,16 +144,24 @@ class _Handler(socketserver.BaseRequestHandler):
 
 class Host(socketserver.ThreadingTCPServer):
     daemon_threads = True
+    allow_reuse_address = True
 
     def __init__(self, bind: str, port: int, identity: Path, root: Path):
         self.identity = identity
-        self.database = root.resolve(strict=True) / "agent" / "index.sqlite"
-        require(self.database.is_file() and self.database.resolve() == self.database)
+        bind = address(bind)
+        try:
+            self.database = root.resolve(strict=True) / "agent" / "index.sqlite"
+            require(self.database.is_file() and self.database.resolve() == self.database)
+        except (OSError, ValueError, RuntimeError):
+            raise SetupError("check --root for a local agent/index.sqlite without symlinks") from None
         _context(identity, None)
         self.slots = threading.BoundedSemaphore(8)
         self.lock = threading.Lock()
         self.recent: dict[bytes, deque] = {}
-        super().__init__((address(bind), port), _Handler)
+        try:
+            super().__init__((bind, port), _Handler)
+        except OSError:
+            raise SetupError("cannot bind; check the local interface and choose a free port") from None
 
     def admit(self, cert: bytes) -> bool:
         with self.lock:
@@ -187,37 +210,6 @@ def connect(identity: Path, peer: str, host: str, port: int) -> ssl.SSLSocket:
         raise
 
 
-def _validate_reply(data: dict, reply: dict) -> None:
-    require(isinstance(reply, dict))
-    if "build_hash" in reply:
-        require(bool(HASH.fullmatch(reply["build_hash"])))
-    if "error" in reply:
-        require(reply.keys() <= {"error", "build_hash"})
-        require(reply["error"] in ("invalid_request", "rate_limited", "not_found", "build_changed",
-                                   "unsupported_backend", "result_too_large", "unavailable"))
-        return
-    require("build_hash" in reply and reply["build_hash"] == data.get("build_hash", reply["build_hash"]))
-    fields = reply.keys() - {"build_hash"}
-    if data["op"] == "search":
-        require(fields == {"mode", "hits"} and len(reply["hits"]) <= data["limit"])
-        require(isinstance(reply["mode"], str) and isinstance(reply["hits"], list))
-        for hit in reply["hits"]:
-            require(hit.keys() == set(HIT) and type(hit["score"]) in (float, int))
-            require(all(isinstance(hit[k], str) for k in HIT if k != "score"))
-    elif data["op"] == "show":
-        require(fields == {"mid", "section", "text", "truncated"})
-        require(reply["mid"] == data["mid"] and reply["section"] == data["section"])
-        require(type(reply["truncated"]) is bool and isinstance(reply["text"], str))
-        require(len(reply["text"]) <= SECTION_CHARS)
-    else:
-        require(fields == {"citation", "turns"} and len(reply["turns"]) <= 2 * data["context"] + 1)
-        require(isinstance(reply["citation"], str) and isinstance(reply["turns"], list))
-        for turn in reply["turns"]:
-            require(turn.keys() == set(TURN) and type(turn["is_target"]) is bool)
-            require(all(isinstance(turn[k], str) for k in TURN if k != "is_target"))
-        require([t["cid"] for t in reply["turns"] if t["is_target"]] == [reply["citation"]])
-
-
 def _client(args) -> int:
     with connect(args.identity, args.peer, args.host, args.port) as sock:
         while line := sys.stdin.buffer.readline(REQUEST_BYTES + 2):
@@ -232,7 +224,9 @@ def _client(args) -> int:
             payload = receive(sock, REPLY_BYTES)
             _check(sock, args.identity, args.peer)
             reply = decode(payload)
-            _validate_reply(data, reply)
+            if "error" not in reply:
+                current = reply["build_hash"]
+                require(bool(HASH.fullmatch(current)) and current == data.get("build_hash", current))
             sys.stdout.buffer.write(encode(reply) + b"\n")
             sys.stdout.buffer.flush()
             if "error" in reply:
@@ -242,17 +236,23 @@ def _client(args) -> int:
 
 def run(args) -> int:
     try:
-        require(1 <= args.port <= 65535)
+        if not 1 <= args.port <= 65535:
+            raise SetupError("choose a port from 1 to 65535")
+        if not ssl.HAS_TLSv1_3:
+            raise SetupError("use Python with TLS 1.3 support")
         if args.cmd == "serve":
             if not args.root:
-                print("error: serve requires --root", file=sys.stderr)
-                return 1
+                raise SetupError("serve requires --root")
             with Host(args.bind, args.port, args.identity, Path(args.root)) as server:
                 print("Private lookup ready", file=sys.stderr, flush=True)
                 server.serve_forever()
         else:
-            require(args.root is None)
+            if args.root is not None:
+                raise SetupError("lookup does not accept --root")
             return _client(args)
+    except SetupError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
     except KeyboardInterrupt:
         return 130
     except (OSError, EOFError, ValueError, TypeError, KeyError, AttributeError, RuntimeError):

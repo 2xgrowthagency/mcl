@@ -54,12 +54,14 @@ Expect ranked matches and the same `build_hash` as host stats. For a warm sessio
 {"op":"cite","citation":"900001#c013","context":0,"build_hash":"HASH"}
 ```
 
+When `truncated` is true, the section stops at the last complete line that fits. Search for the missing topic or use `cite` with a known citation ID to finish checking the evidence.
+
 Check the decision and compare speaker, time and words against `./bin/mcl --root fixtures cite '900001#c013' --context 0` on the host. Stop with Ctrl-C. Only after separate authorization use an actual archive root and production identities. Do not run a background service by default. `--port` can select the same nondefault port on both ends. See the [request fields and limits](../specs/mcl-v1.md#optional-private-lookup).
 
 ## Revocation and recovery
 
 - **Remove access:** remove the peer's `.pem` from `trusted` on each side. The next command on an existing connection also loses access. Verify refusal on the old and a new connection. Stop the host to disable all access immediately. Revocation cannot recall data already sent.
 - **Lost key, expiry or new computer:** revoke first, then generate a new identity and repeat the independent fingerprint check. Do not bypass verification, restore an old key or share an identity.
-- **`unavailable` or a closed connection:** stop using partial results. Check that the host is awake and serving, both addresses and ports match, clocks and certificates are current, permissions and pins are correct, and the private network permits direct traffic. Check the local index with a local search. Reconnect after fixing the cause or after 30 seconds of inactivity. Do not fall back to a local archive, outside service or sync.
+- **`unavailable` or a closed connection:** stop using partial results. The host accepts at most eight simultaneous connections. Close unused sessions. Check that the host is awake and serving, both addresses and ports match, clocks and certificates are current, permissions and pins are correct, and the private network permits direct traffic. Check the local index with a local search. Reconnect after fixing the cause or after 30 seconds of inactivity. Do not fall back to a local archive, outside service or sync.
 - **`build_changed`:** discard the old selection and run a new search. Updates publish complete files by replacement; never edit a served SQLite file in place. If a build stopped, rerun the normal local build on the host. The index may lag incoming exports.
 - **Other errors:** correct invalid fields, reduce hits or context for an oversized response, or wait a minute if rate-limited. `not_found` means the ID did not resolve. Hybrid requires TF-IDF; explicitly request BM25 otherwise. Never automate retries that bypass a limit. Stop on a privacy or evidence mismatch and investigate before reconnecting.

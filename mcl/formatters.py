@@ -88,6 +88,19 @@ SECTION_HEADINGS = {
 }
 
 
+def card_section(card_md: str, heading: str) -> str:
+    lines = []
+    for line in card_md.splitlines():
+        if line.startswith("## "):
+            if lines:
+                break
+            if line.strip() == heading:
+                lines.append(line)
+        elif lines:
+            lines.append(line)
+    return "\n".join(lines)
+
+
 def format_show(
     meeting: dict[str, Any],
     section: str = "all",
@@ -98,22 +111,8 @@ def format_show(
     if section != "all":
         target_h = SECTION_HEADINGS.get(section.lower())
         if target_h:
-            body_lines = card_md.splitlines()
-            out = [
-                f"meeting: {meeting['mid']} | {meeting['date']} | {meeting['client']} | {meeting['title']}",
-                "",
-            ]
-            capturing = False
-            for line in body_lines:
-                if line.startswith("## "):
-                    if capturing:
-                        break
-                    if line.strip() == target_h:
-                        capturing = True
-                        out.append(line)
-                elif capturing:
-                    out.append(line)
-            card_md = "\n".join(out).strip()
+            header = f"meeting: {meeting['mid']} | {meeting['date']} | {meeting['client']} | {meeting['title']}"
+            card_md = f"{header}\n\n{card_section(card_md, target_h)}".strip()
 
     max_chars = 2400
     if not full and len(card_md) > max_chars:

@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from mcl import SCHEMA_VERSION
-from mcl.formatters import SECTION_HEADINGS
+from mcl.formatters import SECTION_HEADINGS, card_section
 from mcl.search import CorpusIndex
 
 REQUEST_BYTES = 4096
@@ -98,9 +98,12 @@ def _lookup(index: CorpusIndex, data: dict, backend: str) -> dict:
         heading = SECTION_HEADINGS[data["section"]]
         card = meeting["card_md"].partition("\n---\n\n# ")[2]
         require(bool(card))
-        body = card.partition("\n" + heading + "\n")[2].partition("\n## ")[0].strip()
-        return {"mid": data["mid"], "section": data["section"], "text": body[:SECTION_CHARS],
-                "truncated": len(body) > SECTION_CHARS}
+        body = card_section(card, heading).partition("\n")[2].strip()
+        truncated = len(body) > SECTION_CHARS
+        if truncated:
+            # A partial bullet can lose its citation. Include a line ending exactly at the cap.
+            body = body[:SECTION_CHARS + 1].rpartition("\n")[0].rstrip()
+        return {"mid": data["mid"], "section": data["section"], "text": body, "truncated": truncated}
     result = index.resolve_citation(data["citation"], context=data["context"])
     if not result:
         return {"error": "not_found"}
