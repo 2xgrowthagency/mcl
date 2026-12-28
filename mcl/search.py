@@ -118,13 +118,21 @@ def _clean_snippet(raw: str, max_len: int = 160) -> str:
 
 
 class CorpusIndex:
-    def __init__(self, db_path: Path):
+    def __init__(self, db_path: Path, *, read_only: bool = False):
         self.db_path = db_path
         if not db_path.exists():
             raise FileNotFoundError(
                 f"Index not found at {db_path}. Run `mcl build` first."
             )
-        self.conn = sqlite3.connect(str(db_path))
+        self.read_only = read_only
+        if read_only:
+            # Builds publish complete single-file indexes by rename. Pin this inode for
+            # the entire request, without locks, sidecars or disk-backed sort data.
+            uri = db_path.absolute().as_uri() + "?mode=ro&immutable=1"
+            self.conn = sqlite3.connect(uri, uri=True)
+            self.conn.execute("PRAGMA temp_store=MEMORY")
+        else:
+            self.conn = sqlite3.connect(str(db_path))
         self.conn.row_factory = sqlite3.Row
 
     def close(self) -> None:
@@ -284,6 +292,8 @@ class CorpusIndex:
                     sort=sort,
                 )
             except sqlite3.OperationalError:
+                if self.read_only:
+                    raise
                 rows = []
             if rows:
                 for r in rows:
@@ -355,6 +365,8 @@ class CorpusIndex:
                     sort=sort,
                 )
             except sqlite3.OperationalError:
+                if self.read_only:
+                    raise
                 rows = []
             if rows:
                 for r in rows:

@@ -77,6 +77,17 @@ def format_search(result: dict[str, Any], quiet: bool = False) -> str:
     return "\n".join(lines)
 
 
+SECTION_HEADINGS = {
+    "purpose": "## Purpose",
+    "decisions": "## Decisions",
+    "actions": "## Actions",
+    "commitments": "## Commitments",
+    "takeaways": "## Key Takeaways",
+    "topics": "## Topics",
+    "quotes": "## Key Quotes",
+}
+
+
 def format_show(
     meeting: dict[str, Any],
     section: str = "all",
@@ -85,16 +96,7 @@ def format_show(
 ) -> str:
     card_md = meeting["card_md"]
     if section != "all":
-        section_map = {
-            "purpose": "## Purpose",
-            "decisions": "## Decisions",
-            "actions": "## Actions",
-            "commitments": "## Commitments",
-            "takeaways": "## Key Takeaways",
-            "topics": "## Topics",
-            "quotes": "## Key Quotes",
-        }
-        target_h = section_map.get(section.lower())
+        target_h = SECTION_HEADINGS.get(section.lower())
         if target_h:
             body_lines = card_md.splitlines()
             out = [

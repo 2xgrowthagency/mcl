@@ -26,11 +26,12 @@ Raw meeting exports are designed for backup, not agent consumption:
 
 The versioned output contract is defined in [`specs/mcl-v1.md`](specs/mcl-v1.md) and [`specs/mcl-v1.schema.json`](specs/mcl-v1.schema.json).
 
-## Privacy & Local-Only Invariants
+## Privacy and local execution
 
 - **Raw exports stay untouched.** Everything in `agent/` can be deleted and rebuilt byte-for-byte deterministically in seconds via `mcl build`.
 - **Zero hosted APIs.** No hosted embedding, LLM, or cloud search calls. Core build and search (`--embed tfidf` and `--embed none`) make zero network calls and use only Python 3.10+ stdlib + SQLite FTS5.
 - **Loopback-only neural option.** Optional local Ollama embeddings (`--embed ollama`) strictly enforce `http`/`https` loopback URLs (`127.0.0.1` / `localhost` / `::1`), pin validated loopback IPs across redirects, disable proxies, and refuse remote endpoints.
+- **Optional private lookup, off by default.** [Setup, verification, revocation and recovery](docs/private-lookup.md). Only explicitly paired computers of the same owner may send a query and bounded results directly over mutual TLS. The archive must be reachable. No discovery, proxy, hosted model, result cache, sync or fallback. A paired agent can read across clients and keep what it receives. Agent owners must keep clients separate and outputs private.
 - **Synthetic-only repository.** This repository contains 100% synthetic fixture meetings (`*.test` domains) and includes a local privacy scanner to check repositories against private blocklists before publishing.
 
 ## Quickstart
@@ -139,6 +140,8 @@ See [`evals/results_synthetic.md`](evals/results_synthetic.md) for the full brea
 See [`CHANGELOG.md`](CHANGELOG.md) for major improvements in plain language.
 
 ## Tests
+
+The private lookup tests also require an `openssl` command supporting `req -addext` and a POSIX environment with Python TLS 1.3. They use disposable identities and loopback, not a live archive.
 
 ```bash
 python3 -m unittest discover -s tests -v
