@@ -135,7 +135,7 @@ python3 evals/run_eval.py \
 python3 scripts/make_charts.py   # redraw docs/images/benchmark-tokens.svg from evals/results_synthetic.md
 ```
 
-See [`evals/results_synthetic.md`](evals/results_synthetic.md) for the full breakdown across all four formats, [`specs/mcl-v1.md`](specs/mcl-v1.md) and [`specs/mcl-v1.schema.json`](specs/mcl-v1.schema.json) for the versioned output contract, [`SPEC.md`](SPEC.md) for the spec index, and [`STRATEGY.md`](STRATEGY.md) for the vision and roadmap.
+See [`evals/results_synthetic.md`](evals/results_synthetic.md) for the full breakdown across all four formats, [`specs/mcl-v1.md`](specs/mcl-v1.md) and [`specs/mcl-v1.schema.json`](specs/mcl-v1.schema.json) for the versioned output contract, [`SPEC.md`](SPEC.md) for the spec index, and [`STRATEGY.md`](STRATEGY.md) for the vision: what this project is for, what belongs in it and what stays out.
 
 See [`CHANGELOG.md`](CHANGELOG.md) for major improvements in plain language.
 
